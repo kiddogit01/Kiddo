@@ -7,7 +7,7 @@ const INITIAL_GAMES = [
         description: "Jeu de course arcade nerveux, avec power-ups et courses en équipe. Pied au plancher !",
         image_url: 'https://i.ibb.co/jPXyMJdZ/images-2.webp',
         icon_class: 'fas fa-flag-checkered',
-        page_url: 'blur.html',
+        page_url: 'jeu.html?g=blur',
         sort_order: 1
     },
     {
@@ -16,7 +16,7 @@ const INITIAL_GAMES = [
         description: "Le nouvel opus de la saga Call of Duty : de l'action militaire intense et un gameplay nerveux, à installer étape par étape.",
         image_url: 'https://i.ibb.co/SDYWkGn5/images.webp',
         icon_class: 'fas fa-gamepad',
-        page_url: 'codmw4.html',
+        page_url: 'jeu.html?g=codmw4',
         sort_order: 2
     },
     {
@@ -25,7 +25,7 @@ const INITIAL_GAMES = [
         description: "Le FIFA culte sur PC (direct en .exe sur Windows, ou via GameHub sur macOS). Constitue ton équipe et joue dès maintenant.",
         image_url: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg',
         icon_class: 'fas fa-futbol',
-        page_url: 'fifa23.html',
+        page_url: 'jeu.html?g=fifa23',
         sort_order: 3
     },
     {
@@ -34,7 +34,7 @@ const INITIAL_GAMES = [
         description: "Niko Bellic débarque à Liberty City pour tout recommencer, avant d'être rattrapé par son passé. Une histoire sombre et intense.",
         image_url: 'https://cdn.cloudflare.steamstatic.com/steam/apps/12210/header.jpg',
         icon_class: 'fas fa-gamepad',
-        page_url: 'gta4.html',
+        page_url: 'jeu.html?g=gta4',
         sort_order: 4
     },
     {
@@ -43,7 +43,7 @@ const INITIAL_GAMES = [
         description: "Los Santos vous appartient. Suivez Michael, Franklin et Trevor dans une intrigue de braquages et de trahisons, en monde ouvert.",
         image_url: 'https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg',
         icon_class: 'fas fa-gamepad',
-        page_url: 'gta5.html',
+        page_url: 'jeu.html?g=gta5',
         sort_order: 5
     },
     {
@@ -52,7 +52,7 @@ const INITIAL_GAMES = [
         description: "Affrontez les plus grands ninjas de l'univers Naruto et Boruto dans des combats spectaculaires.",
         image_url: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1020790/header.jpg',
         icon_class: 'fas fa-gamepad',
-        page_url: 'narutostorm.html',
+        page_url: 'jeu.html?g=narutostorm',
         sort_order: 6
     },
     {
@@ -61,7 +61,7 @@ const INITIAL_GAMES = [
         description: "L'émulateur PSP le plus populaire sur PC, plus tes ROMs PSP préférées, réunis au même endroit.",
         image_url: 'https://i.ibb.co/q39SGNtk/images-4.webp',
         icon_class: 'fas fa-compact-disc',
-        page_url: 'ppsspp.html',
+        page_url: 'jeu.html?g=ppsspp',
         sort_order: 7
     },
     {
@@ -70,7 +70,7 @@ const INITIAL_GAMES = [
         description: "Incarnez Lara Croft dans une aventure d'action et de survie intense sur PC (direct en .exe sur Windows, ou via GameHub sur macOS).",
         image_url: 'https://steamrip.com/wp-content/uploads/2024/09/tomb-raider-definitive-edition-preinstalled-steamrip.jpg',
         icon_class: 'fas fa-gamepad',
-        page_url: 'tombraider.html',
+        page_url: 'jeu.html?g=tombraider',
         sort_order: 8
     }
 ];
@@ -115,6 +115,11 @@ async function ensureSchema(sql) {
         SET title = 'EA SPORTS FIFA 23',
             description = 'Le FIFA culte sur PC (direct en .exe sur Windows, ou via GameHub sur macOS). Constitue ton équipe et joue dès maintenant.'
         WHERE slug = 'fifa23' AND title LIKE '%Switch%'
+    `;
+    await sql`
+        UPDATE games
+        SET page_url = 'jeu.html?g=' || slug
+        WHERE page_url = slug || '.html'
     `;
     schemaReady = true;
 }

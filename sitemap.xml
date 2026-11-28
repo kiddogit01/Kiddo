@@ -29,7 +29,7 @@
   </url>
 
   <url>
-    <loc>https://kiddogamplay.vercel.app/gta5.html</loc>
+    <loc>https://kiddogamplay.vercel.app/jeu.html?g=gta5</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -40,7 +40,7 @@
   </url>
 
   <url>
-    <loc>https://kiddogamplay.vercel.app/gta4.html</loc>
+    <loc>https://kiddogamplay.vercel.app/jeu.html?g=gta4</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -51,7 +51,7 @@
   </url>
 
   <url>
-    <loc>https://kiddogamplay.vercel.app/codmw4.html</loc>
+    <loc>https://kiddogamplay.vercel.app/jeu.html?g=codmw4</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -62,7 +62,7 @@
   </url>
 
   <url>
-    <loc>https://kiddogamplay.vercel.app/fifa23.html</loc>
+    <loc>https://kiddogamplay.vercel.app/jeu.html?g=fifa23</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -73,7 +73,7 @@
   </url>
 
   <url>
-    <loc>https://kiddogamplay.vercel.app/blur.html</loc>
+    <loc>https://kiddogamplay.vercel.app/jeu.html?g=blur</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -84,7 +84,7 @@
   </url>
 
   <url>
-    <loc>https://kiddogamplay.vercel.app/narutostorm.html</loc>
+    <loc>https://kiddogamplay.vercel.app/jeu.html?g=narutostorm</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -95,7 +95,7 @@
   </url>
 
   <url>
-    <loc>https://kiddogamplay.vercel.app/ppsspp.html</loc>
+    <loc>https://kiddogamplay.vercel.app/jeu.html?g=ppsspp</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -106,7 +106,7 @@
   </url>
 
   <url>
-    <loc>https://kiddogamplay.vercel.app/tombraider.html</loc>
+    <loc>https://kiddogamplay.vercel.app/jeu.html?g=tombraider</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

@@ -25,14 +25,14 @@
 - [Politique de cookies](https://kiddogamplay.vercel.app/politique-cookies.html)
 
 ## Jeux & Émulateur PC disponibles
-- [Grand Theft Auto V (GTA 5)](https://kiddogamplay.vercel.app/gta5.html)
-- [Grand Theft Auto IV (GTA 4)](https://kiddogamplay.vercel.app/gta4.html)
-- [Call of Duty: Modern Warfare 4](https://kiddogamplay.vercel.app/codmw4.html)
-- [EA SPORTS FIFA 23](https://kiddogamplay.vercel.app/fifa23.html)
-- [BLUR](https://kiddogamplay.vercel.app/blur.html)
-- [Naruto Shippuden: Ultimate Ninja STORM](https://kiddogamplay.vercel.app/narutostorm.html)
-- [Tomb Raider: Definitive Edition](https://kiddogamplay.vercel.app/tombraider.html)
-- [PPSSPP PC (émulateur PSP pour Windows/macOS/Linux)](https://kiddogamplay.vercel.app/ppsspp.html)
+- [Grand Theft Auto V (GTA 5)](https://kiddogamplay.vercel.app/jeu.html?g=gta5)
+- [Grand Theft Auto IV (GTA 4)](https://kiddogamplay.vercel.app/jeu.html?g=gta4)
+- [Call of Duty: Modern Warfare 4](https://kiddogamplay.vercel.app/jeu.html?g=codmw4)
+- [EA SPORTS FIFA 23](https://kiddogamplay.vercel.app/jeu.html?g=fifa23)
+- [BLUR](https://kiddogamplay.vercel.app/jeu.html?g=blur)
+- [Naruto Shippuden: Ultimate Ninja STORM](https://kiddogamplay.vercel.app/jeu.html?g=narutostorm)
+- [Tomb Raider: Definitive Edition](https://kiddogamplay.vercel.app/jeu.html?g=tombraider)
+- [PPSSPP PC (émulateur PSP pour Windows/macOS/Linux)](https://kiddogamplay.vercel.app/jeu.html?g=ppsspp)
 
 ## Notes techniques & indexation
 - Sitemap XML : https://kiddogamplay.vercel.app/sitemap.xml
