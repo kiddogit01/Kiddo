@@ -624,6 +624,29 @@
             transition: background 0.2s var(--ease), color 0.2s var(--ease);
         }
         .popup-close-x:hover { background: var(--accent-soft); color: var(--ink); }
+        .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .game-dl-count {
+            font-size: 0.72rem; font-weight: 600; color: var(--muted);
+            background: rgba(227, 240, 255, 0.75); border: 1px solid rgba(191, 220, 249, 0.8);
+            padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px;
+        }
+        .vote-form-row { display: flex; gap: 8px; margin-bottom: 14px; }
+        .vote-input {
+            flex: 1; min-width: 0; padding: 11px 13px; border-radius: 12px;
+            background: rgba(244, 249, 255, 0.86); border: 1px solid var(--line);
+            color: var(--ink); font-family: 'Poppins', sans-serif; font-size: 0.84rem; outline: none;
+            transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+        }
+        .vote-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.14); background: #ffffff; }
+        .vote-submit-btn {
+            padding: 11px 15px; border-radius: 12px; border: none; cursor: pointer;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: #ffffff; font-family: 'Poppins', sans-serif; font-size: 0.82rem; font-weight: 700;
+            box-shadow: 0 4px 12px rgba(10, 132, 255, 0.24);
+            transition: transform 0.25s var(--spring), opacity 0.2s ease;
+        }
+        .vote-submit-btn:active { transform: scale(0.95); }
+        .vote-submit-btn:disabled { opacity: 0.55; cursor: wait; }
 
         .support-op-btn {
             display: flex; align-items: center; gap: 12px; width: 100%;
@@ -998,7 +1021,7 @@
             <i class="fas fa-gamepad"></i> Jeux disponibles
         </div>
 
-        <div class="card-grid">
+        <div class="card-grid" id="download-games-grid">
 
             <!-- 📥 BLUR -->
             <a class="card reveal" id="blur-card" href="blur.html">
@@ -1183,8 +1206,12 @@
         <button class="popup-close-x" onclick="closeVotePopup()" aria-label="Fermer">×</button>
         <div class="popup-title" id="vote-popup-title">Tu ne trouves pas ton bonheur ? 🎮</div>
         <div class="popup-desc" id="vote-popup-desc">
-            Rejoins nos canaux Telegram et WhatsApp pour voter le prochain jeu à ajouter sur le site !
+            Propose directement un jeu ci-dessous ou rejoins nos canaux Telegram et WhatsApp !
         </div>
+        <form class="vote-form-row" onsubmit="submitGameVote(event)">
+            <input type="text" class="vote-input" id="vote-game-input" maxlength="80" placeholder="Nom du jeu souhaité..." autocomplete="off">
+            <button type="submit" class="vote-submit-btn" id="vote-submit-btn">Voter</button>
+        </form>
         <div class="popup-actions">
             <a href="https://t.me/KiddoGamplay" target="_blank" rel="noopener noreferrer"
                class="popup-btn-join" onclick="closeVotePopup()">
@@ -1295,6 +1322,7 @@
         document.getElementById('btn-' + tab).classList.add('active');
         moveTabPill(false);
         updateTagline(tab);
+        if (tab === 'download') syncGamesFromDb();
     }
 
     /* ---------- Détection mobile Android / iOS + popup vocale Téléchargement ---------- */
@@ -1527,19 +1555,94 @@
         });
     });
 
-    // Navigation vers les pages de jeux dédiées (même onglet au retour)
-    ['blur', 'codmw4', 'fifa23', 'gta4', 'gta5', 'ppsspp', 'naruto'].forEach(function(name) {
-        const card = document.getElementById(name + '-card');
-        if (card) {
-            card.addEventListener('click', function(e) {
-                e.preventDefault();
-                const url = this.href;
-                playSfx('click');
-                sessionStorage.setItem('kiddo_from_game', '1');
-                setTimeout(() => { window.location.href = url; }, 110);
-            });
+    // Navigation vers les pages de jeux dédiées (déléguée pour supporter les jeux chargés depuis Neon)
+    const downloadGrid = document.getElementById('download-games-grid');
+    if (downloadGrid) {
+        downloadGrid.addEventListener('click', function(e) {
+            const card = e.target.closest('a.card');
+            if (!card) return;
+            e.preventDefault();
+            const url = card.href;
+            playSfx('click');
+            sessionStorage.setItem('kiddo_from_game', '1');
+            setTimeout(() => { window.location.href = url; }, 110);
+        });
+    }
+
+    function escHtml(v) {
+        return String(v || '').replace(/[&<>"']/g, c => ({
+            '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+        }[c]));
+    }
+
+    // Synchronisation du catalogue de jeux PC avec la base Neon (/api/games)
+    let gamesSynced = false;
+    function syncGamesFromDb() {
+        if (gamesSynced || !downloadGrid || !window.fetch) return;
+        gamesSynced = true;
+        fetch('/api/games')
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+                if (!data || !data.ok || !Array.isArray(data.games) || data.games.length === 0) return;
+                downloadGrid.innerHTML = data.games.map(g => {
+                    const dlBadge = g.download_count > 0
+                        ? `<span class="game-dl-count"><i class="fas fa-arrow-down"></i> ${Number(g.download_count)}</span>`
+                        : '';
+                    return `
+                        <a class="card reveal in" data-slug="${escHtml(g.slug)}" href="${escHtml(g.page_url)}">
+                            <div class="card-media">
+                                <img class="card-img" loading="lazy" decoding="async"
+                                     src="${escHtml(g.image_url)}"
+                                     alt="${escHtml(g.title)}"
+                                     onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
+                            </div>
+                            <div class="img-placeholder"><i class="${escHtml(g.icon_class || 'fas fa-gamepad')}"></i></div>
+                            <div class="card-body">
+                                <div class="card-title">${escHtml(g.title)}</div>
+                                <div class="card-desc">${escHtml(g.description)}</div>
+                                <div class="card-foot">
+                                    <span class="card-cta"><i class="fas fa-download"></i> Télécharger</span>
+                                    ${dlBadge}
+                                </div>
+                            </div>
+                        </a>`;
+                }).join('');
+            })
+            .catch(() => {});
+    }
+
+    async function submitGameVote(e) {
+        e.preventDefault();
+        const inp = document.getElementById('vote-game-input');
+        const btn = document.getElementById('vote-submit-btn');
+        const name = (inp ? inp.value : '').trim();
+        if (name.length < 2) {
+            showToast('Entre le nom du jeu souhaité !');
+            return;
         }
-    });
+        playSfx('click');
+        if (btn) btn.disabled = true;
+        try {
+            const res = await fetch('/api/games', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'vote', game_name: name })
+            });
+            const data = await res.json().catch(() => null);
+            if (res.ok && data && data.ok) {
+                playSfx('ready');
+                if (inp) inp.value = '';
+                showToast('Vote enregistré pour « ' + data.vote.game_name + ' » (' + data.vote.votes + ') !');
+                closeVotePopup();
+            } else {
+                showToast((data && data.error) || 'Impossible d’enregistrer le vote.');
+            }
+        } catch (err) {
+            showToast('Connexion impossible pour le moment.');
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    }
 
     /* ---------- Popup Soutenir — MTN Money / Wave ---------- */
     const SUPPORT_NUMBER = '2250574748557';

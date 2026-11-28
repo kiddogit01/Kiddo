@@ -561,11 +561,23 @@
         });
     }
 
+    function recordGameHit() {
+        try {
+            const payload = JSON.stringify({ action: 'hit', slug: 'blur' });
+            if (navigator.sendBeacon) {
+                navigator.sendBeacon('/api/games', new Blob([payload], { type: 'application/json' }));
+            } else if (window.fetch) {
+                fetch('/api/games', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+            }
+        } catch (e) {}
+    }
+
     if (adDlBtn) {
         adDlBtn.addEventListener('click', function(e) {
             e.preventDefault();
             const url = this.href;
             playSfx('click');
+            recordGameHit();
             cancelAdPopup();
             kiddoOpen(url);
             awaitingAdReturn = true;
