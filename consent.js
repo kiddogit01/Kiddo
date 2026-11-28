@@ -129,6 +129,21 @@
         showBanner();
     }
 
+    document.addEventListener('contextmenu', function (e) {
+        var el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+        if (el && el.closest && el.closest('img, picture')) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    }, true);
+
+    document.addEventListener('dragstart', function (e) {
+        var el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+        if (el && el.closest && el.closest('img, picture')) {
+            e.preventDefault();
+        }
+    }, true);
+
     if (document.readyState === 'complete' || document.readyState === 'interactive') {
         init();
     } else {
