@@ -281,17 +281,71 @@
         }
         .ad-popup-overlay.show .ad-popup-box { opacity: 1; transform: translateY(0) scale(1); }
         .ad-countdown-ring {
-            width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px;
+            position: relative;
+            width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 16px;
             display: flex; align-items: center; justify-content: center;
-            background: var(--accent-soft); border: 2px solid var(--accent);
-            font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--accent-dark);
-            transition: all 0.25s var(--ease);
+            background: rgba(227, 240, 255, 0.65);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 26px rgba(10, 132, 255, 0.16), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+            font-family: 'Orbitron', sans-serif; font-size: 1.42rem; font-weight: 700; color: var(--accent-dark);
+            transition: background 0.35s var(--ease), color 0.3s var(--ease), box-shadow 0.35s var(--ease), transform 0.35s var(--spring);
+        }
+        .ad-ring-svg {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            transform: rotate(-90deg); pointer-events: none;
+        }
+        .ad-ring-track {
+            fill: none; stroke: rgba(191, 220, 249, 0.55); stroke-width: 4;
+        }
+        .ad-ring-progress {
+            fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round;
+            stroke-dasharray: 207.35; stroke-dashoffset: 0;
+            transition: stroke-dashoffset 0.92s var(--ease), stroke 0.3s var(--ease);
+        }
+        .ad-countdown-num {
+            position: relative; z-index: 2; display: inline-block;
+        }
+        .ad-countdown-num.ad-tick {
+            animation: adNumTick 0.36s var(--spring) both;
+        }
+        @keyframes adNumTick {
+            0%   { opacity: 0.25; transform: translateY(-7px) scale(1.18); filter: blur(2px); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
         }
         .ad-countdown-ring.ready {
-            background: #e6f9f0; border-color: var(--green); color: var(--green); font-size: 1.5rem;
+            background: rgba(230, 249, 240, 0.85); color: var(--green); font-size: 1.55rem;
+            box-shadow: 0 10px 26px rgba(10, 157, 88, 0.20), inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+            animation: adRingReady 0.45s var(--spring) both;
         }
-        .ad-popup-label { font-weight: 700; font-size: 0.98rem; color: var(--ink); margin-bottom: 6px; }
+        .ad-countdown-ring.ready .ad-ring-progress { stroke: var(--green); stroke-dashoffset: 0 !important; }
+        @keyframes adRingReady {
+            0%   { transform: scale(0.86); }
+            60%  { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        .ad-popup-label {
+            font-weight: 700; font-size: 1rem; color: var(--ink); margin-bottom: 6px;
+            transition: opacity 0.25s var(--ease), transform 0.32s var(--spring);
+        }
+        .ad-popup-label.is-loading {
+            background: linear-gradient(90deg, var(--ink) 0%, var(--ink) 32%, var(--accent) 50%, var(--ink) 68%, var(--ink) 100%);
+            background-size: 220% 100%;
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            animation: adTextShimmer 2.3s linear infinite;
+        }
+        @keyframes adTextShimmer {
+            0%   { background-position: 100% 0; }
+            100% { background-position: -120% 0; }
+        }
+        .ad-popup-label.ad-text-in, .ad-popup-sub.ad-text-in {
+            animation: adTextIn 0.38s var(--spring) both;
+        }
+        @keyframes adTextIn {
+            0%   { opacity: 0; transform: translateY(7px) scale(0.97); filter: blur(2.5px); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
         .ad-popup-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; line-height: 1.55; }
+        .ad-btn-dl.ad-btn-reveal { animation: adTextIn 0.4s var(--spring) both; }
         .ad-popup-actions { display: flex; gap: 10px; margin-top: 20px; }
         .ad-popup-actions:empty { display: none; }
         .ad-btn-dl, .ad-btn-cancel {
@@ -425,7 +479,13 @@
 ============================================================ -->
 <div class="ad-popup-overlay" id="ad-popup">
     <div class="ad-popup-box">
-        <div class="ad-countdown-ring" id="ad-countdown">15</div>
+        <div class="ad-countdown-ring" id="ad-countdown">
+            <svg class="ad-ring-svg" viewBox="0 0 76 76" aria-hidden="true">
+                <circle class="ad-ring-track" cx="38" cy="38" r="33"></circle>
+                <circle class="ad-ring-progress" id="ad-ring-progress" cx="38" cy="38" r="33"></circle>
+            </svg>
+            <span class="ad-countdown-num" id="ad-countdown-num">15</span>
+        </div>
         <div class="ad-popup-label" id="ad-popup-label">Chargement du fichier...</div>
         <div class="ad-popup-sub" id="ad-popup-sub">Préparation de votre téléchargement en cours...</div>
         <div class="ad-popup-actions" id="ad-popup-actions">
@@ -445,7 +505,38 @@
     /* ---------- Popup chargement du fichier (décompte 15s + bouton Télécharger / Annuler + retour 10s) ---------- */
     const adPopup = document.getElementById('ad-popup');
     const adCountdown = document.getElementById('ad-countdown');
+    const adCountdownNum = document.getElementById('ad-countdown-num');
+    const adRingProgress = document.getElementById('ad-ring-progress');
     const adPopupLabel = document.getElementById('ad-popup-label');
+    const RING_CIRC = 207.35;
+
+    function setCountdownDisplay(val, total, isReady) {
+        if (adRingProgress) {
+            const pct = total > 0 ? Math.max(0, Math.min(1, val / total)) : 0;
+            adRingProgress.style.strokeDashoffset = (RING_CIRC * (1 - pct)).toFixed(2);
+        }
+        if (adCountdownNum) {
+            adCountdownNum.classList.remove('ad-tick');
+            void adCountdownNum.offsetWidth;
+            if (isReady) {
+                adCountdownNum.innerHTML = '<i class="fas fa-check"></i>';
+            } else {
+                adCountdownNum.textContent = val;
+            }
+            adCountdownNum.classList.add('ad-tick');
+        }
+    }
+
+    function setPopupText(label, sub, loading) {
+        adPopupLabel.classList.remove('is-loading', 'ad-text-in');
+        adPopupSub.classList.remove('ad-text-in');
+        void adPopupLabel.offsetWidth;
+        adPopupLabel.textContent = label;
+        adPopupSub.textContent = sub;
+        if (loading) adPopupLabel.classList.add('is-loading');
+        adPopupLabel.classList.add('ad-text-in');
+        adPopupSub.classList.add('ad-text-in');
+    }
     const adPopupSub = document.getElementById('ad-popup-sub');
     const adPopupActions = document.getElementById('ad-popup-actions');
     const adDlBtn = document.getElementById('ad-dl-btn');
@@ -486,10 +577,10 @@
     function showFilePrepPopup(url) {
         let remaining = 15;
         adCountdown.classList.remove('ready');
-        adCountdown.textContent = remaining;
-        adPopupLabel.textContent = 'Chargement du fichier...';
-        adPopupSub.textContent = 'Préparation de votre lien de téléchargement en cours...';
+        setCountdownDisplay(remaining, 15, false);
+        setPopupText('Chargement du fichier...', 'Préparation de votre lien de téléchargement en cours...', true);
         adDlBtn.href = url;
+        adDlBtn.classList.remove('ad-btn-reveal');
         adDlBtn.style.display = 'none';
         adCancelBtn.style.display = 'flex';
         adPopupActions.style.display = 'flex';
@@ -500,15 +591,15 @@
         adCountdownInterval = setInterval(() => {
             remaining--;
             if (remaining > 0) {
-                adCountdown.textContent = remaining;
+                setCountdownDisplay(remaining, 15, false);
             } else {
                 clearInterval(adCountdownInterval);
                 adCountdownInterval = null;
                 adCountdown.classList.add('ready');
-                adCountdown.innerHTML = '<i class="fas fa-check"></i>';
-                adPopupLabel.textContent = 'Fichier prêt !';
-                adPopupSub.textContent = 'Cliquez sur Télécharger pour lancer le téléchargement.';
+                setCountdownDisplay(0, 15, true);
+                setPopupText('Fichier prêt !', 'Cliquez sur Télécharger pour lancer le téléchargement.', false);
                 adDlBtn.style.display = 'flex';
+                adDlBtn.classList.add('ad-btn-reveal');
                 playSfx('ready');
             }
         }, 1000);
@@ -517,9 +608,8 @@
     function showReturnAdPopup() {
         let remaining = 10;
         adCountdown.classList.remove('ready');
-        adCountdown.textContent = remaining;
-        adPopupLabel.textContent = 'Votre téléchargement est prêt 📥';
-        adPopupSub.textContent = 'Merci de patienter quelques secondes...';
+        setCountdownDisplay(remaining, 10, false);
+        setPopupText('Votre téléchargement est prêt 📥', 'Merci de patienter quelques secondes...', true);
         adPopupActions.style.display = 'none';
         adPopup.classList.add('show');
         injectMonetagVignette();
@@ -527,8 +617,9 @@
         clearInterval(adCountdownInterval);
         adCountdownInterval = setInterval(() => {
             remaining--;
-            adCountdown.textContent = remaining > 0 ? remaining : 0;
-            if (remaining <= 0) {
+            if (remaining > 0) {
+                setCountdownDisplay(remaining, 10, false);
+            } else {
                 clearInterval(adCountdownInterval);
                 adCountdownInterval = null;
                 adPopup.classList.remove('show');
