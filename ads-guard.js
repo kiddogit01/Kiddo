@@ -70,22 +70,31 @@
         if (old) old.remove();
         var box = document.createElement('div');
         box.id = 'kiddo-open-fb';
-        box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:18px;z-index:2147483000;display:flex;' +
-            'align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#12131c;' +
-            'border:1px solid rgba(0,240,255,.45);box-shadow:0 6px 24px rgba(0,0,0,.55);' +
-            'font-family:Poppins,Arial,sans-serif;color:#e6e7f0;font-size:.82rem;';
+        box.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:2147483000;' +
+            'width:calc(100% - 24px);max-width:460px;display:flex;align-items:center;gap:12px;' +
+            'padding:12px 14px 12px 16px;border-radius:16px;background:#ffffff;' +
+            'border:1px solid #d6e6f7;box-shadow:0 12px 32px rgba(14,42,74,0.18);' +
+            'font-family:Poppins,Arial,sans-serif;color:#0e2a4a;font-size:.84rem;font-weight:500;';
         var txt = document.createElement('span');
-        txt.style.flex = '1';
+        txt.style.cssText = 'flex:1;line-height:1.4;';
         txt.textContent = "Le lien n'a pas pu s'ouvrir automatiquement.";
         var a = document.createElement('a');
-        a.href = url; a.target = '_blank'; a.rel = 'noopener';
+        a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
         a.textContent = 'Ouvrir le lien';
-        a.style.cssText = 'padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;color:#06111c;' +
-            'background:linear-gradient(135deg,#00f0ff,#0080ff);white-space:nowrap;';
+        a.style.cssText = 'padding:10px 16px;border-radius:11px;font-weight:700;text-decoration:none;color:#ffffff;' +
+            'background:linear-gradient(135deg,#0a84ff,#0066d6);box-shadow:0 4px 12px rgba(10,132,255,0.24);white-space:nowrap;flex-shrink:0;';
         a.addEventListener('click', function () { setTimeout(function () { box.remove(); }, 300); });
-        box.appendChild(txt); box.appendChild(a);
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.setAttribute('aria-label', 'Fermer');
+        closeBtn.textContent = '×';
+        closeBtn.style.cssText = 'width:30px;height:30px;border-radius:50%;border:1px solid #d6e6f7;' +
+            'background:#f4f9ff;color:#5b7a9d;font-size:1rem;line-height:1;cursor:pointer;flex-shrink:0;' +
+            'display:flex;align-items:center;justify-content:center;';
+        closeBtn.addEventListener('click', function () { box.remove(); });
+        box.appendChild(txt); box.appendChild(a); box.appendChild(closeBtn);
         document.body.appendChild(box);
-        setTimeout(function () { box.remove(); }, 30000);
+        setTimeout(function () { if (box.parentNode) box.remove(); }, 30000);
     }
 
     /* window.open appelé par un script de pub */
