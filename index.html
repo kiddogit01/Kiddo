@@ -16,7 +16,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://files.catbox.moe">
     <!-- ⚡ Optimisation (sans toucher aux pubs) : préchargement des images principales + DNS des CDN d'images de jeux -->
     <link rel="preload" as="image" href="kiddo-banner.jpg" fetchpriority="high">
     <link rel="preload" as="image" href="kiddo-profile.jpg" fetchpriority="high">
@@ -87,6 +86,7 @@
     <script src="ads-guard.js?v=2"></script>
     <script src="https://quge5.com/88/tag.min.js" data-zone="266466" async data-cfasync="false"></script>
     <script defer src="anti-adblock.js?v=2"></script>
+    <script defer src="kiddo-sfx.js?v=1"></script>
 
     <style>
         /* ============================================================
@@ -113,6 +113,7 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        a, button, .tab-btn, .card, .link-item { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
         html { scroll-behavior: smooth; }
 
@@ -386,6 +387,7 @@
         /* ---------- Cartes génériques (propriétés / jeux / soutenir) ---------- */
         .card-grid { display: flex; flex-direction: column; gap: 16px; margin-bottom: 10px; }
         .card {
+            contain: layout style;
             background: var(--card);
             border: 1px solid var(--line);
             border-radius: var(--radius);
@@ -1140,36 +1142,7 @@
 ============================================================ -->
 <div id="app-toast"></div>
 
-<!-- ============================================================
-     🔊 EFFETS SONORES
-============================================================ -->
-<audio id="snd-tab-social" preload="none">
-    <source src="https://files.catbox.moe/3636ez.mp3" type="audio/mpeg">
-</audio>
 
-<audio id="snd-tab-properties" preload="none">
-    <source src="https://files.catbox.moe/3636ez.mp3" type="audio/mpeg">
-</audio>
-
-<audio id="snd-tab-download" preload="none">
-    <source src="https://files.catbox.moe/3636ez.mp3" type="audio/mpeg">
-</audio>
-
-<audio id="snd-social-click" preload="none">
-    <source src="https://files.catbox.moe/8lrfxz.mp3" type="audio/mpeg">
-</audio>
-
-<audio id="snd-event-click" preload="none">
-    <source src="https://files.catbox.moe/3nb7qv.mp3" type="audio/mpeg">
-</audio>
-
-<audio id="snd-ks-open" preload="none">
-    <source src="https://files.catbox.moe/15kh28.mp3" type="audio/mpeg">
-</audio>
-
-<audio id="snd-share" preload="none">
-    <source src="https://files.catbox.moe/3nb7qv.mp3" type="audio/mpeg">
-</audio>
 
 <script>
     // ============================================================
@@ -1182,20 +1155,10 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Sons
-    const sndTabSocial     = document.getElementById('snd-tab-social');
-    const sndTabProperties = document.getElementById('snd-tab-properties');
-    const sndTabDownload   = document.getElementById('snd-tab-download');
-    const sndSocialClick   = document.getElementById('snd-social-click');
-    const sndEventClick    = document.getElementById('snd-event-click');
-
-    sndTabSocial.volume     = 0.5;
-    sndTabProperties.volume = 0.5;
-    sndTabDownload.volume   = 0.5;
-    sndSocialClick.volume   = 0.4;
-    sndEventClick.volume    = 0.4;
-
-    function playSound(audio) { if (audio) { audio.currentTime = 0; audio.play().catch(() => {}); } }
+    // Effets sonores instantanés (Web Audio API via kiddo-sfx.js)
+    function playSfx(kind) {
+        if (window.kiddoSfx && window.kiddoSfx[kind]) window.kiddoSfx[kind]();
+    }
 
     // Textes du sous-titre selon l'onglet actif
     const TAGLINES = {
@@ -1338,7 +1301,7 @@
         syncOsVoiceUI();
         osPopup.classList.remove('show');
         clearTimeout(downloadVoteTimer);
-        playSound(sndTabSocial);
+        playSfx('back');
         activateTabState('social');
     }
 
@@ -1346,7 +1309,7 @@
         osDlBtn.addEventListener('click', function(e) {
             e.preventDefault();
             osVoiceAudio.pause();
-            playSound(sndEventClick);
+            playSfx('click');
             kiddoOpen(this.href);
         });
     }
@@ -1355,9 +1318,7 @@
     function switchTab(tab) {
         const mobileOS = (tab === 'download') ? detectMobileOS() : null;
 
-        if (tab === 'social')     playSound(sndTabSocial);
-        if (tab === 'properties') playSound(sndTabProperties);
-        if (tab === 'download' && !mobileOS) playSound(sndTabDownload);
+        if (!mobileOS) playSfx('tab');
 
         // Sur Android / iOS : ouvre la popup + lance le vocal dans le geste utilisateur
         if (mobileOS) {
@@ -1367,10 +1328,8 @@
             return;
         }
 
-        setTimeout(() => {
-            activateTabState(tab);
-            if (tab === 'download') startDownloadVoteTimer();
-        }, 150);
+        activateTabState(tab);
+        if (tab === 'download') startDownloadVoteTimer();
     }
 
     /* ---------- Popup vote / suggestion de jeu ---------- */
@@ -1428,7 +1387,7 @@
         link.addEventListener('click', function(e) {
             e.preventDefault();
             const url = this.href;
-            playSound(sndSocialClick);
+            playSfx('click');
             kiddoOpen(url);
         });
     });
@@ -1439,7 +1398,7 @@
         card.addEventListener('click', function(e) {
             e.preventDefault();
             const url = this.href;
-            playSound(sndEventClick);
+            playSfx('click');
             kiddoOpen(url);
         });
     });
@@ -1448,7 +1407,7 @@
     document.querySelectorAll('#beta-lvup-card .beta-btn, #beta-lvup-card .beta-inline-link').forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
-            playSound(sndEventClick);
+            playSfx('click');
             kiddoOpen(this.href);
         });
     });
@@ -1460,9 +1419,9 @@
             card.addEventListener('click', function(e) {
                 e.preventDefault();
                 const url = this.href;
-                playSound(sndEventClick);
+                playSfx('click');
                 sessionStorage.setItem('kiddo_from_game', '1');
-                setTimeout(() => { window.location.href = url; }, 150);
+                setTimeout(() => { window.location.href = url; }, 45);
             });
         }
     });
@@ -1475,7 +1434,7 @@
     let supportOperator = null; // 'wave' | 'mtn-ussd' | 'mtn-app'
 
     function openSupportPopup() {
-        playSound(sndEventClick);
+        playSfx('click');
         supportOperator = null;
         showSupportStep('operator');
         supportPopup.classList.add('show');
@@ -1561,29 +1520,23 @@
 
     /* ---------- Partage du site ---------- */
     function handleShare() {
-        playSound(sndShare);
-        setTimeout(() => {
-            const shareData = {
-                title: 'キ𝗞𝗶𝗱𝗱𝗼シ',
-                text: 'Retrouve キ𝗞𝗶𝗱𝗱𝗼シ sur tous ses réseaux et services !',
-                url: window.location.href
-            };
-            if (navigator.share) {
-                navigator.share(shareData).catch(() => {});
-            } else {
-                copyText(window.location.href, '🔗 Lien copié dans le presse-papiers !');
-            }
-        }, 150);
+        playSfx('click');
+        const shareData = {
+            title: 'キ𝗞𝗶𝗱𝗱𝗼シ',
+            text: 'Retrouve キ𝗞𝗶𝗱𝗱𝗼シ sur tous ses réseaux et services !',
+            url: window.location.href
+        };
+        if (navigator.share) {
+            navigator.share(shareData).catch(() => {});
+        } else {
+            copyText(window.location.href, '🔗 Lien copié dans le presse-papiers !');
+        }
     }
 
     /* ---------- Ouverture de Kiddo Services (page dédiée) ---------- */
-    const sndKsOpen = document.getElementById('snd-ks-open');
-    const sndShare  = document.getElementById('snd-share');
-    [sndKsOpen, sndShare].forEach(a => { if (a) a.volume = 0.55; });
-
     function openKiddoServices() {
-        playSound(sndKsOpen);
-        setTimeout(() => { window.location.href = 'Kiddo_Services.html'; }, 200);
+        playSfx('click');
+        setTimeout(() => { window.location.href = 'Kiddo_Services.html'; }, 45);
     }
     // Ancien nom conservé pour compatibilité
     function handleKsFabClick() { openKiddoServices(); }
@@ -1621,6 +1574,16 @@
             dots.length = 0;
             for (let i = 0; i < COUNT; i++) dots.push(makeDot(true));
         }
+        const sprite = document.createElement('canvas');
+        sprite.width = sprite.height = 16;
+        const sctx = sprite.getContext('2d');
+        const grad = sctx.createRadialGradient(8, 8, 1, 8, 8, 8);
+        grad.addColorStop(0, 'rgba(255,255,255,0.95)');
+        grad.addColorStop(0.5, 'rgba(255,255,255,0.55)');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        sctx.fillStyle = grad;
+        sctx.fillRect(0, 0, 16, 16);
+
         function frame() {
             ctx.clearRect(0, 0, W, H);
             for (const d of dots) {
@@ -1629,14 +1592,11 @@
                 if (d.y < -12) Object.assign(d, makeDot(false));
                 if (d.x < -12) d.x = W + 12;
                 if (d.x > W + 12) d.x = -12;
-                ctx.beginPath();
-                ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(255,255,255,' + d.alpha.toFixed(2) + ')';
-                ctx.shadowColor = 'rgba(255,255,255,0.9)';
-                ctx.shadowBlur = 6;
-                ctx.fill();
-                ctx.shadowBlur = 0;
+                const sz = d.r * 4.2;
+                ctx.globalAlpha = d.alpha;
+                ctx.drawImage(sprite, d.x - sz * 0.5, d.y - sz * 0.5, sz, sz);
             }
+            ctx.globalAlpha = 1;
             raf = requestAnimationFrame(frame);
         }
         function start() { if (!raf && !reduced) raf = requestAnimationFrame(frame); }

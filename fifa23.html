@@ -12,6 +12,7 @@
     <script src="ads-guard.js?v=2"></script>
     <script src="https://quge5.com/88/tag.min.js" data-zone="266466" async data-cfasync="false"></script>
     <script defer src="anti-adblock.js?v=2"></script>
+    <script defer src="kiddo-sfx.js?v=1"></script>
     <title>EA SPORTS FIFA 23 (Nintendo Switch Legacy Edition) — Téléchargement & Tuto | キ𝗞𝗶𝗱𝗱𝗼シ</title>
     <meta name="description" content="Téléchargez EA SPORTS FIFA 23 (Nintendo Switch Legacy Edition) pour PC sur キ𝗞𝗶𝗱𝗱𝗼シ : émulateur, firmware, prodkeys, fichier du jeu, et tutoriel d'installation étape par étape.">
     <link rel="icon" type="image/jpeg" href="https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg">
@@ -43,6 +44,7 @@
             --ease:          cubic-bezier(0.22, 0.61, 0.36, 1);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        a, button, .step-btn, .ad-btn-dl, .ad-btn-cancel { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
         body {
             font-family: 'Poppins', sans-serif;
             background: linear-gradient(180deg, #dcefff 0%, var(--bg) 220px, var(--bg) 100%);
@@ -102,6 +104,7 @@
 
         /* Étapes */
         .step-card {
+            contain: layout style;
             background: var(--card); border: 1px solid var(--line);
             border-radius: 18px; padding: 20px; margin-bottom: 16px;
             box-shadow: var(--shadow-sm);
@@ -406,15 +409,10 @@
     </div>
 </div>
 
-<!-- Son de clic (identique au reste du site) -->
-<audio id="snd-click" preload="none">
-    <source src="https://files.catbox.moe/3nb7qv.mp3" type="audio/mpeg">
-</audio>
-
 <script>
-    const sndClick = document.getElementById('snd-click');
-    sndClick.volume = 0.4;
-    function playClick() { sndClick.currentTime = 0; sndClick.play().catch(() => {}); }
+    function playSfx(kind) {
+        if (window.kiddoSfx && window.kiddoSfx[kind]) window.kiddoSfx[kind]();
+    }
 
     /* ---------- Popup chargement du fichier (décompte 15s + bouton Télécharger / Annuler + retour 10s) ---------- */
     const adPopup = document.getElementById('ad-popup');
@@ -441,7 +439,7 @@
 
     if (adCancelBtn) {
         adCancelBtn.addEventListener('click', function() {
-            playClick();
+            playSfx('back');
             cancelAdPopup();
         });
     }
@@ -450,7 +448,7 @@
         adDlBtn.addEventListener('click', function(e) {
             e.preventDefault();
             const url = this.href;
-            playClick();
+            playSfx('click');
             cancelAdPopup();
             kiddoOpen(url);
             awaitingAdReturn = true;
@@ -483,6 +481,7 @@
                 adPopupLabel.textContent = 'Fichier prêt !';
                 adPopupSub.textContent = 'Cliquez sur Télécharger pour lancer le téléchargement.';
                 adDlBtn.style.display = 'flex';
+                playSfx('ready');
             }
         }, 1000);
     }
@@ -521,12 +520,15 @@
     document.querySelectorAll('.step-btn').forEach(btn => {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
-            playClick();
+            playSfx('click');
             showFilePrepPopup(this.href);
         });
     });
     document.querySelector('.back-btn').addEventListener('click', function(e) {
-        playClick();
+        e.preventDefault();
+        const href = this.href;
+        playSfx('back');
+        setTimeout(() => { window.location.href = href; }, 45);
     });
 
     // 📢 Enregistrement du service worker Monetag (sw.js à la racine du repo)
@@ -551,16 +553,27 @@
                 tw: Math.random() * Math.PI * 2 };
         }
         function init() { resize(); dots.length = 0; for (let i = 0; i < COUNT; i++) dots.push(makeDot(true)); }
+        const sprite = document.createElement('canvas');
+        sprite.width = sprite.height = 16;
+        const sctx = sprite.getContext('2d');
+        const grad = sctx.createRadialGradient(8, 8, 1, 8, 8, 8);
+        grad.addColorStop(0, 'rgba(255,255,255,0.95)');
+        grad.addColorStop(0.5, 'rgba(255,255,255,0.55)');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        sctx.fillStyle = grad;
+        sctx.fillRect(0, 0, 16, 16);
+
         function frame() {
             ctx.clearRect(0, 0, W, H);
             for (const d of dots) {
                 d.y -= d.speed; d.x += d.drift + Math.sin(d.tw += 0.004) * 0.08;
                 if (d.y < -12) Object.assign(d, makeDot(false));
                 if (d.x < -12) d.x = W + 12; if (d.x > W + 12) d.x = -12;
-                ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(255,255,255,' + d.alpha.toFixed(2) + ')';
-                ctx.shadowColor = 'rgba(255,255,255,0.9)'; ctx.shadowBlur = 6; ctx.fill(); ctx.shadowBlur = 0;
+                const sz = d.r * 4.2;
+                ctx.globalAlpha = d.alpha;
+                ctx.drawImage(sprite, d.x - sz * 0.5, d.y - sz * 0.5, sz, sz);
             }
+            ctx.globalAlpha = 1;
             raf = requestAnimationFrame(frame);
         }
         function start() { if (!raf && !reduced) raf = requestAnimationFrame(frame); }
