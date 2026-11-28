@@ -72,7 +72,10 @@
     <link rel="icon" type="image/png" href="kiddo-app-icon.png">
     <link rel="apple-touch-icon" href="kiddo-app-icon.png">
 
-    <!-- ⚡ Font Awesome + Google Fonts chargés sans bloquer l'affichage -->
+    <!-- ⚡ Preconnect CDN + Font Awesome + Google Fonts chargés sans bloquer -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript>
@@ -139,6 +142,7 @@
             height: 100%;
             z-index: 0;
             pointer-events: none;
+            contain: strict;
         }
 
         .page {
@@ -166,16 +170,11 @@
             object-fit: cover;
             object-position: center 30%;
             display: block;
-            animation: bannerDrift 22s ease-in-out infinite alternate;
         }
         .banner-fade {
             position: absolute;
             inset: 0;
             background: linear-gradient(180deg, rgba(10, 60, 120, 0.05) 40%, rgba(234, 243, 255, 0.55) 100%);
-        }
-        @keyframes bannerDrift {
-            from { transform: scale(1); }
-            to   { transform: scale(1.05); }
         }
 
         /* ---------- Carte profil (inspirée du profil TikTok) ---------- */
@@ -276,9 +275,7 @@
         }
         .btn:active { transform: scale(0.96); }
         .btn-outline {
-            background: var(--glass);
-            backdrop-filter: blur(12px) saturate(160%);
-            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            background: rgba(255, 255, 255, 0.88);
             border-color: var(--glass-border);
             color: var(--ink);
             box-shadow: var(--glass-shadow);
@@ -360,8 +357,8 @@
         .tab-content { display: none; }
         .tab-content.active { display: block; animation: tabIn 0.42s var(--ease) both; }
         @keyframes tabIn {
-            from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(4px); }
-            to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            from { opacity: 0; transform: translateY(10px) scale(0.985); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         /* ---------- Réseaux ---------- */
@@ -373,16 +370,14 @@
             align-items: center;
             gap: 14px;
             padding: 14px 16px;
-            background: var(--glass);
-            backdrop-filter: blur(18px) saturate(175%);
-            -webkit-backdrop-filter: blur(18px) saturate(175%);
+            background: rgba(255, 255, 255, 0.88);
             border: 1px solid var(--glass-border);
             border-radius: 18px;
             text-decoration: none;
             color: var(--ink);
             box-shadow: var(--glass-shadow);
-            transition: transform 0.34s var(--spring), box-shadow 0.32s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease);
-            animation: rise 0.55s var(--ease) both;
+            transition: transform 0.32s var(--spring), box-shadow 0.3s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
+            animation: rise 0.45s var(--ease) both;
             animation-delay: var(--d, 0s);
         }
         .link-item::after, .card::after {
@@ -456,9 +451,7 @@
         .card {
             position: relative;
             contain: layout style;
-            background: var(--glass);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(255, 255, 255, 0.88);
             border: 1px solid var(--glass-border);
             border-radius: 22px;
             overflow: hidden;
@@ -466,8 +459,8 @@
             text-decoration: none;
             color: var(--ink);
             display: block;
-            transition: transform 0.36s var(--spring), box-shadow 0.34s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease);
-            animation: rise 0.55s var(--ease) both;
+            transition: transform 0.34s var(--spring), box-shadow 0.3s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
+            animation: rise 0.45s var(--ease) both;
             animation-delay: var(--d, 0s);
         }
         a.card:hover { transform: translateY(-4px) scale(1.01); background: var(--glass-strong); border-color: rgba(10, 132, 255, 0.45); box-shadow: 0 18px 40px rgba(10, 132, 255, 0.14), inset 0 1px 0 rgba(255,255,255,0.98); }
@@ -536,7 +529,6 @@
         @keyframes softBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 
         .beta-live { display: inline-flex; align-items: center; gap: 7px; color: var(--green); font-weight: 700; font-size: 0.8rem; margin-bottom: 8px; }
-        .beta-inline-link { color: var(--accent-dark); font-weight: 700; text-decoration: none; border-bottom: 1px dashed var(--accent); }
         .beta-actions { display: flex; flex-direction: column; gap: 10px; }
         .beta-btn {
             display: flex; align-items: center; justify-content: center; gap: 9px;
@@ -547,8 +539,6 @@
         .beta-btn:hover { transform: translateY(-1px); }
         .beta-btn:active { transform: scale(0.98); }
         .beta-btn-primary { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); color: #ffffff; box-shadow: 0 8px 20px rgba(10, 132, 255, 0.25); }
-        .beta-btn-whatsapp { background: #e6f7ec; border: 1px solid #bfe8cd; color: #0d7a3f; }
-        .beta-btn-whatsapp:hover { box-shadow: var(--shadow-sm); }
 
         /* ---------- Carte Soutenir ---------- */
         .support-card { padding: 22px; text-align: left; }
@@ -562,12 +552,6 @@
             transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
         }
         .support-btn:hover { background: #d3e8ff; box-shadow: var(--shadow-sm); transform: translateY(-1px); }
-
-        /* ---------- État vide ---------- */
-        .empty-state { text-align: center; padding: 60px 20px 30px; display: flex; flex-direction: column; align-items: center; }
-        .empty-state-icon { font-size: 2.4rem; color: #b9d2ee; margin-bottom: 18px; }
-        .empty-state-title { font-size: 1.05rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
-        .empty-state-sub { font-size: 0.88rem; color: var(--muted); }
 
         /* ---------- Pied de page ---------- */
         .footer { text-align: center; margin-top: 36px; font-size: 0.78rem; color: var(--muted); }
@@ -764,11 +748,7 @@
         }
         #app-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        /* ---------- Apparition au défilement ---------- */
-        .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
-        .reveal.in { opacity: 1; transform: translateY(0); }
-
-        @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+        @keyframes rise { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
         /* ---------- Adaptation PC / tablette ---------- */
         @media (min-width: 768px) {
@@ -795,7 +775,6 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
             html { scroll-behavior: auto; }
-            .reveal { opacity: 1; transform: none; }
         }
     </style>
 </head>
@@ -927,7 +906,7 @@
             </div>
         </div>
 
-        <div class="card support-card reveal">
+        <div class="card support-card">
             <div class="card-title">🚀 Vers la sortie de Lv-UP STORE</div>
             <div class="card-desc">
                 キ𝗞𝗶𝗱𝗱𝗼シ développe actuellement Lv-UP STORE, une nouvelle plateforme de jeux et services.<br><br>
@@ -948,7 +927,7 @@
         <div class="card-grid">
 
             <!-- 🏪 PROPRIÉTÉ 1 — Lv-UP STORE (bêta ouverte) -->
-            <div class="card reveal" id="beta-lvup-card">
+            <div class="card" id="beta-lvup-card">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                          src="https://www.gamelvup.com/lvupstore%20banner.jpg"
@@ -974,7 +953,7 @@
             </div>
 
             <!-- 🎮 PROPRIÉTÉ 2 — GAME Lv-UP -->
-            <a class="card reveal" href="https://gamelvup.com" target="_blank" rel="noopener noreferrer">
+            <a class="card" href="https://gamelvup.com" target="_blank" rel="noopener noreferrer">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                          src="https://www.gamelvup.com/socialbare%20light.jpg"
@@ -992,7 +971,7 @@
             </a>
 
             <!-- 🍎 PROPRIÉTÉ 3 — iOS GAMES -->
-            <a class="card reveal" href="https://ios.gamelvup.com" target="_blank" rel="noopener noreferrer">
+            <a class="card" href="https://ios.gamelvup.com" target="_blank" rel="noopener noreferrer">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                          src="https://ios.gamelvup.com/iOS%20Games%20SocialBar%20image.jpg"
@@ -1024,7 +1003,7 @@
         <div class="card-grid" id="download-games-grid">
 
             <!-- 📥 BLUR -->
-            <a class="card reveal" id="blur-card" href="blur.html">
+            <a class="card" id="blur-card" data-slug="blur" href="blur.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://i.ibb.co/jPXyMJdZ/images-2.webp"
@@ -1040,7 +1019,7 @@
             </a>
 
             <!-- 📥 CALL OF DUTY: MODERN WARFARE 4 -->
-            <a class="card reveal" id="codmw4-card" href="codmw4.html">
+            <a class="card" id="codmw4-card" data-slug="codmw4" href="codmw4.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://i.ibb.co/SDYWkGn5/images.webp"
@@ -1056,7 +1035,7 @@
             </a>
 
             <!-- 📥 EA SPORTS FIFA 23 — Nintendo Switch Legacy Edition -->
-            <a class="card reveal" id="fifa23-card" href="fifa23.html">
+            <a class="card" id="fifa23-card" data-slug="fifa23" href="fifa23.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg"
@@ -1072,7 +1051,7 @@
             </a>
 
             <!-- 📥 GRAND THEFT AUTO IV -->
-            <a class="card reveal" id="gta4-card" href="gta4.html">
+            <a class="card" id="gta4-card" data-slug="gta4" href="gta4.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://cdn.cloudflare.steamstatic.com/steam/apps/12210/header.jpg"
@@ -1088,7 +1067,7 @@
             </a>
 
             <!-- 📥 GRAND THEFT AUTO V -->
-            <a class="card reveal" id="gta5-card" href="gta5.html">
+            <a class="card" id="gta5-card" data-slug="gta5" href="gta5.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
@@ -1104,7 +1083,7 @@
             </a>
 
             <!-- 📥 NARUTO X BORUTO — ULTIMATE NINJA STORM CONNECTIONS -->
-            <a class="card reveal" id="naruto-card" href="narutostorm.html">
+            <a class="card" id="naruto-card" data-slug="narutostorm" href="narutostorm.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://cdn.cloudflare.steamstatic.com/steam/apps/1020790/header.jpg"
@@ -1120,7 +1099,7 @@
             </a>
 
             <!-- 📥 PPSSPP — PC -->
-            <a class="card reveal" id="ppsspp-card" href="ppsspp.html">
+            <a class="card" id="ppsspp-card" data-slug="ppsspp" href="ppsspp.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://i.ibb.co/q39SGNtk/images-4.webp"
@@ -1546,8 +1525,8 @@
         });
     });
 
-    // Clic boutons Lv-UP STORE (Play Store / canal WhatsApp)
-    document.querySelectorAll('#beta-lvup-card .beta-btn, #beta-lvup-card .beta-inline-link').forEach(link => {
+    // Clic bouton Play Store Lv-UP STORE
+    document.querySelectorAll('#beta-lvup-card .beta-btn').forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
             playSfx('click');
@@ -1565,7 +1544,7 @@
             const url = card.href;
             playSfx('click');
             sessionStorage.setItem('kiddo_from_game', '1');
-            setTimeout(() => { window.location.href = url; }, 110);
+            setTimeout(() => { window.location.href = url; }, 60);
         });
     }
 
@@ -1575,7 +1554,7 @@
         }[c]));
     }
 
-    // Synchronisation du catalogue de jeux PC avec la base Neon (/api/games)
+    // Synchronisation sans flash (mise à jour DOM sur place) avec la base Neon (/api/games)
     let gamesSynced = false;
     function syncGamesFromDb() {
         if (gamesSynced || !downloadGrid || !window.fetch) return;
@@ -1584,31 +1563,61 @@
             .then(r => r.ok ? r.json() : null)
             .then(data => {
                 if (!data || !data.ok || !Array.isArray(data.games) || data.games.length === 0) return;
-                downloadGrid.innerHTML = data.games.map(g => {
-                    const dlBadge = g.download_count > 0
-                        ? `<span class="game-dl-count"><i class="fas fa-arrow-down"></i> ${Number(g.download_count)}</span>`
-                        : '';
-                    return `
-                        <a class="card reveal in" data-slug="${escHtml(g.slug)}" href="${escHtml(g.page_url)}">
-                            <div class="card-media">
-                                <img class="card-img" loading="lazy" decoding="async"
-                                     src="${escHtml(g.image_url)}"
-                                     alt="${escHtml(g.title)}"
-                                     onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
-                            </div>
-                            <div class="img-placeholder"><i class="${escHtml(g.icon_class || 'fas fa-gamepad')}"></i></div>
-                            <div class="card-body">
-                                <div class="card-title">${escHtml(g.title)}</div>
-                                <div class="card-desc">${escHtml(g.description)}</div>
-                                <div class="card-foot">
-                                    <span class="card-cta"><i class="fas fa-download"></i> Télécharger</span>
-                                    ${dlBadge}
-                                </div>
-                            </div>
-                        </a>`;
-                }).join('');
+                const bySlug = {};
+                downloadGrid.querySelectorAll('a.card[data-slug]').forEach(el => {
+                    bySlug[el.dataset.slug] = el;
+                });
+                const seen = new Set();
+                data.games.forEach(g => {
+                    seen.add(g.slug);
+                    let card = bySlug[g.slug];
+                    if (card) {
+                        const t = card.querySelector('.card-title');
+                        const d = card.querySelector('.card-desc');
+                        const img = card.querySelector('.card-img');
+                        if (t && t.textContent !== g.title) t.textContent = g.title;
+                        if (d && d.textContent !== g.description) d.textContent = g.description;
+                        if (img && img.getAttribute('src') !== g.image_url) img.src = g.image_url;
+                        if (card.getAttribute('href') !== g.page_url) card.href = g.page_url;
+                        if (g.download_count > 0) {
+                            const body = card.querySelector('.card-body');
+                            let foot = card.querySelector('.card-foot');
+                            if (!foot && body) {
+                                const cta = body.querySelector('.card-cta');
+                                foot = document.createElement('div');
+                                foot.className = 'card-foot';
+                                if (cta) foot.appendChild(cta);
+                                body.appendChild(foot);
+                            }
+                            if (foot) {
+                                let badge = foot.querySelector('.game-dl-count');
+                                if (!badge) {
+                                    badge = document.createElement('span');
+                                    badge.className = 'game-dl-count';
+                                    foot.appendChild(badge);
+                                }
+                                badge.innerHTML = '<i class="fas fa-arrow-down"></i> ' + Number(g.download_count);
+                            }
+                        }
+                    } else {
+                        const tmp = document.createElement('div');
+                        const dlBadge = g.download_count > 0
+                            ? `<span class="game-dl-count"><i class="fas fa-arrow-down"></i> ${Number(g.download_count)}</span>`
+                            : '';
+                        tmp.innerHTML = `<a class="card" data-slug="${escHtml(g.slug)}" href="${escHtml(g.page_url)}"><div class="card-media"><img class="card-img" loading="lazy" decoding="async" src="${escHtml(g.image_url)}" alt="${escHtml(g.title)}" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';"></div><div class="img-placeholder"><i class="${escHtml(g.icon_class || 'fas fa-gamepad')}"></i></div><div class="card-body"><div class="card-title">${escHtml(g.title)}</div><div class="card-desc">${escHtml(g.description)}</div><div class="card-foot"><span class="card-cta"><i class="fas fa-download"></i> Télécharger</span>${dlBadge}</div></div></a>`;
+                        downloadGrid.appendChild(tmp.firstElementChild);
+                    }
+                });
+                Object.keys(bySlug).forEach(slug => {
+                    if (!seen.has(slug)) bySlug[slug].style.display = 'none';
+                });
             })
             .catch(() => {});
+    }
+    if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => syncGamesFromDb(), { timeout: 1500 });
+    } else {
+        setTimeout(syncGamesFromDb, 800);
     }
 
     async function submitGameVote(e) {
@@ -1617,7 +1626,7 @@
         const btn = document.getElementById('vote-submit-btn');
         const name = (inp ? inp.value : '').trim();
         if (name.length < 2) {
-            showToast('Entre le nom du jeu souhaité !');
+            showAppToast('Entre le nom du jeu souhaité !', '#f59f00');
             return;
         }
         playSfx('click');
@@ -1632,13 +1641,13 @@
             if (res.ok && data && data.ok) {
                 playSfx('ready');
                 if (inp) inp.value = '';
-                showToast('Vote enregistré pour « ' + data.vote.game_name + ' » (' + data.vote.votes + ') !');
+                showAppToast('Vote enregistré pour « ' + data.vote.game_name + ' » (' + data.vote.votes + ') !', '#0a9d58');
                 closeVotePopup();
             } else {
-                showToast((data && data.error) || 'Impossible d’enregistrer le vote.');
+                showAppToast((data && data.error) || 'Impossible d’enregistrer le vote.', '#e03131');
             }
         } catch (err) {
-            showToast('Connexion impossible pour le moment.');
+            showAppToast('Connexion impossible pour le moment.', '#e03131');
         } finally {
             if (btn) btn.disabled = false;
         }
@@ -1754,10 +1763,8 @@
     /* ---------- Ouverture de Kiddo Services (page dédiée) ---------- */
     function openKiddoServices() {
         playSfx('click');
-        setTimeout(() => { window.location.href = 'Kiddo_Services.html'; }, 110);
+        setTimeout(() => { window.location.href = 'Kiddo_Services.html'; }, 60);
     }
-    // Ancien nom conservé pour compatibilité
-    function handleKsFabClick() { openKiddoServices(); }
 
     /* ============================================================
        ✨ PARTICULES BLANCHES — défilement très lent
@@ -1802,11 +1809,14 @@
         sctx.fillStyle = grad;
         sctx.fillRect(0, 0, 16, 16);
 
-        function frame() {
+        let lastTs = 0;
+        function frame(ts) {
+            if (ts && ts - lastTs < 32) { raf = requestAnimationFrame(frame); return; }
+            lastTs = ts || 0;
             ctx.clearRect(0, 0, W, H);
             for (const d of dots) {
-                d.y -= d.speed;
-                d.x += d.drift + Math.sin(d.tw += 0.004) * 0.08;
+                d.y -= d.speed * 1.5;
+                d.x += d.drift * 1.5 + Math.sin(d.tw += 0.006) * 0.1;
                 if (d.y < -12) Object.assign(d, makeDot(false));
                 if (d.x < -12) d.x = W + 12;
                 if (d.x > W + 12) d.x = -12;
@@ -1834,26 +1844,6 @@
         }
     })();
 
-    /* ============================================================
-       ✨ APPARITION AU DÉFILEMENT — cartes et sections
-    ============================================================ */
-    (function() {
-        const els = document.querySelectorAll('.reveal');
-        if (!els.length) return;
-        if (!('IntersectionObserver' in window)) {
-            els.forEach(el => el.classList.add('in'));
-            return;
-        }
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('in');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12 });
-        els.forEach(el => observer.observe(el));
-    })();
     /* ---------- Blocage du scroll arrière-plan quand une popup est ouverte ---------- */
     (function() {
         function syncScrollLock() {
