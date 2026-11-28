@@ -436,11 +436,6 @@
         a.card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-md); }
         .card-media { position: relative; width: 100%; height: 170px; overflow: hidden; background: var(--accent-soft); }
         .card-media .card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
-        .card-preview {
-            position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; border: 0;
-            pointer-events: none; opacity: 0; transition: opacity 0.6s ease;
-        }
-        .card-preview.visible { opacity: 1; }
         .card-media-icon {
             position: absolute; inset: 0;
             display: flex; align-items: center; justify-content: center;
@@ -869,13 +864,12 @@
         <div class="card-grid">
 
             <!-- 📥 BLUR -->
-            <a class="card reveal" id="blur-card" data-video="XyYmjedmAyY" href="blur.html">
+            <a class="card reveal" id="blur-card" href="blur.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://i.ibb.co/jPXyMJdZ/images-2.webp"
                      alt="BLUR"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
-                    <iframe class="card-preview" title="Aperçu gameplay" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="lazy"></iframe>
                 </div>
                 <div class="img-placeholder"><i class="fas fa-flag-checkered"></i></div>
                 <div class="card-body">
@@ -886,13 +880,12 @@
             </a>
 
             <!-- 📥 CALL OF DUTY: MODERN WARFARE 4 -->
-            <a class="card reveal" id="codmw4-card" data-video="REMPLACEZ_ID_VIDEO" href="codmw4.html">
+            <a class="card reveal" id="codmw4-card" href="codmw4.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://i.ibb.co/SDYWkGn5/images.webp"
                      alt="Call of Duty: Modern Warfare 4"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
-                    <iframe class="card-preview" title="Aperçu gameplay" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="lazy"></iframe>
                 </div>
                 <div class="img-placeholder"><i class="fas fa-gamepad"></i></div>
                 <div class="card-body">
@@ -903,13 +896,12 @@
             </a>
 
             <!-- 📥 EA SPORTS FIFA 23 — Nintendo Switch Legacy Edition -->
-            <a class="card reveal" id="fifa23-card" data-video="REMPLACEZ_ID_VIDEO" href="fifa23.html">
+            <a class="card reveal" id="fifa23-card" href="fifa23.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg"
                      alt="EA SPORTS FIFA 23 (Nintendo Switch Legacy Edition)"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
-                    <iframe class="card-preview" title="Aperçu gameplay" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="lazy"></iframe>
                 </div>
                 <div class="img-placeholder"><i class="fas fa-futbol"></i></div>
                 <div class="card-body">
@@ -920,13 +912,12 @@
             </a>
 
             <!-- 📥 FIFA 26 (MODE) -->
-            <a class="card reveal" id="fifa26-card" data-video="REMPLACEZ_ID_VIDEO" href="fifa26.html">
+            <a class="card reveal" id="fifa26-card" href="fifa26.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://files.catbox.moe/v4syx8.webp"
                      alt="FIFA 26 (Mode)"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
-                    <iframe class="card-preview" title="Aperçu gameplay" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="lazy"></iframe>
                 </div>
                 <div class="img-placeholder"><i class="fas fa-futbol"></i></div>
                 <div class="card-body">
@@ -937,13 +928,12 @@
             </a>
 
             <!-- 📥 GRAND THEFT AUTO IV -->
-            <a class="card reveal" id="gta4-card" data-video="REMPLACEZ_ID_VIDEO" href="gta4.html">
+            <a class="card reveal" id="gta4-card" href="gta4.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://cdn.cloudflare.steamstatic.com/steam/apps/12210/header.jpg"
                      alt="Grand Theft Auto IV"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
-                    <iframe class="card-preview" title="Aperçu gameplay" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="lazy"></iframe>
                 </div>
                 <div class="img-placeholder"><i class="fas fa-gamepad"></i></div>
                 <div class="card-body">
@@ -954,13 +944,12 @@
             </a>
 
             <!-- 📥 GRAND THEFT AUTO V -->
-            <a class="card reveal" id="gta5-card" data-video="uOBFZBcfksY" href="gta5.html">
+            <a class="card reveal" id="gta5-card" href="gta5.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
                      alt="Grand Theft Auto V"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
-                    <iframe class="card-preview" title="Aperçu gameplay" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="lazy"></iframe>
                 </div>
                 <div class="img-placeholder"><i class="fas fa-gamepad"></i></div>
                 <div class="card-body">
@@ -971,13 +960,12 @@
             </a>
 
             <!-- 📥 GTA SAN ANDREAS — THE DEFINITIVE EDITION -->
-            <a class="card reveal" id="gtasa-card" data-video="UmH3yT3sk98" href="gtasa.html">
+            <a class="card reveal" id="gtasa-card" href="gtasa.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://i.ibb.co/8DRQDvNb/images-3.webp"
                      alt="GTA San Andreas: The Definitive Edition"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
-                    <iframe class="card-preview" title="Aperçu gameplay" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="lazy"></iframe>
                 </div>
                 <div class="img-placeholder"><i class="fas fa-gamepad"></i></div>
                 <div class="card-body">
@@ -988,13 +976,12 @@
             </a>
 
             <!-- 📥 NARUTO X BORUTO — ULTIMATE NINJA STORM CONNECTIONS -->
-            <a class="card reveal" id="naruto-card" data-video="REMPLACEZ_ID_VIDEO" href="narutostorm.html">
+            <a class="card reveal" id="naruto-card" href="narutostorm.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://cdn.cloudflare.steamstatic.com/steam/apps/1020790/header.jpg"
                      alt="NARUTO X BORUTO: Ultimate Ninja STORM CONNECTIONS"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
-                    <iframe class="card-preview" title="Aperçu gameplay" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="lazy"></iframe>
                 </div>
                 <div class="img-placeholder"><i class="fas fa-gamepad"></i></div>
                 <div class="card-body">
@@ -1005,13 +992,12 @@
             </a>
 
             <!-- 📥 PPSSPP — Android/iOS -->
-            <a class="card reveal" id="ppsspp-card" data-video="REMPLACEZ_ID_VIDEO" href="ppsspp.html">
+            <a class="card reveal" id="ppsspp-card" href="ppsspp.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
                      src="https://i.ibb.co/q39SGNtk/images-4.webp"
                      alt="PPSSPP"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
-                    <iframe class="card-preview" title="Aperçu gameplay" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="lazy"></iframe>
                 </div>
                 <div class="img-placeholder"><i class="fas fa-compact-disc"></i></div>
                 <div class="card-body">
@@ -1261,52 +1247,6 @@
         });
     });
 
-    /* ============================================================
-       🎬 APERÇU GAMEPLAY ANIMÉ — cartes de jeux (onglet Téléchargement)
-       Affiche la couverture, puis lance la vidéo en boucle après 2s
-       UNIQUEMENT si la carte est visible à l'écran (économie data/batterie).
-       Pour activer un jeu : remplacez data-video="REMPLACEZ_ID_VIDEO"
-       par l'ID YouTube de la vidéo gameplay (ex: dQw4w9WgXcQ).
-    ============================================================ */
-    (function() {
-        const PREVIEW_DELAY = 2000; // 2 secondes
-        const previewTimers = new WeakMap();
-
-        function startPreview(card) {
-            const iframe = card.querySelector('.card-preview');
-            const videoId = card.dataset.video;
-            if (!iframe || !videoId || videoId.indexOf('REMPLACEZ') === 0) return;
-            const timer = setTimeout(() => {
-                iframe.src = 'https://www.youtube.com/embed/' + videoId +
-                    '?autoplay=1&mute=1&loop=1&playlist=' + videoId +
-                    '&controls=0&modestbranding=1&playsinline=1&rel=0';
-                iframe.classList.add('visible');
-            }, PREVIEW_DELAY);
-            previewTimers.set(card, timer);
-        }
-
-        function stopPreview(card) {
-            const timer = previewTimers.get(card);
-            if (timer) clearTimeout(timer);
-            previewTimers.delete(card);
-            const iframe = card.querySelector('.card-preview');
-            if (iframe && iframe.classList.contains('visible')) {
-                iframe.classList.remove('visible');
-                iframe.src = '';
-            }
-        }
-
-        const previewCards = document.querySelectorAll('#tab-download .card[data-video]');
-        if (previewCards.length && 'IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) startPreview(entry.target);
-                    else stopPreview(entry.target);
-                });
-            }, { threshold: 0.5 });
-            previewCards.forEach(card => observer.observe(card));
-        }
-    })();
 
     // Clic cartes propriétés externes (GAME Lv-UP / iOS GAMES)
     document.querySelectorAll('#tab-properties .card[href^="http"]').forEach(card => {
