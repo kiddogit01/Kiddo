@@ -1,78 +1,154 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 
   <url>
     <loc>https://kiddogamplay.vercel.app/</loc>
     <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://kiddogamplay.vercel.app/kiddo-banner.jpg?v=2</image:loc>
+      <image:title>キ𝗞𝗶𝗱𝗱𝗼シ — Bannière officielle</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kiddogamplay.vercel.app/kiddo-profile.jpg?v=2</image:loc>
+      <image:title>キ𝗞𝗶𝗱𝗱𝗼シ — Photo de profil officielle</image:title>
+    </image:image>
   </url>
 
   <url>
     <loc>https://kiddogamplay.vercel.app/Kiddo_Services.html</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kiddogamplay.vercel.app/Kiddo_Services-logo.webp</image:loc>
+      <image:title>Kiddo Services — Assistance &amp; Contact</image:title>
+    </image:image>
   </url>
 
   <url>
     <loc>https://kiddogamplay.vercel.app/gta5.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg</image:loc>
+      <image:title>Grand Theft Auto V (GTA 5) — PC</image:title>
+    </image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/z93m06A5Q4w/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Tutoriel d'installation GTA V</video:title>
-      <video:description>Tutoriel complet pour installer Grand Theft Auto V (GTA 5) sur PC.</video:description>
+      <video:title>Tutoriel d'installation GTA V sur PC</video:title>
+      <video:description>Tutoriel complet étape par étape pour installer Grand Theft Auto V (GTA 5) sur PC.</video:description>
       <video:player_loc>https://www.youtube.com/embed/z93m06A5Q4w</video:player_loc>
     </video:video>
   </url>
 
   <url>
     <loc>https://kiddogamplay.vercel.app/gta4.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://cdn.cloudflare.steamstatic.com/steam/apps/12210/header.jpg</image:loc>
+      <image:title>Grand Theft Auto IV (GTA 4) — PC</image:title>
+    </image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/z93m06A5Q4w/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Tutoriel d'installation GTA IV</video:title>
-      <video:description>Tutoriel complet pour installer Grand Theft Auto IV (GTA 4) sur PC.</video:description>
+      <video:title>Tutoriel d'installation GTA IV sur PC</video:title>
+      <video:description>Tutoriel complet étape par étape pour installer Grand Theft Auto IV (GTA 4) sur PC.</video:description>
       <video:player_loc>https://www.youtube.com/embed/z93m06A5Q4w</video:player_loc>
     </video:video>
   </url>
 
   <url>
-    <loc>https://kiddogamplay.vercel.app/blur.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://kiddogamplay.vercel.app/ppsspp.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://kiddogamplay.vercel.app/codmw4.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://i.ibb.co/SDYWkGn5/images.webp</image:loc>
+      <image:title>Call of Duty: Modern Warfare 4 — PC</image:title>
+    </image:image>
   </url>
 
   <url>
     <loc>https://kiddogamplay.vercel.app/fifa23.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg</image:loc>
+      <image:title>EA SPORTS FIFA 23 — PC</image:title>
+    </image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/I96dZH3Bo40/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Tutoriel d'installation EA SPORTS FIFA 23 (Nintendo Switch)</video:title>
+      <video:title>Tutoriel d'installation EA SPORTS FIFA 23 sur PC</video:title>
       <video:description>Tutoriel complet pour installer EA SPORTS FIFA 23 (Nintendo Switch Legacy Edition) sur PC.</video:description>
       <video:player_loc>https://www.youtube.com/embed/I96dZH3Bo40</video:player_loc>
     </video:video>
   </url>
 
   <url>
-    <loc>https://kiddogamplay.vercel.app/narutostorm.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://kiddogamplay.vercel.app/blur.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://i.ibb.co/jPXyMJdZ/images-2.webp</image:loc>
+      <image:title>BLUR — Jeu de course PC</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/XyYmjedmAyY/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Tutoriel d'installation BLUR sur PC</video:title>
+      <video:description>Tutoriel complet pour installer le jeu de course BLUR sur PC.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/XyYmjedmAyY</video:player_loc>
+    </video:video>
   </url>
 
   <url>
-    <loc>https://kiddogamplay.vercel.app/codmw4.html</loc>
+    <loc>https://kiddogamplay.vercel.app/narutostorm.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://cdn.cloudflare.steamstatic.com/steam/apps/1020790/header.jpg</image:loc>
+      <image:title>Naruto Shippuden: Ultimate Ninja STORM — PC</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://kiddogamplay.vercel.app/ppsspp.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://i.ibb.co/q39SGNtk/images-4.webp</image:loc>
+      <image:title>PPSSPP — Émulateur PSP pour PC</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://kiddogamplay.vercel.app/conditions-utilisation.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://kiddogamplay.vercel.app/politique-confidentialite.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://kiddogamplay.vercel.app/politique-cookies.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
   </url>
 
 </urlset>

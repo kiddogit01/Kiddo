@@ -1,40 +1,40 @@
-# キ𝗞𝗶𝗱𝗱𝗼シ — Kiddo Gamplay
+# キ𝗞𝗶𝗱𝗱𝗼シ — Liens Officiels & Kiddo Services
 
-> Site francophone (Côte d'Ivoire) de tutoriels d'installation de jeux vidéo et d'émulateurs sur PC (et applications mobiles via Lv-UP STORE / iOS GAMES), avec un outil de contact pour l'installation de jeux, la collaboration, les avis et la publicité.
+> Portail francophone officiel de キ𝗞𝗶𝗱𝗱𝗼シ (Côte d'Ivoire) regroupant ses réseaux sociaux, ses propriétés officielles (Lv-UP STORE, GAME Lv-UP, iOS GAMES), des guides d'installation de jeux vidéo sur PC et l'assistant de contact Kiddo Services.
 
-## À propos du créateur
+## Identité & Réseaux officiels
 - Nom de scène : キ𝗞𝗶𝗱𝗱𝗼シ (aussi écrit キKiddoシ, Kiddo, Kiddo Gamplay)
 - TikTok : https://www.tiktok.com/@syllakaramokojohnprivat
 - YouTube : https://youtube.com/@kiddo_gamplay
 - Instagram : https://www.instagram.com/kiddo_gamplay
 - Telegram : https://t.me/KiddoGamplay
-- WhatsApp (canal) : https://www.whatsapp.com/channel/0029VbCF1Ux4CrfalXO1Yh2Z
+- WhatsApp (canal officiel) : https://www.whatsapp.com/channel/0029VbCF1Ux4CrfalXO1Yh2Z
 - Facebook : https://www.facebook.com/profile.php?id=61577173139608
 - Snapchat : https://www.snapchat.com/add/kiddo_snap01
 
 ## Propriétés officielles
-- Lv-UP STORE (bêta ouverte sur le Play Store) : https://play.google.com/store/apps/details?id=com.gamelvupstore
-- GAME Lv-UP : https://gamelvup.com
-- iOS GAMES : https://ios.gamelvup.com
-
-Le site fournit des guides pas-à-pas et des liens de téléchargement tiers pour plusieurs jeux (GTA V, GTA IV, FIFA 23, Naruto Shippuden Ultimate Ninja Storm, Call of Duty MW4, Blur, émulateur PPSSPP sur PC, etc.). Il ne stocke aucune donnée utilisateur côté serveur : l'outil de contact "Kiddo Services" prépare un message que l'utilisateur envoie lui-même via WhatsApp ou e-mail.
+- **Lv-UP STORE** (bêta ouverte sur Google Play) : https://play.google.com/store/apps/details?id=com.gamelvupstore
+- **GAME Lv-UP** : https://gamelvup.com
+- **iOS GAMES** (jeux iPhone & iPad) : https://ios.gamelvup.com
 
 ## Pages principales
-- [Accueil](https://kiddogamplay.vercel.app/index.html) — liens officiels, réseaux sociaux, propriétés (Lv-UP STORE, GAME Lv-UP, iOS GAMES), accès aux jeux et à Kiddo Services
-- [Kiddo Services](https://kiddogamplay.vercel.app/Kiddo_Services.html) — installation de jeux, collaboration, avis, publicité, signalement de bug
-- [Politique de confidentialité](https://kiddogamplay.vercel.app/politique-confidentialite.html)
+- [Accueil](https://kiddogamplay.vercel.app/) — Liens officiels, propriétés (Lv-UP STORE, GAME Lv-UP, iOS GAMES), catalogue jeux PC et accès à Kiddo Services
+- [Kiddo Services](https://kiddogamplay.vercel.app/Kiddo_Services.html) — Assistant d'installation de jeux (Android, PC & consoles Android), collaborations, avis et publicité
 - [Conditions d'utilisation](https://kiddogamplay.vercel.app/conditions-utilisation.html)
+- [Politique de confidentialité](https://kiddogamplay.vercel.app/politique-confidentialite.html)
 - [Politique de cookies](https://kiddogamplay.vercel.app/politique-cookies.html)
 
-## Pages de jeux
-- [GTA 5](https://kiddogamplay.vercel.app/gta5.html)
-- [GTA 4](https://kiddogamplay.vercel.app/gta4.html)
-- [FIFA 23](https://kiddogamplay.vercel.app/fifa23.html)
-- [Naruto Shippuden Ultimate Ninja Storm](https://kiddogamplay.vercel.app/narutostorm.html)
-- [PPSSPP PC (émulateur PSP)](https://kiddogamplay.vercel.app/ppsspp.html)
-- [Blur](https://kiddogamplay.vercel.app/blur.html)
+## Jeux & Émulateur PC disponibles
+- [Grand Theft Auto V (GTA 5)](https://kiddogamplay.vercel.app/gta5.html)
+- [Grand Theft Auto IV (GTA 4)](https://kiddogamplay.vercel.app/gta4.html)
 - [Call of Duty: Modern Warfare 4](https://kiddogamplay.vercel.app/codmw4.html)
+- [EA SPORTS FIFA 23](https://kiddogamplay.vercel.app/fifa23.html)
+- [BLUR](https://kiddogamplay.vercel.app/blur.html)
+- [Naruto Shippuden: Ultimate Ninja STORM](https://kiddogamplay.vercel.app/narutostorm.html)
+- [PPSSPP PC (émulateur PSP pour Windows/macOS/Linux)](https://kiddogamplay.vercel.app/ppsspp.html)
 
-## Notes
-- Le site est gratuit et financé par la publicité (Monetag, Google AdSense), chargée uniquement après consentement de l'utilisateur.
-- Le contenu est en français.
+## Notes techniques & indexation
+- Sitemap XML : https://kiddogamplay.vercel.app/sitemap.xml
+- Les compteurs de popularité et votes de jeux PC sont persistés via PostgreSQL (API `/api/games`).
+- Le site est gratuit et financé par la publicité (Monetag / AdSense), avec gestion de consentement utilisateur.
+- Langue principale : français (`fr-CI`).
