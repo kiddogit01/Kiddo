@@ -11,8 +11,7 @@
     <title>Kiddo Services | キ𝗞𝗶𝗱𝗱𝗼シ</title>
     <meta name="description" content="Contactez キ𝗞𝗶𝗱𝗱𝗼シ pour une installation de jeux, une collaboration, un avis ou une demande de publicité.">
     <meta name="theme-color" content="#eaf3ff">
-    <link rel="preload" as="image" href="kiddo-banner.jpg" fetchpriority="high">
-    <link rel="preload" as="image" href="kiddo-profile.jpg" fetchpriority="high">
+    <link rel="preload" as="image" href="Kiddo_Services-logo.webp" fetchpriority="high">
     <link rel="icon" type="image/png" href="Kiddo_Services-logo.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,22 +108,18 @@
             font-family: 'Poppins', sans-serif; overflow-y: auto; overflow-x: hidden;
         }
         .ks-inner { max-width: 480px; margin: 0 auto; min-height: 100%; padding-bottom: 40px; position: relative; }
-        .ks-header {
-            position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
-            padding: 16px 20px; background: rgba(255,255,255,0.88); backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--ks-border);
+        .ks-top-actions {
+            display: flex; justify-content: flex-end; padding: 18px 20px 0;
+            position: relative; z-index: 3;
         }
-        .ks-header-left { display: flex; align-items: center; gap: 11px; }
-        .ks-header-logo { width: 36px; height: 36px; border-radius: 10px; background-image: var(--kiddo-logo); background-size: cover; background-position: center; }
-        .ks-header-title { font-family: 'Orbitron', sans-serif; font-size: 0.92rem; font-weight: 700; letter-spacing: 1px; }
-        .ks-header-title span { color: var(--ks-accent); }
         .ks-close-btn {
-            width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--ks-border);
+            width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--ks-border);
             background: #ffffff; color: var(--ks-sub);
+            box-shadow: 0 4px 14px rgba(14,42,74,0.08);
             display: flex; align-items: center; justify-content: center;
             cursor: pointer; transition: all 0.25s ease;
         }
-        .ks-close-btn:hover { color: var(--ks-red); border-color: var(--ks-red); background: #fdecec; }
+        .ks-close-btn:hover { color: var(--ks-red); border-color: var(--ks-red); background: #fdecec; transform: translateY(-1px); }
 
         .ks-bubble {
             position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
@@ -132,11 +127,18 @@
             border: 1px solid rgba(10,132,255,0.10);
         }
 
-        .ks-home { padding: 26px 20px 10px; position: relative; z-index: 2; }
-        .ks-hero { text-align: center; margin-bottom: 26px; }
-        .ks-hero-emoji { font-size: 2.6rem; margin-bottom: 10px; }
-        .ks-hero-title { font-family: 'Orbitron', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
-        .ks-hero-desc { font-size: 0.86rem; color: var(--ks-sub); line-height: 1.7; max-width: 340px; margin: 0 auto; }
+        .ks-home { padding: 10px 20px 10px; position: relative; z-index: 2; }
+        .ks-hero { text-align: center; margin-bottom: 28px; animation: ksRise 0.65s cubic-bezier(0.22,0.61,0.36,1) both; }
+        .ks-hero-logo {
+            width: 84px; height: 84px; border-radius: 22px; object-fit: cover;
+            display: block; margin: 0 auto 14px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 10px 28px rgba(10,132,255,0.20);
+        }
+        .ks-hero-brand { font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 6px; }
+        .ks-hero-brand span { color: var(--ks-accent); }
+        .ks-hero-title { font-size: 0.92rem; font-weight: 600; color: var(--ks-text); margin-bottom: 10px; }
+        .ks-hero-desc { font-size: 0.86rem; color: var(--ks-sub); line-height: 1.7; max-width: 360px; margin: 0 auto; }
 
         .ks-cta-btn {
             display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
@@ -147,12 +149,14 @@
         }
         .ks-cta-btn:active { transform: scale(0.97); }
 
-        .ks-preview-grid { display: flex; flex-direction: column; gap: 10px; }
+        .ks-preview-grid { display: flex; flex-direction: column; gap: 12px; animation: ksRise 0.65s cubic-bezier(0.22,0.61,0.36,1) 0.08s both; }
         .ks-preview-card {
-            display: flex; align-items: center; gap: 13px; padding: 14px 16px;
-            background: var(--ks-card); border: 1px solid var(--ks-border); border-radius: 14px;
-            cursor: pointer; transition: all 0.25s ease;
+            display: flex; align-items: center; gap: 14px; padding: 15px 16px;
+            background: var(--ks-card); border: 1px solid var(--ks-border); border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(14,42,74,0.06);
+            cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
+        .ks-preview-card:hover { transform: translateY(-2px); border-color: rgba(10,132,255,0.35); box-shadow: 0 10px 24px rgba(10,132,255,0.12); }
         .ks-preview-card:active { transform: scale(0.98); }
         .ks-preview-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
         .ks-preview-text b { display: block; font-size: 0.85rem; margin-bottom: 2px; }
@@ -310,35 +314,6 @@
         }
         .ks-inner { z-index: 1; }
 
-        /* ---------- Bannière + carte profil (comme l'accueil) ---------- */
-        .ks-banner {
-            position: relative; height: 150px; border-radius: 20px; overflow: hidden;
-            box-shadow: 0 10px 30px rgba(14,42,74,0.10);
-            background: linear-gradient(135deg, #00d4ff 0%, #0a84ff 55%, #2b5cff 100%);
-            animation: ksRise 0.7s cubic-bezier(0.22,0.61,0.36,1) both;
-        }
-        .ks-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
-        .ks-profile-card {
-            position: relative; margin: -44px 10px 0; background: #ffffff;
-            border: 1px solid var(--ks-border); border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(14,42,74,0.10);
-            padding: 0 18px 18px; text-align: center;
-            animation: ksRise 0.7s cubic-bezier(0.22,0.61,0.36,1) 0.08s both;
-        }
-        .ks-avatar-wrap { width: 92px; height: 92px; margin: -40px auto 10px; }
-        .ks-avatar {
-            width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
-            border: 4px solid #ffffff; box-shadow: 0 8px 24px rgba(14,42,74,0.22);
-            display: block; background: #e3f0ff;
-        }
-        .ks-username {
-            font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 700;
-            color: var(--ks-text); display: flex; align-items: center; justify-content: center; gap: 7px;
-        }
-        .ks-username .verified { color: var(--ks-accent); font-size: 0.9rem; }
-        .ks-handle { margin-top: 3px; font-size: 0.82rem; color: var(--ks-sub); font-weight: 500; }
-        .ks-handle a { color: var(--ks-accent2); text-decoration: none; font-weight: 600; }
-        .ks-handle a:hover { text-decoration: underline; }
         @keyframes ksRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
         @media (prefers-reduced-motion: reduce) {
@@ -349,14 +324,16 @@
         @media (min-width: 768px) {
             .ks-inner { max-width: 680px; }
             .ks-page-inner { max-width: 680px; }
-            .ks-banner { height: 200px; }
-            .ks-preview-grid { display: grid; grid-template-columns: 1fr 1fr; }
+            .ks-top-actions { padding-top: 28px; }
+            .ks-hero-logo { width: 92px; height: 92px; }
+            .ks-hero-brand { font-size: 1.45rem; }
+            .ks-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+            .ks-preview-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
             .ks-hero-desc { max-width: 480px; }
         }
         @media (min-width: 1024px) {
             .ks-inner { max-width: 760px; }
             .ks-page-inner { max-width: 760px; }
-            .ks-banner { height: 230px; }
             .ks-cover-grid { grid-template-columns: repeat(4, 1fr); }
         }
 
@@ -391,29 +368,16 @@
         <div class="ks-bubble" style="width:220px;height:220px;top:-60px;right:-80px;"></div>
         <div class="ks-bubble" style="width:160px;height:160px;bottom:8%;left:-60px;"></div>
 
-        <header class="ks-header">
-            <div class="ks-header-left">
-                <div class="ks-header-logo"></div>
-                <div class="ks-header-title">KIDDO <span>SERVICES</span></div>
-            </div>
-            <button class="ks-close-btn" aria-label="Fermer Kiddo Services" onclick="closeKiddoServices()">
+        <div class="ks-top-actions">
+            <button class="ks-close-btn" aria-label="Retour à l'accueil" onclick="closeKiddoServices()">
                 <i class="fas fa-xmark"></i>
             </button>
-        </header>
+        </div>
 
         <div class="ks-home">
-            <div class="ks-banner">
-                <img src="kiddo-banner.jpg" alt="Bannière キ𝗞𝗶𝗱𝗱𝗼シ" width="1600" height="900" fetchpriority="high">
-            </div>
-            <div class="ks-profile-card">
-                <div class="ks-avatar-wrap">
-                    <img src="kiddo-profile.jpg" alt="キ𝗞𝗶𝗱𝗱𝗼シ" class="ks-avatar" width="512" height="512" fetchpriority="high">
-                </div>
-                <div class="ks-username">キ𝗞𝗶𝗱𝗱𝗼シ <i class="fas fa-circle-check verified"></i></div>
-                <p class="ks-handle"><a href="https://www.tiktok.com/@syllakaramokojohnprivat?_r=1&_t=ZN-9BlkoH1Yif5" target="_blank" rel="noopener noreferrer">@syllakaramokojohnprivat</a></p>
-            </div>
-            <div class="ks-hero" style="margin-top:22px;">
-                <div class="ks-hero-emoji">🎮</div>
+            <div class="ks-hero">
+                <img class="ks-hero-logo" src="Kiddo_Services-logo.webp" alt="Logo Kiddo Services" width="200" height="200" fetchpriority="high">
+                <div class="ks-hero-brand">KIDDO <span>SERVICES</span></div>
                 <div class="ks-hero-title">Assistance & Contact</div>
                 <p class="ks-hero-desc">
                     Installation de jeux sur Android, PC & consoles Android, collaborations
