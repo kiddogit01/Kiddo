@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://quge5.com">
     <link rel="dns-prefetch" href="https://n6wxm.com">
-    <script src="ads-guard.js"></script>
+    <script src="ads-guard.js?v=2"></script>
     <script src="https://quge5.com/88/tag.min.js" data-zone="266466" async data-cfasync="false"></script>
-    <script defer src="anti-adblock.js"></script>
+    <script defer src="anti-adblock.js?v=2"></script>
     <title>NARUTO X BORUTO: Ultimate Ninja STORM CONNECTIONS — Téléchargement & Tuto | キ𝗞𝗶𝗱𝗱𝗼シ</title>
     <meta name="description" content="Téléchargez NARUTO X BORUTO: Ultimate Ninja STORM CONNECTIONS pour PC sur キ𝗞𝗶𝗱𝗱𝗼シ : émulateur, firmware, prodkeys, fichier du jeu, et tutoriel d'installation étape par étape.">
     <link rel="icon" type="image/jpeg" href="https://cdn.cloudflare.steamstatic.com/steam/apps/1020790/header.jpg">
@@ -223,13 +223,35 @@
         }
         @keyframes popIn { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         .ad-countdown-ring {
-            width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 16px;
+            width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px;
             display: flex; align-items: center; justify-content: center;
             background: var(--accent-soft); border: 2px solid var(--accent);
             font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--accent-dark);
+            transition: all 0.25s var(--ease);
         }
-        .ad-popup-label { font-weight: 700; font-size: 0.95rem; color: var(--ink); margin-bottom: 4px; }
-        .ad-popup-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; line-height: 1.5; }
+        .ad-countdown-ring.ready {
+            background: #e6f9f0; border-color: var(--green); color: var(--green); font-size: 1.5rem;
+        }
+        .ad-popup-label { font-weight: 700; font-size: 0.98rem; color: var(--ink); margin-bottom: 6px; }
+        .ad-popup-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; line-height: 1.55; }
+        .ad-popup-actions { display: flex; gap: 10px; margin-top: 20px; }
+        .ad-popup-actions:empty { display: none; }
+        .ad-btn-dl, .ad-btn-cancel {
+            flex: 1; padding: 12px 14px; border-radius: 12px; border: none;
+            font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.88rem;
+            text-decoration: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 7px;
+            transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+        }
+        .ad-btn-dl {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: #ffffff; box-shadow: 0 6px 18px rgba(10,132,255,0.24);
+        }
+        .ad-btn-dl:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(10,132,255,0.3); }
+        .ad-btn-cancel {
+            background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink);
+        }
+        .ad-btn-cancel:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
 
         .confirm-popup-title { font-weight: 700; font-size: 0.95rem; color: var(--ink); margin-bottom: 20px; line-height: 1.45; }
         .confirm-actions { display: flex; gap: 10px; }
@@ -369,10 +391,15 @@
 ============================================================ -->
 <div class="ad-popup-overlay" id="ad-popup">
     <div class="ad-popup-box">
-        <div class="ad-countdown-ring" id="ad-countdown">10</div>
-        <div class="ad-popup-label" id="ad-popup-label">Votre téléchargement est prêt 📥</div>
-        <div class="ad-popup-sub" id="ad-popup-sub">Merci de patienter quelques secondes...</div>
-
+        <div class="ad-countdown-ring" id="ad-countdown">15</div>
+        <div class="ad-popup-label" id="ad-popup-label">Chargement du fichier...</div>
+        <div class="ad-popup-sub" id="ad-popup-sub">Préparation de votre téléchargement en cours...</div>
+        <div class="ad-popup-actions" id="ad-popup-actions">
+            <a href="#" class="ad-btn-dl" id="ad-dl-btn" target="_blank" rel="noopener noreferrer" style="display:none;">
+                <i class="fas fa-download"></i> Télécharger
+            </a>
+            <button type="button" class="ad-btn-cancel" id="ad-cancel-btn">Annuler</button>
+        </div>
     </div>
 </div>
 
@@ -386,11 +413,14 @@
     sndClick.volume = 0.4;
     function playClick() { sndClick.currentTime = 0; sndClick.play().catch(() => {}); }
 
-    /* ---------- Pub forcée (avant ouverture du lien + au retour) ---------- */
+    /* ---------- Popup chargement du fichier (décompte 15s + bouton Télécharger / Annuler + retour 10s) ---------- */
     const adPopup = document.getElementById('ad-popup');
     const adCountdown = document.getElementById('ad-countdown');
     const adPopupLabel = document.getElementById('ad-popup-label');
     const adPopupSub = document.getElementById('ad-popup-sub');
+    const adPopupActions = document.getElementById('ad-popup-actions');
+    const adDlBtn = document.getElementById('ad-dl-btn');
+    const adCancelBtn = document.getElementById('ad-cancel-btn');
     let awaitingAdReturn = false;
     let adCountdownInterval = null;
 
@@ -400,11 +430,67 @@
         );
     }
 
-    function showAdPopup(seconds, label, sub, onComplete) {
-        let remaining = seconds;
+    function cancelAdPopup() {
+        clearInterval(adCountdownInterval);
+        adCountdownInterval = null;
+        adPopup.classList.remove('show');
+    }
+
+    if (adCancelBtn) {
+        adCancelBtn.addEventListener('click', function() {
+            playClick();
+            cancelAdPopup();
+        });
+    }
+
+    if (adDlBtn) {
+        adDlBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const url = this.href;
+            playClick();
+            cancelAdPopup();
+            kiddoOpen(url);
+            awaitingAdReturn = true;
+        });
+    }
+
+    function showFilePrepPopup(url) {
+        let remaining = 15;
+        adCountdown.classList.remove('ready');
         adCountdown.textContent = remaining;
-        adPopupLabel.textContent = label;
-        adPopupSub.textContent = sub;
+        adPopupLabel.textContent = 'Chargement du fichier...';
+        adPopupSub.textContent = 'Préparation de votre lien de téléchargement en cours...';
+        adDlBtn.href = url;
+        adDlBtn.style.display = 'none';
+        adCancelBtn.style.display = 'flex';
+        adPopupActions.style.display = 'flex';
+        adPopup.classList.add('show');
+        injectMonetagVignette();
+
+        clearInterval(adCountdownInterval);
+        adCountdownInterval = setInterval(() => {
+            remaining--;
+            if (remaining > 0) {
+                adCountdown.textContent = remaining;
+            } else {
+                clearInterval(adCountdownInterval);
+                adCountdownInterval = null;
+                adCountdown.classList.add('ready');
+                adCountdown.innerHTML = '<i class="fas fa-check"></i>';
+                adPopupLabel.textContent = 'Fichier prêt !';
+                adPopupSub.textContent = 'Cliquez sur Télécharger pour lancer le téléchargement.';
+                adDlBtn.style.display = 'flex';
+            }
+        }, 1000);
+    }
+
+    function showReturnAdPopup() {
+        let remaining = 10;
+        adCountdown.classList.remove('ready');
+        adCountdown.textContent = remaining;
+        adPopupLabel.textContent = 'Votre téléchargement est prêt 📥';
+        adPopupSub.textContent = 'Merci de patienter quelques secondes...';
+        adPopupActions.style.display = 'none';
         adPopup.classList.add('show');
         injectMonetagVignette();
 
@@ -414,30 +500,28 @@
             adCountdown.textContent = remaining > 0 ? remaining : 0;
             if (remaining <= 0) {
                 clearInterval(adCountdownInterval);
+                adCountdownInterval = null;
                 adPopup.classList.remove('show');
-                if (onComplete) onComplete();
             }
         }, 1000);
     }
 
-    // Détecte le retour sur l'onglet après un clic téléchargement (nouvel onglet fermé / quitté)
+    // Détecte le retour sur l'onglet après un clic sur Télécharger
     document.addEventListener('visibilitychange', function() {
         if (document.visibilityState === 'visible' && awaitingAdReturn) {
             awaitingAdReturn = false;
-            showAdPopup(10, 'Votre téléchargement est prêt 📥', 'Merci de patienter quelques secondes...');
+            showReturnAdPopup();
         }
     });
 
-    // Clic téléchargement : popup 15s (avec pub) puis ouverture automatique du lien
+    // Clic bouton de téléchargement : popup préparation 15s (avec Annuler) puis bouton Télécharger
     document.querySelectorAll('.step-btn').forEach(btn => {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
-            const url = this.href;
             playClick();
-            showAdPopup(15, 'Redirection automatique 🔄', 'Vous serez redirigé automatiquement vers le lien de téléchargement.', () => {
-                kiddoOpenWithFallback(url);
-                awaitingAdReturn = true;
-            });
+            showFilePrepPopup(this.href);
+        });
+    });
         });
     });
     document.querySelector('.back-btn').addEventListener('click', function(e) {
