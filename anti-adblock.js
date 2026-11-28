@@ -17,12 +17,20 @@
     'use strict';
 
     var AD_TEST_URL     = 'https://quge5.com/88/tag.min.js'; // même domaine que la pub Monetag du site
-    var CHECK_DELAY_MS  = 400;    // délai avant la 1ère vérification (juste assez pour laisser les filtres s'appliquer)
+    var CHECK_DELAY_MS  = 350;    // délai avant la 1ère vérification
     var RECHECK_MS      = 3000;   // nouvelle vérification périodique tant que c'est bloqué
-    var SCRIPT_TIMEOUT  = 1800;   // au-delà, on considère que ça a échoué (marge gardée pour la 4G lente)
-    var RELOAD_KEY       = 'aab_auto_reload_at';
-    var RELOAD_COOLDOWN  = 4000;  // évite les boucles de rechargement
-    var wasBlocked       = false; // état précédent, pour détecter la transition bloqué → débloqué
+    var SCRIPT_TIMEOUT  = 2200;   // marge suffisante pour la 3G/4G lente sans faux positifs
+    var RELOAD_KEY      = 'aab_auto_reload_at';
+    var RELOAD_COOLDOWN = 4000;   // évite les boucles de rechargement
+    var wasBlocked      = false;  // état précédent, pour détecter la transition bloqué → débloqué
+    var guardObserver   = null;
+    var tagScriptFailed = false;
+
+    // Surveille dès le chargement si le script Monetag du <head> échoue
+    var headAdScript = document.querySelector('script[src*="quge5.com"]');
+    if (headAdScript) {
+        headAdScript.addEventListener('error', function () { tagScriptFailed = true; });
+    }
 
     function canAutoReload() {
         try {
@@ -171,9 +179,44 @@
         document.getElementById('aab-retry').addEventListener('click', function () {
             window.location.reload();
         });
+
+        startGuard();
+    }
+
+    function stopGuard() {
+        if (guardObserver) {
+            guardObserver.disconnect();
+            guardObserver = null;
+        }
+    }
+
+    // Empêche la suppression ou le masquage manuel de la popup tant que le blocage est actif
+    function startGuard() {
+        stopGuard();
+        if (!('MutationObserver' in window) || !wasBlocked) return;
+        var ovTarget = document.getElementById('aab-overlay');
+        guardObserver = new MutationObserver(function () {
+            if (!wasBlocked) return;
+            var ov = document.getElementById('aab-overlay');
+            var st = document.getElementById('aab-style');
+            if (!st) injectStyle();
+            if (!ov) {
+                showOverlay();
+                return;
+            }
+            var cs = getComputedStyle(ov);
+            if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) {
+                ov.remove();
+                showOverlay();
+            }
+        });
+        if (document.body) guardObserver.observe(document.body, { childList: true });
+        if (document.head) guardObserver.observe(document.head, { childList: true });
+        if (ovTarget) guardObserver.observe(ovTarget, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
     }
 
     function hideOverlay() {
+        stopGuard();
         var overlay = document.getElementById('aab-overlay');
         if (overlay) {
             var a = overlay.querySelector('#aab-audio');
@@ -184,29 +227,37 @@
         document.body.classList.remove('aab-locked');
     }
 
-    // Méthode 1 — bait div (attrape la plupart des extensions)
+    // Méthode 1 — bait div renforcé (taille IAB 300x250 + classes ciblage extensions)
     function detectViaBait(callback) {
+        if (!document.body) { callback(false); return; }
         var bait = document.createElement('div');
-        bait.className = 'ads ad ad-banner adsbox doubleclick ad-placement adbadge ' +
-                          'pub_300x250 pub_728x90 text-ad textAd text_ad adsbygoogle';
+        bait.id = 'ad-container';
+        bait.className = 'ads ad ad-banner adsbox doubleclick ad-placement adbadge ad-slot ' +
+                          'pub_300x250 pub_728x90 text-ad textAd text_ad adsbygoogle banner-ad';
+        bait.setAttribute('aria-hidden', 'true');
         bait.style.cssText = 'position:absolute!important;top:-9999px!important;' +
-                              'left:-9999px!important;width:1px!important;height:1px!important;';
+                              'left:-9999px!important;width:300px!important;height:250px!important;' +
+                              'pointer-events:none!important;';
         document.body.appendChild(bait);
         setTimeout(function () {
-            var blocked = !bait.offsetParent ||
+            var cs = getComputedStyle(bait);
+            var blocked = !bait.parentNode ||
                           bait.offsetHeight === 0 ||
-                          getComputedStyle(bait).display === 'none' ||
-                          getComputedStyle(bait).visibility === 'hidden';
+                          bait.offsetWidth === 0 ||
+                          cs.display === 'none' ||
+                          cs.visibility === 'hidden' ||
+                          parseFloat(cs.opacity) === 0;
             bait.remove();
             callback(blocked);
-        }, 100);
+        }, 80);
     }
 
-    // Méthode 2 — sonde réseau vers le domaine de la pub (détecte aussi les blocages DNS type AdGuard).
-    // On utilise fetch() : rien n'est exécuté ni ajouté à la page. (Avant, un nouveau <script> Monetag
-    // était injecté toutes les 3 s sans jamais être retiré → des dizaines de copies, des clics
-    // détournés en boucle et des requêtes inutiles vers Monetag.)
+    // Méthode 2 — sonde réseau légère (HEAD 0 octet) vers Monetag + intégrité de la balise <script>
     function detectViaScriptLoad(callback) {
+        if (!document.querySelector('script[src*="quge5.com"]')) {
+            callback(true);
+            return;
+        }
         var settled = false;
         var ctrl = ('AbortController' in window) ? new AbortController() : null;
         var timer = setTimeout(function () {
@@ -224,10 +275,15 @@
         }
         try {
             fetch(AD_TEST_URL + '?_=' + Date.now(), {
-                method: 'GET', mode: 'no-cors', cache: 'no-store', credentials: 'omit',
+                method: 'HEAD', mode: 'no-cors', cache: 'no-store', credentials: 'omit',
                 signal: ctrl ? ctrl.signal : undefined
-            }).then(function () { done(false); }, function () { done(true); });
-        } catch (e) { done(false); }
+            }).then(function () {
+                tagScriptFailed = false;
+                done(false);
+            }, function () {
+                done(true);
+            });
+        } catch (e) { done(tagScriptFailed); }
     }
 
     var recheckTimer = null;
@@ -236,38 +292,45 @@
     function runCheck() {
         clearTimeout(recheckTimer);
         lastRun = Date.now();
-        detectViaBait(function (baitBlocked) {
-            detectViaScriptLoad(function (scriptBlocked) {
-                var blocked = baitBlocked || scriptBlocked;
 
-                if (blocked) {
-                    wasBlocked = true;
-                    showOverlay();
-                    // Tant que c'est bloqué on revérifie, pour recharger dès que le bloqueur est coupé
-                    recheckTimer = setTimeout(runCheck, RECHECK_MS);
-                    return;
-                }
+        // Exécute les deux détections en parallèle pour un verdict plus rapide
+        var baitRes = null;
+        var netRes  = null;
 
-                if (wasBlocked && canAutoReload()) {
-                    // Le bloqueur vient d'être désactivé : le script pub chargé dans le <head> a
-                    // échoué et ne réessaiera pas tout seul → on recharge la page.
-                    markAutoReload();
-                    window.location.reload();
-                    return;
-                }
+        function evaluate() {
+            if (baitRes === null || netRes === null) return;
+            var blocked = baitRes || netRes;
 
-                // Pas de blocage : on s'arrête là (plus de vérification permanente en arrière-plan)
-                wasBlocked = false;
-                hideOverlay();
-            });
-        });
+            if (blocked) {
+                wasBlocked = true;
+                showOverlay();
+                recheckTimer = setTimeout(runCheck, RECHECK_MS);
+                return;
+            }
+
+            if (wasBlocked && canAutoReload()) {
+                markAutoReload();
+                window.location.reload();
+                return;
+            }
+
+            wasBlocked = false;
+            hideOverlay();
+        }
+
+        detectViaBait(function (b) { baitRes = b; evaluate(); });
+        detectViaScriptLoad(function (n) { netRes = n; evaluate(); });
     }
 
     function start() {
         setTimeout(runCheck, CHECK_DELAY_MS);
-        // Au retour sur l'onglet (ex. après avoir désactivé le bloqueur), une nouvelle vérification
+        // Au retour sur l'onglet : vérification immédiate si bloqué, sinon toutes les 30s max
         document.addEventListener('visibilitychange', function () {
-            if (document.visibilityState === 'visible' && Date.now() - lastRun > 30000) runCheck();
+            if (document.visibilityState !== 'visible') return;
+            if (wasBlocked || Date.now() - lastRun > 30000) runCheck();
+        });
+        window.addEventListener('online', function () {
+            if (wasBlocked) runCheck();
         });
     }
 
