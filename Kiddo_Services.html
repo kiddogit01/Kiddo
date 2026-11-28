@@ -162,49 +162,56 @@
         .ks-preview-text b { display: block; font-size: 0.85rem; margin-bottom: 2px; }
         .ks-preview-text span { font-size: 0.74rem; color: var(--ks-sub); }
 
-        /* ---------- Modal assistant "Contacter Kiddo" (bottom sheet) ---------- */
         /* ---------- Système de "pages" plein écran (assistant Kiddo) ---------- */
         #ks-page-view {
             position: fixed; inset: 0; z-index: 2100; display: none;
-            background: var(--ks-bg); justify-content: center;
+            background: rgba(234,243,255,0.92); backdrop-filter: blur(8px);
+            justify-content: center; overflow-y: auto; padding: 18px 16px 36px;
         }
         #ks-page-view.open { display: flex; }
-        .ks-page-inner { width: 100%; max-width: 480px; height: 100%; display: flex; flex-direction: column; }
-        .ks-page-header {
-            flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
-            padding: 16px 20px; background: rgba(255,255,255,0.88); backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--ks-border);
+        .ks-page-inner { width: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; height: fit-content; }
+        .ks-page-top {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
         }
         .ks-back-btn, .ks-x-btn {
-            width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--ks-border);
+            width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--ks-border);
             background: #ffffff; color: var(--ks-text);
+            box-shadow: 0 4px 14px rgba(14,42,74,0.08);
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 0.85rem; flex-shrink: 0;
+            cursor: pointer; font-size: 0.9rem; flex-shrink: 0; transition: all 0.2s ease;
         }
-        .ks-back-btn.hidden { visibility: hidden; }
-        .ks-progress-text { font-size: 0.7rem; color: var(--ks-sub); letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
-        .ks-page-body { flex: 1; overflow-y: auto; padding: 22px 20px 20px; }
-        .ks-page-body.ks-anim { animation: ksPageIn 0.32s ease; }
-        @keyframes ksPageIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
-        .ks-page-footer {
-            flex-shrink: 0; padding: 14px 20px 22px;
-            background: rgba(255,255,255,0.88); backdrop-filter: blur(20px);
-            border-top: 1px solid var(--ks-border);
+        .ks-back-btn:hover { border-color: var(--ks-accent); color: var(--ks-accent); transform: translateY(-1px); }
+        .ks-x-btn:hover { border-color: var(--ks-red); color: var(--ks-red); background: #fdecec; transform: translateY(-1px); }
+        .ks-back-btn.hidden { visibility: hidden; pointer-events: none; }
+        .ks-progress-text {
+            font-size: 0.72rem; color: var(--ks-accent2); letter-spacing: 0.8px; text-transform: uppercase; font-weight: 700;
+            padding: 7px 14px; border-radius: 999px; background: #ffffff; border: 1px solid var(--ks-border);
+            box-shadow: 0 4px 12px rgba(14,42,74,0.06); text-align: center;
         }
-        .ks-page-footer:empty { display: none; padding: 0; border-top: none; }
+        .ks-progress-text:empty { display: none; }
+        .ks-form-card {
+            background: #ffffff; border: 1px solid var(--ks-border); border-radius: 22px;
+            box-shadow: 0 12px 34px rgba(14,42,74,0.09); padding: 24px 20px;
+        }
+        .ks-page-body { padding: 0; }
+        .ks-page-body.ks-anim { animation: ksPageIn 0.28s cubic-bezier(0.22,0.61,0.36,1); }
+        @keyframes ksPageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .ks-page-footer { margin-top: 22px; }
+        .ks-page-footer:empty { display: none; margin-top: 0; }
 
-        .ks-step-title { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 6px; text-align: center; }
-        .ks-step-sub { font-size: 0.82rem; color: var(--ks-sub); line-height: 1.6; margin-bottom: 20px; text-align: center; }
+        .ks-step-title { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; text-align: center; color: var(--ks-text); }
+        .ks-step-sub { font-size: 0.84rem; color: var(--ks-sub); line-height: 1.6; margin-bottom: 22px; text-align: center; }
 
         .ks-field { margin-bottom: 16px; }
+        .ks-field:last-child { margin-bottom: 0; }
         .ks-label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ks-sub); margin-bottom: 8px; text-align: center; }
         .ks-input, .ks-textarea {
-            width: 100%; background: var(--ks-bg2); border: 1px solid var(--ks-border);
-            border-radius: 13px; padding: 13px 15px; font-size: 0.88rem; color: var(--ks-text);
+            width: 100%; background: #f4f9ff; border: 1px solid var(--ks-border);
+            border-radius: 14px; padding: 13px 15px; font-size: 0.9rem; color: var(--ks-text);
             font-family: 'Poppins', sans-serif; outline: none; transition: all 0.2s ease;
         }
-        .ks-input:focus, .ks-textarea:focus { border-color: var(--ks-accent); box-shadow: 0 0 0 3px rgba(10,132,255,0.15); }
-        .ks-textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+        .ks-input:focus, .ks-textarea:focus { background: #ffffff; border-color: var(--ks-accent); box-shadow: 0 0 0 3px rgba(10,132,255,0.15); }
+        .ks-textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
         .ks-counter { text-align: right; font-size: 0.72rem; color: var(--ks-sub); margin-top: 6px; }
 
         /* ---------- Grille des 4 raisons de contact ---------- */
@@ -263,36 +270,40 @@
             background: rgba(10,132,255,0.10); color: var(--ks-accent); border: 1px solid rgba(10,132,255,0.30);
         }
 
-        .ks-chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 6px; }
+        .ks-chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
         .ks-chip {
-            padding: 12px 10px; border-radius: 12px; border: 1px solid var(--ks-border);
-            background: var(--ks-bg2); color: var(--ks-text); font-size: 0.79rem; font-weight: 600;
+            padding: 13px 12px; border-radius: 13px; border: 1px solid var(--ks-border);
+            background: #f4f9ff; color: var(--ks-text); font-size: 0.82rem; font-weight: 600;
             text-align: center; cursor: pointer; transition: all 0.2s ease;
         }
+        .ks-chip:hover { border-color: var(--ks-accent); background: #eaf3ff; color: var(--ks-accent2); transform: translateY(-1px); }
         .ks-chip:active { transform: scale(0.96); }
-        .ks-warn { font-size: 0.74rem; color: var(--ks-gold); margin: 4px 0 16px; display: flex; align-items: flex-start; gap: 6px; line-height: 1.5; }
+        .ks-warn { font-size: 0.76rem; color: #9a6e00; background: #fff9e6; border: 1px solid #f5dfa0; border-radius: 12px; padding: 10px 12px; margin: 12px 0 0; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
 
-        .ks-toggle-row { display: flex; gap: 10px; margin-bottom: 4px; }
+        .ks-toggle-row { display: flex; gap: 12px; margin-bottom: 4px; }
         .ks-toggle-btn {
-            flex: 1; padding: 13px 8px; border-radius: 13px; border: 1px solid var(--ks-border);
-            background: var(--ks-bg2); color: var(--ks-text); font-size: 0.82rem; font-weight: 600;
+            flex: 1; padding: 15px 12px; border-radius: 14px; border: 1px solid var(--ks-border);
+            background: #f4f9ff; color: var(--ks-text); font-size: 0.85rem; font-weight: 600;
             text-align: center; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;
         }
+        .ks-toggle-btn:hover { border-color: var(--ks-accent); background: #eaf3ff; color: var(--ks-accent2); transform: translateY(-1px); }
         .ks-toggle-btn:active { transform: scale(0.97); }
 
         .ks-btn-row { display: flex; gap: 10px; }
         .ks-btn-primary, .ks-btn-secondary {
-            flex: 1; padding: 15px; border-radius: 14px; border: none; cursor: pointer;
+            flex: 1; padding: 14px 16px; border-radius: 14px; border: none; cursor: pointer;
             font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.88rem; transition: all 0.2s ease;
             display: flex; align-items: center; justify-content: center; gap: 8px;
         }
-        .ks-btn-primary { background: linear-gradient(135deg, var(--ks-accent), var(--ks-accent2)); color: #fff; }
-        .ks-btn-primary:disabled { opacity: 0.35; pointer-events: none; }
+        .ks-btn-primary { background: linear-gradient(135deg, var(--ks-accent), var(--ks-accent2)); color: #fff; box-shadow: 0 6px 18px rgba(10,132,255,0.22); }
+        .ks-btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .ks-btn-primary:disabled { opacity: 0.4; pointer-events: none; box-shadow: none; }
         .ks-btn-primary:active { transform: scale(0.97); }
-        .ks-btn-secondary { background: #ffffff; border: 1px solid var(--ks-border); color: var(--ks-sub); }
+        .ks-btn-secondary { background: #f4f9ff; border: 1px solid var(--ks-border); color: var(--ks-text); }
+        .ks-btn-secondary:hover { border-color: var(--ks-accent); background: #eaf3ff; }
         .ks-btn-secondary:active { transform: scale(0.97); }
 
-        .ks-recap-card { background: var(--ks-bg2); border: 1px solid var(--ks-border); border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; }
+        .ks-recap-card { background: #f4f9ff; border: 1px solid var(--ks-border); border-radius: 16px; padding: 14px 18px; margin-bottom: 4px; }
         .ks-recap-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--ks-border); font-size: 0.8rem; }
         .ks-recap-row:last-child { border-bottom: none; }
         .ks-recap-row b { color: var(--ks-sub); font-weight: 600; flex-shrink: 0; }
@@ -323,7 +334,9 @@
         /* ---------- Adaptation PC / tablette ---------- */
         @media (min-width: 768px) {
             .ks-inner { max-width: 680px; }
-            .ks-page-inner { max-width: 680px; }
+            #ks-page-view { padding: 36px 24px 48px; }
+            .ks-page-inner { max-width: 580px; gap: 18px; }
+            .ks-form-card { padding: 30px 28px; }
             .ks-top-actions { padding-top: 28px; }
             .ks-hero-logo { width: 92px; height: 92px; }
             .ks-hero-brand { font-size: 1.45rem; }
@@ -414,13 +427,15 @@
     <!-- ---------- Assistant "Contacter Kiddo" — pages plein écran ---------- -->
     <div id="ks-page-view">
         <div class="ks-page-inner">
-            <div class="ks-page-header">
+            <div class="ks-page-top">
                 <button class="ks-back-btn" id="ks-page-back" aria-label="Retour" onclick="wizardBack()"><i class="fas fa-arrow-left"></i></button>
                 <span class="ks-progress-text" id="ks-page-progress"></span>
                 <button class="ks-x-btn" aria-label="Fermer" onclick="closeWizardAll()"><i class="fas fa-xmark"></i></button>
             </div>
-            <div class="ks-page-body" id="ks-page-body"></div>
-            <div class="ks-page-footer" id="ks-page-footer"></div>
+            <div class="ks-form-card">
+                <div class="ks-page-body" id="ks-page-body"></div>
+                <div class="ks-page-footer" id="ks-page-footer"></div>
+            </div>
         </div>
     </div>
 </div>
@@ -578,7 +593,7 @@
         body.innerHTML = TEMPLATES[step] ? TEMPLATES[step]() : '';
         footer.innerHTML = FOOTERS[step] ? FOOTERS[step]() : '';
         checkContinue(step);
-        body.scrollTop = 0;
+        pv.scrollTop = 0;
         body.classList.remove('ks-anim');
         void body.offsetWidth;
         body.classList.add('ks-anim');
@@ -1321,12 +1336,16 @@
 
     /* ---------- Raccourci clavier (Échap) ---------- */
     document.addEventListener('keydown', function(e) {
+        const pv = document.getElementById('ks-page-view');
         if (e.key === 'Escape') {
-            if (document.getElementById('ks-page-view').classList.contains('open')) {
+            if (pv.classList.contains('open')) {
                 closeWizardAll();
             } else {
                 closeKiddoServices();
             }
+        } else if (e.key === 'Enter' && pv.classList.contains('open') && e.target && e.target.tagName === 'INPUT') {
+            const btn = document.getElementById('btn-continue');
+            if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
         }
     });
 
