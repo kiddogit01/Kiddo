@@ -86,7 +86,7 @@
     <script src="ads-guard.js?v=2"></script>
     <script src="https://quge5.com/88/tag.min.js" data-zone="266466" async data-cfasync="false"></script>
     <script defer src="anti-adblock.js?v=2"></script>
-    <script defer src="kiddo-sfx.js?v=1"></script>
+    <script defer src="kiddo-sfx.js?v=2"></script>
 
     <style>
         /* ============================================================
@@ -1318,7 +1318,7 @@
     function switchTab(tab) {
         const mobileOS = (tab === 'download') ? detectMobileOS() : null;
 
-        if (!mobileOS) playSfx('tab');
+        playSfx('tab');
 
         // Sur Android / iOS : ouvre la popup + lance le vocal dans le geste utilisateur
         if (mobileOS) {
@@ -1421,7 +1421,7 @@
                 const url = this.href;
                 playSfx('click');
                 sessionStorage.setItem('kiddo_from_game', '1');
-                setTimeout(() => { window.location.href = url; }, 45);
+                setTimeout(() => { window.location.href = url; }, 160);
             });
         }
     });
@@ -1536,7 +1536,7 @@
     /* ---------- Ouverture de Kiddo Services (page dédiée) ---------- */
     function openKiddoServices() {
         playSfx('click');
-        setTimeout(() => { window.location.href = 'Kiddo_Services.html'; }, 45);
+        setTimeout(() => { window.location.href = 'Kiddo_Services.html'; }, 160);
     }
     // Ancien nom conservé pour compatibilité
     function handleKsFabClick() { openKiddoServices(); }

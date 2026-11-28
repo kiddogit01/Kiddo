@@ -1,27 +1,74 @@
 /* ============================================================
-   キ𝗞𝗶𝗱𝗱𝗼シ — kiddo-sfx.js
-   1) Effets sonores instantanés (0 ms, Web Audio API, zéro requête réseau)
+   キ𝗞𝗶𝗱𝗱𝗼シ — kiddo-sfx.js (v2)
+   1) Vrais effets sonores MP3 locaux (audio/sfx-*.mp3), préchargés
+      en mémoire Web Audio API (0 ms) + repli HTMLAudio instantané
    2) Préchargement intelligent des pages internes au survol / toucher
 ============================================================ */
 (function () {
     'use strict';
 
+    var FILES = {
+        tab:   { src: 'audio/sfx-tab.mp3?v=2',   vol: 0.90 },
+        click: { src: 'audio/sfx-click.mp3?v=2', vol: 0.90 },
+        back:  { src: 'audio/sfx-back.mp3?v=2',  vol: 0.90 },
+        ready: { src: 'audio/sfx-ready.mp3?v=2', vol: 0.95 },
+        intro: { src: 'audio/sfx-intro.mp3?v=2', vol: 0.85 }
+    };
+
     var Ctx = window.AudioContext || window.webkitAudioContext;
     var ctx = null;
+    var buffers = {};
+    var loading = {};
+    var audioPool = {};
 
     function getCtx() {
         if (!Ctx) return null;
         if (!ctx) {
             try { ctx = new Ctx(); } catch (e) { return null; }
         }
-        if (ctx.state === 'suspended') {
-            try { ctx.resume(); } catch (e) {}
-        }
         return ctx;
+    }
+
+    function loadBuffer(name) {
+        if (buffers[name] || loading[name] || !window.fetch) return;
+        var c = getCtx();
+        if (!c) return;
+        loading[name] = true;
+        fetch(FILES[name].src)
+            .then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+            .then(function (ab) {
+                if (!ab || !c) return;
+                return c.decodeAudioData(ab);
+            })
+            .then(function (decoded) {
+                if (decoded) buffers[name] = decoded;
+            })
+            .catch(function () {});
+    }
+
+    function getAudioEl(name) {
+        if (!audioPool[name]) {
+            var a = new Audio(FILES[name].src);
+            a.preload = 'auto';
+            a.volume = FILES[name].vol;
+            audioPool[name] = a;
+        }
+        return audioPool[name];
+    }
+
+    function preloadAll() {
+        Object.keys(FILES).forEach(function (name) {
+            getAudioEl(name);
+            loadBuffer(name);
+        });
     }
 
     function unlock() {
         var c = getCtx();
+        if (c && c.state === 'suspended') {
+            try { c.resume().catch(function () {}); } catch (e) {}
+        }
+        preloadAll();
         if (c && c.state === 'running') {
             document.removeEventListener('pointerdown', unlock, true);
             document.removeEventListener('touchstart', unlock, true);
@@ -32,48 +79,81 @@
     document.addEventListener('touchstart', unlock, true);
     document.addEventListener('keydown', unlock, true);
 
-    function playTone(f0, f1, dur, type, peak, delay) {
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(preloadAll, 80);
+    } else {
+        document.addEventListener('DOMContentLoaded', preloadAll, { once: true });
+    }
+
+    function playFallbackSynth(name) {
         var c = getCtx();
-        if (!c || c.state === 'closed') return;
+        if (!c || c.state !== 'running') return;
         try {
-            var now = c.currentTime + (delay || 0);
+            var now = c.currentTime;
             var osc = c.createOscillator();
             var gain = c.createGain();
-            osc.type = type || 'sine';
+            var f0 = name === 'back' ? 660 : (name === 'ready' ? 880 : 620);
+            var f1 = name === 'back' ? 320 : (name === 'ready' ? 1175 : 940);
+            var dur = name === 'ready' ? 0.22 : 0.12;
+            osc.type = 'triangle';
             osc.frequency.setValueAtTime(f0, now);
-            if (f1 && f1 !== f0) {
-                osc.frequency.exponentialRampToValueAtTime(Math.max(20, f1), now + dur);
-            }
-            gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(peak || 0.07, now + 0.008);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            osc.frequency.exponentialRampToValueAtTime(f1, now + dur);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.45, now + 0.006);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
             osc.connect(gain);
             gain.connect(c.destination);
             osc.start(now);
-            osc.stop(now + dur + 0.015);
+            osc.stop(now + dur + 0.02);
         } catch (e) {}
     }
 
-    window.kiddoSfx = {
-        tab: function () {
-            playTone(460, 640, 0.055, 'sine', 0.075, 0);
-            playTone(920, 1180, 0.035, 'sine', 0.02, 0.005);
-        },
-        click: function () {
-            playTone(580, 820, 0.042, 'triangle', 0.065, 0);
-        },
-        back: function () {
-            playTone(520, 350, 0.055, 'sine', 0.06, 0);
-        },
-        ready: function () {
-            playTone(587.33, 620, 0.10, 'sine', 0.065, 0);
-            playTone(880, 900, 0.18, 'sine', 0.075, 0.075);
-        },
-        intro: function () {
-            playTone(523.25, 523.25, 0.16, 'sine', 0.055, 0);
-            playTone(783.99, 783.99, 0.20, 'sine', 0.05, 0.08);
-            playTone(1046.5, 1046.5, 0.28, 'sine', 0.045, 0.16);
+    function play(name) {
+        var cfg = FILES[name];
+        if (!cfg) return;
+
+        var c = getCtx();
+        if (c && c.state === 'suspended') {
+            try { c.resume().catch(function () {}); } catch (e) {}
         }
+
+        /* 1) Chemin principal ultra rapide : Web Audio AudioBuffer déjà décodé */
+        if (c && c.state === 'running' && buffers[name]) {
+            try {
+                var src = c.createBufferSource();
+                src.buffer = buffers[name];
+                var gain = c.createGain();
+                gain.gain.value = cfg.vol;
+                src.connect(gain);
+                gain.connect(c.destination);
+                src.start(0);
+                return;
+            } catch (e) {}
+        }
+
+        /* 2) Chemin immédiat au premier clic ou si AudioBuffer charge encore : HTMLAudio */
+        try {
+            var base = getAudioEl(name);
+            var inst = base.paused ? base : base.cloneNode(true);
+            inst.volume = cfg.vol;
+            inst.currentTime = 0;
+            var p = inst.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(function () { playFallbackSynth(name); });
+            }
+            loadBuffer(name);
+            return;
+        } catch (e) {}
+
+        playFallbackSynth(name);
+    }
+
+    window.kiddoSfx = {
+        tab:   function () { play('tab'); },
+        click: function () { play('click'); },
+        back:  function () { play('back'); },
+        ready: function () { play('ready'); },
+        intro: function () { play('intro'); }
     };
 
     /* Préchargement spéculatif au survol / toucher pour navigation instantanée */
