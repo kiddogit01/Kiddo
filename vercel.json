@@ -1,4 +1,15 @@
 {
+  "rewrites": [
+    { "source": "/jeu/:slug", "destination": "/jeu.html" },
+    { "source": "/blur.html", "destination": "/jeu.html" },
+    { "source": "/codmw4.html", "destination": "/jeu.html" },
+    { "source": "/fifa23.html", "destination": "/jeu.html" },
+    { "source": "/gta4.html", "destination": "/jeu.html" },
+    { "source": "/gta5.html", "destination": "/jeu.html" },
+    { "source": "/narutostorm.html", "destination": "/jeu.html" },
+    { "source": "/ppsspp.html", "destination": "/jeu.html" },
+    { "source": "/tombraider.html", "destination": "/jeu.html" }
+  ],
   "headers": [
     {
       "source": "/(sitemap\\.xml|robots\\.txt|llms\\.txt)",
@@ -28,7 +39,7 @@
       ]
     },
     {
-      "source": "/(ads-guard|anti-adblock)\\.js",
+      "source": "/(ads-guard|anti-adblock|games-data)\\.js",
       "headers": [
         {
           "key": "Cache-Control",
