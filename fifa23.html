@@ -17,6 +17,9 @@
     <meta name="description" content="Téléchargez EA SPORTS FIFA 23 (Nintendo Switch Legacy Edition) pour PC sur キ𝗞𝗶𝗱𝗱𝗼シ : émulateur, firmware, prodkeys, fichier du jeu, et tutoriel d'installation étape par étape.">
     <link rel="icon" type="image/jpeg" href="https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -61,7 +64,7 @@
         }
         #particles {
             position: fixed; inset: 0; width: 100%; height: 100%;
-            z-index: 0; pointer-events: none;
+            z-index: 0; pointer-events: none; contain: strict;
         }
 
         .top-actions {
@@ -125,17 +128,16 @@
         }
         .section-title i { color: var(--accent); font-size: 0.9rem; }
 
-        /* Étapes Liquid Glass */
+        /* Étapes Liquid Glass (sans re-blur GPU au scroll) */
         .step-card {
             position: relative; overflow: hidden;
             contain: layout style;
-            background: var(--glass);
-            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(255, 255, 255, 0.88);
             border: 1px solid var(--glass-border);
             border-radius: 22px; padding: 20px; margin-bottom: 16px;
             box-shadow: var(--glass-shadow);
-            animation: rise 0.58s var(--ease) both;
-            transition: transform 0.36s var(--spring), box-shadow 0.34s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease);
+            animation: rise 0.46s var(--ease) both;
+            transition: transform 0.34s var(--spring), box-shadow 0.3s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
         }
         .step-card:nth-of-type(1) { animation-delay: 0.08s; }
         .step-card:nth-of-type(2) { animation-delay: 0.14s; }
@@ -185,21 +187,6 @@
         }
         .step-btn:active { transform: scale(0.965); }
 
-        /* Bouton "Premium" — téléchargement direct Play Store / App Store */
-        .step-btn-premium {
-            background: #fff9e6; border: 1px solid #f2cf66; color: #8a6200;
-        }
-        .step-btn-premium:hover {
-            background: linear-gradient(135deg, #f5b915, #d99400);
-            border-color: #d99400; color: #ffffff;
-            box-shadow: 0 8px 20px rgba(217,148,0,0.25);
-        }
-        .premium-badge {
-            display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.5px;
-            background: linear-gradient(135deg, #ffd54f, #f59f00); color: #1a1200;
-            padding: 2px 8px; border-radius: 20px; margin-left: 4px; vertical-align: middle;
-        }
-
         /* Cadre vidéo tutoriel */
         .tuto-video-box {
             position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 14px;
@@ -208,24 +195,8 @@
             box-shadow: var(--shadow-sm);
         }
         .tuto-video-box i { font-size: 2.2rem; color: rgba(14,42,74,0.12); }
-        .tuto-overlay {
-            position: absolute; inset: 0; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; gap: 8px;
-            background: rgba(255,255,255,0.92); text-align: center; padding: 18px;
-            border: 1.5px dashed #f5b8b8; border-radius: 14px;
-        }
-        .tuto-overlay i.warn-icon { font-size: 1.5rem; color: var(--red); }
-        .tuto-overlay span { font-weight: 700; font-size: 0.92rem; color: var(--ink); }
         .tuto-video-box.ready { border: 1px solid var(--line); }
         .tuto-video-box.ready iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-        .yt-notify-btn {
-            display: inline-flex; align-items: center; gap: 7px;
-            margin-top: 8px; padding: 9px 18px; border-radius: 999px;
-            background: linear-gradient(135deg, #ff3333, #cc0000); color: #fff;
-            font-size: 0.78rem; font-weight: 700; text-decoration: none;
-            box-shadow: 0 6px 16px rgba(224,49,49,0.28); transition: transform 0.2s ease;
-        }
-        .yt-notify-btn:hover { transform: translateY(-1px); }
 
         /* Note finale */
         .final-note {
@@ -237,14 +208,12 @@
         .final-note i { color: #d99400; margin-top: 3px; flex-shrink: 0; }
 
         /* Tableau caractéristiques */
-        .specs-grid { display: flex; flex-direction: column; gap: 14px; }
         .specs-table {
             width: 100%; border-collapse: collapse; overflow: hidden;
             border-radius: 20px; border: 1px solid var(--glass-border);
-            background: var(--glass);
-            backdrop-filter: blur(18px) saturate(175%); -webkit-backdrop-filter: blur(18px) saturate(175%);
+            background: rgba(255, 255, 255, 0.90);
             box-shadow: var(--glass-shadow);
-            animation: rise 0.6s var(--ease) 0.12s both;
+            animation: rise 0.48s var(--ease) 0.08s both;
         }
         .specs-table th {
             background: var(--accent-soft);
@@ -257,7 +226,6 @@
         }
         .specs-table td:first-child { color: var(--muted); width: 42%; font-weight: 500; }
         .specs-table td:last-child { font-weight: 700; }
-        .specs-note { display: block; margin-top: 3px; font-size: 0.73rem; font-weight: 400; color: var(--muted); }
 
         /* Popup pub forcée + choix plateforme + confirmation */
         html.no-scroll, body.no-scroll { overflow: hidden !important; overscroll-behavior: none; }
@@ -309,8 +277,8 @@
             animation: adNumTick 0.36s var(--spring) both;
         }
         @keyframes adNumTick {
-            0%   { opacity: 0.25; transform: translateY(-7px) scale(1.18); filter: blur(2px); }
-            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            0%   { opacity: 0.25; transform: translateY(-7px) scale(1.16); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .ad-countdown-ring.ready {
             background: rgba(230, 249, 240, 0.85); color: var(--green); font-size: 1.55rem;
@@ -341,8 +309,8 @@
             animation: adTextIn 0.38s var(--spring) both;
         }
         @keyframes adTextIn {
-            0%   { opacity: 0; transform: translateY(7px) scale(0.97); filter: blur(2.5px); }
-            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            0%   { opacity: 0; transform: translateY(6px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .ad-popup-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; line-height: 1.55; }
         .ad-btn-dl.ad-btn-reveal { animation: adTextIn 0.4s var(--spring) both; }
@@ -365,19 +333,7 @@
         }
         .ad-btn-cancel:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
 
-        .confirm-popup-title { font-weight: 700; font-size: 0.95rem; color: var(--ink); margin-bottom: 20px; line-height: 1.45; }
-        .confirm-actions { display: flex; gap: 10px; }
-        .confirm-btn {
-            flex: 1; padding: 12px; border-radius: 12px; border: none; cursor: pointer;
-            font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.88rem; transition: transform 0.2s ease;
-        }
-        .confirm-btn:hover { transform: translateY(-1px); }
-        .confirm-btn-yes { background: linear-gradient(135deg, #10b981, #0a9d58); color: #ffffff; }
-        .confirm-btn-no  { background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink); }
-        .confirm-btn-android { background: linear-gradient(135deg, #10b981, #0a9d58); color: #ffffff; }
-        .confirm-btn-ios     { background: linear-gradient(135deg, #2d3748, #111827); color: #ffffff; }
-
-        @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+        @keyframes rise { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -390,9 +346,7 @@
         }
         @media (min-width: 768px) {
             .container { max-width: 760px; padding-top: 32px; }
-            .game-title { font-size: 1.9rem; }
-            .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-        }
+            .game-title { font-size: 1.9rem; }        }
         @media (min-width: 1024px) {
             .container { max-width: 840px; }
         }
@@ -686,7 +640,7 @@
         e.preventDefault();
         const href = this.href;
         playSfx('back');
-        setTimeout(() => { window.location.href = href; }, 110);
+        setTimeout(() => { window.location.href = href; }, 60);
     });
 
     // 📢 Enregistrement du service worker Monetag (sw.js à la racine du repo)
@@ -721,10 +675,13 @@
         sctx.fillStyle = grad;
         sctx.fillRect(0, 0, 16, 16);
 
-        function frame() {
+        let lastTs = 0;
+        function frame(ts) {
+            if (ts && ts - lastTs < 32) { raf = requestAnimationFrame(frame); return; }
+            lastTs = ts || 0;
             ctx.clearRect(0, 0, W, H);
             for (const d of dots) {
-                d.y -= d.speed; d.x += d.drift + Math.sin(d.tw += 0.004) * 0.08;
+                d.y -= d.speed * 1.5; d.x += d.drift * 1.5 + Math.sin(d.tw += 0.006) * 0.1;
                 if (d.y < -12) Object.assign(d, makeDot(false));
                 if (d.x < -12) d.x = W + 12; if (d.x > W + 12) d.x = -12;
                 const sz = d.r * 4.2;

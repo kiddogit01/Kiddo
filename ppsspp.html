@@ -17,6 +17,9 @@
     <meta name="description" content="Téléchargez PPSSPP et vos jeux PPSSPP favoris (ROMs) pour PC (Windows, macOS, Linux) sur キ𝗞𝗶𝗱𝗱𝗼シ.">
     <link rel="icon" type="image/png" href="https://i.ibb.co/q39SGNtk/images-4.webp">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -61,7 +64,7 @@
         }
         #particles {
             position: fixed; inset: 0; width: 100%; height: 100%;
-            z-index: 0; pointer-events: none;
+            z-index: 0; pointer-events: none; contain: strict;
         }
 
         .top-actions {
@@ -125,17 +128,16 @@
         }
         .section-title i { color: var(--accent); font-size: 0.9rem; }
 
-        /* Étapes Liquid Glass */
+        /* Étapes Liquid Glass (sans re-blur GPU au scroll) */
         .step-card {
             position: relative; overflow: hidden;
             contain: layout style;
-            background: var(--glass);
-            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(255, 255, 255, 0.88);
             border: 1px solid var(--glass-border);
             border-radius: 22px; padding: 20px; margin-bottom: 16px;
             box-shadow: var(--glass-shadow);
-            animation: rise 0.58s var(--ease) both;
-            transition: transform 0.36s var(--spring), box-shadow 0.34s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease);
+            animation: rise 0.46s var(--ease) both;
+            transition: transform 0.34s var(--spring), box-shadow 0.3s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
         }
         .step-card:nth-of-type(1) { animation-delay: 0.08s; }
         .step-card:nth-of-type(2) { animation-delay: 0.14s; }
@@ -156,9 +158,6 @@
             box-shadow: 0 4px 12px rgba(10,132,255,0.22);
         }
         .step-title { font-weight: 700; font-size: 1rem; color: var(--ink); }
-
-        .step-btn-group { display: flex; flex-direction: column; gap: 10px; }
-
         .step-btn {
             position: relative; overflow: hidden;
             display: flex; align-items: center; justify-content: center; gap: 9px;
@@ -237,14 +236,12 @@
         .final-note i { color: #d99400; margin-top: 3px; flex-shrink: 0; }
 
         /* Tableau caractéristiques */
-        .specs-grid { display: flex; flex-direction: column; gap: 14px; }
         .specs-table {
             width: 100%; border-collapse: collapse; overflow: hidden;
             border-radius: 20px; border: 1px solid var(--glass-border);
-            background: var(--glass);
-            backdrop-filter: blur(18px) saturate(175%); -webkit-backdrop-filter: blur(18px) saturate(175%);
+            background: rgba(255, 255, 255, 0.90);
             box-shadow: var(--glass-shadow);
-            animation: rise 0.6s var(--ease) 0.12s both;
+            animation: rise 0.48s var(--ease) 0.08s both;
         }
         .specs-table th {
             background: var(--accent-soft);
@@ -257,7 +254,6 @@
         }
         .specs-table td:first-child { color: var(--muted); width: 42%; font-weight: 500; }
         .specs-table td:last-child { font-weight: 700; }
-        .specs-note { display: block; margin-top: 3px; font-size: 0.73rem; font-weight: 400; color: var(--muted); }
 
         /* Popup pub forcée + choix plateforme + confirmation */
         html.no-scroll, body.no-scroll { overflow: hidden !important; overscroll-behavior: none; }
@@ -309,8 +305,8 @@
             animation: adNumTick 0.36s var(--spring) both;
         }
         @keyframes adNumTick {
-            0%   { opacity: 0.25; transform: translateY(-7px) scale(1.18); filter: blur(2px); }
-            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            0%   { opacity: 0.25; transform: translateY(-7px) scale(1.16); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .ad-countdown-ring.ready {
             background: rgba(230, 249, 240, 0.85); color: var(--green); font-size: 1.55rem;
@@ -341,8 +337,8 @@
             animation: adTextIn 0.38s var(--spring) both;
         }
         @keyframes adTextIn {
-            0%   { opacity: 0; transform: translateY(7px) scale(0.97); filter: blur(2.5px); }
-            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            0%   { opacity: 0; transform: translateY(6px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .ad-popup-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; line-height: 1.55; }
         .ad-btn-dl.ad-btn-reveal { animation: adTextIn 0.4s var(--spring) both; }
@@ -365,33 +361,16 @@
         }
         .ad-btn-cancel:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
 
-        .confirm-popup-title { font-weight: 700; font-size: 0.95rem; color: var(--ink); margin-bottom: 20px; line-height: 1.45; }
-        .confirm-actions { display: flex; gap: 10px; }
-        .confirm-btn {
-            flex: 1; padding: 12px; border-radius: 12px; border: none; cursor: pointer;
-            font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.88rem; transition: transform 0.2s ease;
-        }
-        .confirm-btn:hover { transform: translateY(-1px); }
-        .confirm-btn-yes { background: linear-gradient(135deg, #10b981, #0a9d58); color: #ffffff; }
-        .confirm-btn-no  { background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink); }
-        .confirm-btn-android { background: linear-gradient(135deg, #10b981, #0a9d58); color: #ffffff; }
-        .confirm-btn-ios     { background: linear-gradient(135deg, #2d3748, #111827); color: #ffffff; }
-
-        @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+        @keyframes rise { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
         }
 
         /* ---------- Adaptation PC / tablette ---------- */
-        @media (min-width: 640px) {
-            .step-btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-            .step-btn-group > .step-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
-        }
         @media (min-width: 768px) {
             .container { max-width: 760px; padding-top: 32px; }
             .game-title { font-size: 1.9rem; }
-            .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
         }
         @media (min-width: 1024px) {
             .container { max-width: 840px; }
@@ -691,7 +670,7 @@
         e.preventDefault();
         const href = this.href;
         playSfx('back');
-        setTimeout(() => { window.location.href = href; }, 110);
+        setTimeout(() => { window.location.href = href; }, 60);
     });
 
     // 📢 Enregistrement du service worker Monetag (sw.js à la racine du repo)
@@ -726,10 +705,13 @@
         sctx.fillStyle = grad;
         sctx.fillRect(0, 0, 16, 16);
 
-        function frame() {
+        let lastTs = 0;
+        function frame(ts) {
+            if (ts && ts - lastTs < 32) { raf = requestAnimationFrame(frame); return; }
+            lastTs = ts || 0;
             ctx.clearRect(0, 0, W, H);
             for (const d of dots) {
-                d.y -= d.speed; d.x += d.drift + Math.sin(d.tw += 0.004) * 0.08;
+                d.y -= d.speed * 1.5; d.x += d.drift * 1.5 + Math.sin(d.tw += 0.006) * 0.1;
                 if (d.y < -12) Object.assign(d, makeDot(false));
                 if (d.x < -12) d.x = W + 12; if (d.x > W + 12) d.x = -12;
                 const sz = d.r * 4.2;

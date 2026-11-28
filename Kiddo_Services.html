@@ -107,26 +107,16 @@
         .ks-hero-title { font-size: 0.92rem; font-weight: 600; color: var(--ks-text); margin-bottom: 10px; }
         .ks-hero-desc { font-size: 0.86rem; color: var(--ks-sub); line-height: 1.7; max-width: 360px; margin: 0 auto; }
 
-        .ks-cta-btn {
-            display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
-            padding: 17px; border-radius: 16px; border: none; cursor: pointer;
-            background: linear-gradient(135deg, var(--ks-accent), var(--ks-accent2));
-            color: #fff; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.95rem;
-            box-shadow: 0 8px 26px rgba(10,132,255,0.28); transition: all 0.25s ease; margin-bottom: 30px;
-        }
-        .ks-cta-btn:active { transform: scale(0.97); }
-
-        .ks-preview-grid { display: flex; flex-direction: column; gap: 12px; animation: ksRise 0.65s cubic-bezier(0.22,0.61,0.36,1) 0.08s both; }
+        .ks-preview-grid { display: flex; flex-direction: column; gap: 12px; animation: ksRise 0.48s var(--ks-ease) 0.05s both; }
         .ks-preview-card {
             position: relative; overflow: hidden;
+            contain: layout style;
             display: flex; align-items: center; gap: 14px; padding: 15px 16px;
-            background: var(--ks-glass);
-            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(255, 255, 255, 0.88);
             border: 1px solid var(--ks-rim); border-radius: 20px;
             box-shadow: var(--ks-gshadow);
             cursor: pointer;
-            animation: ksRise 0.55s var(--ks-ease) both;
-            transition: transform 0.36s var(--ks-spring), box-shadow 0.34s var(--ks-ease), border-color 0.28s ease, background 0.28s ease;
+            transition: transform 0.34s var(--ks-spring), box-shadow 0.3s var(--ks-ease), border-color 0.25s ease, background 0.25s ease;
         }
         .ks-preview-card::after {
             content: ''; position: absolute; inset: 0;
@@ -191,7 +181,7 @@
         }
         .ks-page-body { padding: 0; }
         .ks-page-body.ks-anim { animation: ksPageIn 0.34s var(--ks-ease); }
-        @keyframes ksPageIn { from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+        @keyframes ksPageIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
         .ks-page-footer { margin-top: 22px; }
         .ks-page-footer:empty { display: none; margin-top: 0; }
 
@@ -253,8 +243,8 @@
             animation: ksCharPop 0.25s var(--ks-spring) forwards;
         }
         @keyframes ksCharPop {
-            0%   { opacity: 0.95; transform: translateY(6px) scale(1.48); filter: blur(1px); }
-            55%  { opacity: 0.85; transform: translateY(-2px) scale(1.06); filter: blur(0); }
+            0%   { opacity: 0.95; transform: translateY(6px) scale(1.42); }
+            55%  { opacity: 0.85; transform: translateY(-2px) scale(1.05); }
             100% { opacity: 0; transform: translateY(0) scale(0.95); }
         }
         .ks-char-del {
@@ -263,8 +253,8 @@
             animation: ksCharDel 0.28s var(--ks-ease) forwards;
         }
         @keyframes ksCharDel {
-            0%   { opacity: 0.92; transform: translateY(0) scale(1.05); filter: blur(0); }
-            100% { opacity: 0; transform: translateY(-16px) scale(0.55); filter: blur(2.5px); }
+            0%   { opacity: 0.92; transform: translateY(0) scale(1.05); }
+            100% { opacity: 0; transform: translateY(-15px) scale(0.55); }
         }
         .ks-caret-pulse {
             width: 8px; height: 8px;
@@ -278,27 +268,6 @@
         }
         .ks-textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
         .ks-counter { text-align: right; font-size: 0.72rem; color: var(--ks-sub); margin-top: 6px; }
-
-        /* ---------- Grille des 4 raisons de contact ---------- */
-        .ks-reason-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .ks-reason-card {
-            padding: 20px 12px; border-radius: 16px; border: 1px solid var(--ks-border);
-            background: var(--ks-card); text-align: center; cursor: pointer; transition: all 0.2s ease;
-        }
-        .ks-reason-card:active { transform: scale(0.96); }
-        .ks-reason-icon { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin: 0 auto 10px; }
-        .ks-reason-card b { display: block; font-size: 0.84rem; margin-bottom: 4px; }
-        .ks-reason-card span { font-size: 0.7rem; color: var(--ks-sub); line-height: 1.4; display: block; }
-        .ks-blue  .ks-reason-icon { background: rgba(41,193,255,0.16); color: var(--ks-accent); }
-        .ks-green .ks-reason-icon { background: rgba(52,211,153,0.16); color: var(--ks-green); }
-        .ks-gold  .ks-reason-icon { background: rgba(245,200,66,0.16); color: var(--ks-gold); }
-        .ks-red   .ks-reason-icon { background: rgba(255,92,92,0.16); color: var(--ks-red); }
-        .ks-purple .ks-reason-icon { background: rgba(139,92,246,0.16); color: #8b5cf6; }
-        .ks-blue:hover  { border-color: var(--ks-accent); box-shadow: 0 0 16px rgba(10,132,255,0.18); }
-        .ks-green:hover { border-color: var(--ks-green); box-shadow: 0 0 16px rgba(10,157,88,0.18); }
-        .ks-gold:hover  { border-color: var(--ks-gold); box-shadow: 0 0 16px rgba(196,144,0,0.18); }
-        .ks-red:hover   { border-color: var(--ks-red); box-shadow: 0 0 16px rgba(224,49,49,0.18); }
-        .ks-purple:hover { border-color: #8b5cf6; box-shadow: 0 0 16px rgba(139,92,246,0.22); }
 
         /* ---------- Grille de "covers" (jeux / consoles) ---------- */
         .ks-cover-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -333,34 +302,6 @@
             position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; z-index: 4;
             background: var(--ks-accent); color: #06111c; display: flex; align-items: center; justify-content: center;
             font-size: 0.68rem; box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-        }
-
-        /* ---------- Page détail d'un jeu (cover 16:9 + achat) ---------- */
-        .ks-detail-banner {
-            position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px;
-            overflow: hidden; display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 12px 28px rgba(14,42,74,0.14);
-        }
-        .ks-detail-banner::before {
-            content: ''; position: absolute; inset: 0; border-radius: 20px; z-index: 2; pointer-events: none;
-            background: linear-gradient(132deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.06) 28%, transparent 48%, rgba(255,255,255,0.10) 100%);
-            box-shadow: inset 0 2px 6px rgba(255,255,255,0.45), inset 0 -2px 6px rgba(10,132,255,0.14);
-        }
-        .ks-detail-banner::after {
-            content: ''; position: absolute; inset: 0; border-radius: 20px; z-index: 3; pointer-events: none;
-            border: 3px solid #ffffff;
-        }
-        .ks-detail-banner img {
-            position: absolute; inset: 0; width: 100%; height: 100%;
-            border-radius: 20px; object-fit: cover; z-index: 1;
-        }
-        .ks-detail-banner-fallback { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
-        .ks-detail-banner-fallback i { font-size: 2.4rem; color: rgba(255,255,255,0.45); }
-        .ks-detail-desc { font-size: 0.86rem; color: var(--ks-sub); line-height: 1.65; margin: 12px 0 18px; }
-        .ks-price-row { display: flex; justify-content: center; margin-bottom: 6px; }
-        .ks-price-tag {
-            padding: 10px 20px; border-radius: 30px; font-weight: 700; font-size: 0.92rem;
-            background: rgba(10,132,255,0.10); color: var(--ks-accent); border: 1px solid rgba(10,132,255,0.30);
         }
 
         .ks-chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
@@ -418,11 +359,11 @@
         /* ---------- Particules blanches — défilement très lent ---------- */
         #ks-particles {
             position: fixed; inset: 0; width: 100%; height: 100%;
-            z-index: 0; pointer-events: none;
+            z-index: 0; pointer-events: none; contain: strict;
         }
         .ks-inner { z-index: 1; }
 
-        @keyframes ksRise { from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+        @keyframes ksRise { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -448,10 +389,6 @@
         }
 
         @media (max-width: 400px) {
-            .ks-fab-label { display: none; }
-            .ks-fab { padding: 11px; border-radius: 50%; }
-            .ks-fab-crown { left: 21px; }
-            .ks-reason-icon { width: 40px; height: 40px; font-size: 1.1rem; }
             .ks-cover-grid { gap: 9px; }
         }
 
@@ -577,7 +514,7 @@
 
     function closeKiddoServices() {
         playSfx('back');
-        setTimeout(() => { window.location.href = 'index.html'; }, 110);
+        setTimeout(() => { window.location.href = 'index.html'; }, 60);
     }
 
     /* ---------- Configuration globale ---------- */
@@ -1590,10 +1527,13 @@
         sctx.fillStyle = grad;
         sctx.fillRect(0, 0, 16, 16);
 
-        function frame() {
+        let lastTs = 0;
+        function frame(ts) {
+            if (ts && ts - lastTs < 32) { raf = requestAnimationFrame(frame); return; }
+            lastTs = ts || 0;
             ctx.clearRect(0, 0, W, H);
             for (const d of dots) {
-                d.y -= d.speed; d.x += d.drift + Math.sin(d.tw += 0.004) * 0.08;
+                d.y -= d.speed * 1.5; d.x += d.drift * 1.5 + Math.sin(d.tw += 0.006) * 0.1;
                 if (d.y < -12) Object.assign(d, makeDot(false));
                 if (d.x < -12) d.x = W + 12; if (d.x > W + 12) d.x = -12;
                 const sz = d.r * 4.2;
