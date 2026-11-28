@@ -14,8 +14,15 @@
     <link rel="preload" as="image" href="kiddo-banner.jpg" fetchpriority="high">
     <link rel="preload" as="image" href="kiddo-profile.jpg" fetchpriority="high">
     <link rel="icon" type="image/png" href="Kiddo_Services-logo.webp">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    </noscript>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Poppins', sans-serif; }
@@ -336,6 +343,21 @@
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
+
+        /* ---------- Adaptation PC / tablette ---------- */
+        @media (min-width: 768px) {
+            .ks-inner { max-width: 680px; }
+            .ks-page-inner { max-width: 680px; }
+            .ks-banner { height: 200px; }
+            .ks-preview-grid { display: grid; grid-template-columns: 1fr 1fr; }
+            .ks-hero-desc { max-width: 480px; }
+        }
+        @media (min-width: 1024px) {
+            .ks-inner { max-width: 760px; }
+            .ks-page-inner { max-width: 760px; }
+            .ks-banner { height: 230px; }
+            .ks-cover-grid { grid-template-columns: repeat(4, 1fr); }
         }
 
         @media (max-width: 400px) {
