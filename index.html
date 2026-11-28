@@ -363,6 +363,21 @@
         /* ---------- Contenus onglets ---------- */
         .tab-content { display: none; }
         .tab-content.active { display: block; animation: tabIn 0.42s var(--ease) both; }
+        #tab-properties,
+        #tab-properties * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        #tab-properties img,
+        #tab-properties a,
+        #tab-properties button {
+            -webkit-user-drag: none;
+            user-drag: none;
+            -webkit-touch-callout: none;
+        }
         @keyframes tabIn {
             from { opacity: 0; transform: translateY(10px) scale(0.985); }
             to   { opacity: 1; transform: translateY(0) scale(1); }
@@ -936,7 +951,7 @@
             <!-- 🏪 PROPRIÉTÉ 1 — Lv-UP STORE (bêta ouverte) -->
             <div class="card" id="beta-lvup-card">
                 <div class="card-media">
-                    <img class="card-img" loading="lazy" decoding="async"
+                    <img class="card-img" loading="lazy" decoding="async" draggable="false"
                          src="https://www.gamelvup.com/lvupstore%20banner.jpg"
                          alt="Lv-UP STORE — bêta ouverte sur le Play Store"
                          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
@@ -950,7 +965,7 @@
                         L'application est disponible en bêta test sur le Play Store. Télécharge-la et découvre-la avant tout le monde.
                     </div>
                     <div class="beta-actions">
-                        <a class="beta-btn beta-btn-primary" id="lvup-playstore-btn"
+                        <a class="beta-btn beta-btn-primary" id="lvup-playstore-btn" draggable="false"
                            href="https://play.google.com/store/apps/details?id=com.gamelvupstore"
                            target="_blank" rel="noopener noreferrer">
                             <i class="fab fa-google-play"></i> Télécharger la bêta
@@ -960,9 +975,9 @@
             </div>
 
             <!-- 🎮 PROPRIÉTÉ 2 — GAME Lv-UP -->
-            <a class="card" href="https://gamelvup.com" target="_blank" rel="noopener noreferrer">
+            <a class="card" href="https://gamelvup.com" target="_blank" rel="noopener noreferrer" draggable="false">
                 <div class="card-media">
-                    <img class="card-img" loading="lazy" decoding="async"
+                    <img class="card-img" loading="lazy" decoding="async" draggable="false"
                          src="https://www.gamelvup.com/socialbare%20light.jpg"
                          alt="GAME Lv-UP"
                          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
@@ -978,9 +993,9 @@
             </a>
 
             <!-- 🍎 PROPRIÉTÉ 3 — iOS GAMES -->
-            <a class="card" href="https://ios.gamelvup.com" target="_blank" rel="noopener noreferrer">
+            <a class="card" href="https://ios.gamelvup.com" target="_blank" rel="noopener noreferrer" draggable="false">
                 <div class="card-media">
-                    <img class="card-img" loading="lazy" decoding="async"
+                    <img class="card-img" loading="lazy" decoding="async" draggable="false"
                          src="https://ios.gamelvup.com/iOS%20Games%20SocialBar%20image.jpg"
                          alt="iOS GAMES"
                          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
@@ -1865,6 +1880,81 @@
                 if (!box || box.scrollHeight <= box.clientHeight) e.preventDefault();
             }, { passive: false });
         });
+    })();
+
+    /* ---------- Onglet Propriétés : blocage copie, sélection, menu contextuel et appui long ---------- */
+    (function() {
+        const propsTab = document.getElementById('tab-properties');
+        if (!propsTab) return;
+
+        ['copy', 'cut', 'selectstart', 'contextmenu', 'dragstart'].forEach(evt => {
+            propsTab.addEventListener(evt, function(e) {
+                e.preventDefault();
+            });
+        });
+
+        let pressStart = 0;
+        let pressTimer = null;
+        let longPressed = false;
+        let startX = 0;
+        let startY = 0;
+
+        function clearPressTimer() {
+            if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+        }
+
+        function onDown(x, y) {
+            clearPressTimer();
+            pressStart = Date.now();
+            longPressed = false;
+            startX = x;
+            startY = y;
+            pressTimer = setTimeout(() => { longPressed = true; }, 300);
+        }
+
+        function onMove(x, y) {
+            if (Math.abs(x - startX) > 10 || Math.abs(y - startY) > 10) {
+                clearPressTimer();
+                pressStart = 0;
+            }
+        }
+
+        function onUp() {
+            clearPressTimer();
+            if (pressStart && Date.now() - pressStart >= 300) {
+                longPressed = true;
+            }
+        }
+
+        if (window.PointerEvent) {
+            propsTab.addEventListener('pointerdown', e => {
+                if (e.button && e.button !== 0) return;
+                onDown(e.clientX, e.clientY);
+            }, { passive: true });
+            propsTab.addEventListener('pointermove', e => onMove(e.clientX, e.clientY), { passive: true });
+            propsTab.addEventListener('pointerup', onUp, { passive: true });
+            propsTab.addEventListener('pointercancel', clearPressTimer, { passive: true });
+        } else {
+            propsTab.addEventListener('touchstart', e => {
+                const t = e.touches[0];
+                if (t) onDown(t.clientX, t.clientY);
+            }, { passive: true });
+            propsTab.addEventListener('touchmove', e => {
+                const t = e.touches[0];
+                if (t) onMove(t.clientX, t.clientY);
+            }, { passive: true });
+            propsTab.addEventListener('touchend', onUp, { passive: true });
+            propsTab.addEventListener('touchcancel', clearPressTimer, { passive: true });
+        }
+
+        propsTab.addEventListener('click', function(e) {
+            if (longPressed || (pressStart && Date.now() - pressStart >= 300)) {
+                e.preventDefault();
+                e.stopPropagation();
+                longPressed = false;
+                pressStart = 0;
+            }
+        }, true);
     })();
 </script>
 
