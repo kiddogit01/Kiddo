@@ -203,16 +203,69 @@
         }
         .step-btn:active { transform: scale(0.965); }
 
-        /* Cadre vidéo tutoriel */
-        .tuto-video-box {
-            position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 14px;
-            overflow: hidden; display: flex; align-items: center; justify-content: center;
-            background: #f4f9ff; border: 1px solid var(--line);
-            box-shadow: var(--shadow-sm);
+        /* Menus déroulants tutoriel (Liquid Glass) */
+        .tuto-acc { display: flex; flex-direction: column; gap: 10px; }
+        .tuto-acc-item {
+            background: rgba(244, 249, 255, 0.85);
+            border: 1px solid rgba(191, 220, 249, 0.9);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: border-color 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
         }
-        .tuto-video-box i { font-size: 2.2rem; color: rgba(14,42,74,0.12); }
-        .tuto-video-box.ready { border: 1px solid var(--line); }
-        .tuto-video-box.ready iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .tuto-acc-item.open {
+            background: #ffffff;
+            border-color: rgba(10, 132, 255, 0.42);
+            box-shadow: 0 10px 26px rgba(10, 132, 255, 0.10);
+        }
+        .tuto-acc-trigger {
+            width: 100%; border: 0; background: transparent; color: var(--ink);
+            padding: 13px 15px; cursor: pointer;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            font-family: 'Poppins', sans-serif; font-size: 0.88rem; font-weight: 600;
+            text-align: left;
+            transition: color 0.2s var(--ease), background 0.2s var(--ease);
+        }
+        .tuto-acc-trigger:hover { background: rgba(10, 132, 255, 0.05); color: var(--accent-dark); }
+        .tuto-acc-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .tuto-acc-badge {
+            width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+            background: var(--accent-soft); color: var(--accent);
+            border: 1px solid rgba(10, 132, 255, 0.2);
+            display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+        }
+        .tuto-acc-chevron {
+            flex-shrink: 0; font-size: 0.8rem; color: var(--muted);
+            transition: transform 0.32s var(--spring), color 0.2s var(--ease);
+        }
+        .tuto-acc-item.open .tuto-acc-chevron { transform: rotate(180deg); color: var(--accent); }
+        .tuto-acc-panel {
+            display: grid; grid-template-rows: 0fr;
+            transition: grid-template-rows 0.34s var(--ease);
+        }
+        .tuto-acc-item.open .tuto-acc-panel { grid-template-rows: 1fr; }
+        .tuto-acc-inner { overflow: hidden; }
+        .tuto-acc-body {
+            padding: 2px 15px 15px;
+            border-top: 1px solid rgba(214, 231, 250, 0.7);
+            font-size: 0.83rem; color: var(--ink); line-height: 1.6;
+        }
+        .tuto-diagram {
+            margin: 12px 0; padding: 10px;
+            background: #f4f9ff; border: 1px solid #d6e7fa; border-radius: 12px;
+        }
+        .tuto-diagram svg { width: 100%; height: auto; display: block; }
+        .tuto-list { margin: 10px 0 4px; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
+        .tuto-list li { color: var(--ink); }
+        .tuto-list code {
+            background: #e5f1ff; color: var(--accent-dark);
+            padding: 1px 6px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;
+        }
+        .tuto-tip {
+            margin-top: 10px; padding: 9px 11px; border-radius: 10px;
+            background: rgba(10, 132, 255, 0.08); border: 1px solid rgba(10, 132, 255, 0.18);
+            font-size: 0.78rem; color: var(--muted); display: flex; align-items: flex-start; gap: 8px;
+        }
+        .tuto-tip i { color: var(--accent); margin-top: 3px; flex-shrink: 0; }
 
         /* Note finale */
         .final-note {
@@ -444,12 +497,67 @@
     <div class="step-card">
         <div class="step-head">
             <div class="step-num">5</div>
-            <div class="step-title">Suivre ce tutoriel</div>
+            <div class="step-title">Tutoriel détaillé d'installation</div>
         </div>
-        <div class="tuto-video-box">
-            <iframe src="https://www.youtube.com/embed/videoseries?list=PLX2j8G-9ix_U&rel=0&modestbranding=1"
-                    title="Tutoriel d'installation Naruto Shippuden Ultimate Ninja Storm" allow="autoplay; encrypted-media; picture-in-picture"
-                    allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
+        <div class="tuto-acc">
+            <div class="tuto-acc-item">
+                <button type="button" class="tuto-acc-trigger" aria-expanded="false">
+                    <span class="tuto-acc-left"><span class="tuto-acc-badge"><i class="fas fa-desktop"></i></span><span>1. Installer l'émulateur Eden (Windows / macOS / Linux / ChromeOS)</span></span>
+                    <i class="fas fa-chevron-down tuto-acc-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="tuto-acc-panel">
+                    <div class="tuto-acc-inner">
+                        <div class="tuto-acc-body">
+                            <div class="tuto-diagram"><svg viewBox="0 0 520 88" role="img" aria-label="Schéma des étapes"><rect x="8" y="10" width="148" height="68" rx="12" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5"></rect><circle cx="32" cy="44" r="14" fill="#e5f1ff"></circle><text x="32" y="48" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#0a84ff">1</text><text x="54" y="39" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0e2a4a">Eden</text><text x="54" y="55" font-family="Poppins,sans-serif" font-size="9.5" fill="#5b7a9d">Installer app</text><path d="M160 44 L182 44 M177 39 L182 44 L177 49" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><rect x="186" y="10" width="148" height="68" rx="12" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5"></rect><circle cx="210" cy="44" r="14" fill="#e5f1ff"></circle><text x="210" y="48" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#0a84ff">2</text><text x="232" y="39" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0e2a4a">ProdKeys</text><text x="232" y="55" font-family="Poppins,sans-serif" font-size="9.5" fill="#5b7a9d">prod.keys</text><path d="M338 44 L360 44 M355 39 L360 44 L355 49" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><rect x="364" y="10" width="148" height="68" rx="12" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5"></rect><circle cx="388" cy="44" r="14" fill="#e5f1ff"></circle><text x="388" y="48" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#0a84ff">3</text><text x="410" y="39" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0e2a4a">Firmware</text><text x="410" y="55" font-family="Poppins,sans-serif" font-size="9.5" fill="#5b7a9d">19.0.1 .zip</text></svg></div>
+                            <ol class="tuto-list">
+                                <li>À l'étape 1, téléchargez la version d'<strong>Eden</strong> adaptée à votre système :</li>
+                                <li><strong>Windows</strong> : extrayez le <code>.zip</code> avec WinRAR ou 7-Zip puis ouvrez <code>eden.exe</code>.</li>
+                                <li><strong>macOS</strong> : ouvrez le <code>.dmg</code> et glissez <strong>Eden</strong> dans le dossier <code>Applications</code>.</li>
+                                <li><strong>Linux</strong> : clic droit sur <code>.AppImage</code> → <em>Propriétés → Autoriser l'exécution</em>, puis ouvrez-le.</li>
+                                <li><strong>ChromeOS</strong> : installez le fichier <code>.apk</code> depuis l'application Fichiers de votre Chromebook.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tuto-acc-item">
+                <button type="button" class="tuto-acc-trigger" aria-expanded="false">
+                    <span class="tuto-acc-left"><span class="tuto-acc-badge"><i class="fas fa-key"></i></span><span>2. Installer les ProdKeys & le Firmware 19.0.1 dans Eden</span></span>
+                    <i class="fas fa-chevron-down tuto-acc-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="tuto-acc-panel">
+                    <div class="tuto-acc-inner">
+                        <div class="tuto-acc-body">
+                            <ol class="tuto-list">
+                                <li>Extrayez <code>ProdKeys.net-v19.0.1.zip</code> (étape 3) pour obtenir le fichier <code>prod.keys</code>.</li>
+                                <li>Dans <strong>Eden</strong>, ouvrez <code>File</code> (ou <code>Tools</code>) → <strong>Install Decryption Keys</strong>, puis sélectionnez <code>prod.keys</code>.</li>
+                                <li>Toujours dans <strong>Eden</strong>, ouvrez <code>Tools</code> → <strong>Install Firmware</strong> → <strong>Install from ZIP</strong> et sélectionnez directement <code>Firmware.19.0.1.zip</code> (sans le décompresser).</li>
+                                <li>Redémarrez Eden pour valider les clés et le firmware.</li>
+                            </ol>
+                            <div class="tuto-tip"><i class="fas fa-circle-check"></i><span>Sans <code>prod.keys</code> et le Firmware 19.0.1, le jeu n'apparaîtra pas dans Eden.</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tuto-acc-item">
+                <button type="button" class="tuto-acc-trigger" aria-expanded="false">
+                    <span class="tuto-acc-left"><span class="tuto-acc-badge"><i class="fas fa-gamepad"></i></span><span>3. Extraire NARUTO X BORUTO: Ultimate Ninja STORM CONNECTIONS (.nsp) et configurer la manette</span></span>
+                    <i class="fas fa-chevron-down tuto-acc-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="tuto-acc-panel">
+                    <div class="tuto-acc-inner">
+                        <div class="tuto-acc-body">
+                            <div class="tuto-diagram"><svg viewBox="0 0 520 88" role="img" aria-label="Schéma des étapes"><rect x="8" y="10" width="148" height="68" rx="12" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5"></rect><circle cx="32" cy="44" r="14" fill="#e5f1ff"></circle><text x="32" y="48" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#0a84ff">1</text><text x="54" y="39" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0e2a4a">Archive .rar</text><text x="54" y="55" font-family="Poppins,sans-serif" font-size="9.5" fill="#5b7a9d">Extraire jeu</text><path d="M160 44 L182 44 M177 39 L182 44 L177 49" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><rect x="186" y="10" width="148" height="68" rx="12" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5"></rect><circle cx="210" cy="44" r="14" fill="#e5f1ff"></circle><text x="210" y="48" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#0a84ff">2</text><text x="232" y="39" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0e2a4a">Fichier .nsp</text><text x="232" y="55" font-family="Poppins,sans-serif" font-size="9.5" fill="#5b7a9d">Dossier Jeux</text><path d="M338 44 L360 44 M355 39 L360 44 L355 49" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><rect x="364" y="10" width="148" height="68" rx="12" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5"></rect><circle cx="388" cy="44" r="14" fill="#e5f1ff"></circle><text x="388" y="48" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#0a84ff">3</text><text x="410" y="39" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0e2a4a">Eden</text><text x="410" y="55" font-family="Poppins,sans-serif" font-size="9.5" fill="#5b7a9d">Lancer jeu</text></svg></div>
+                            <ol class="tuto-list">
+                                <li>Téléchargez <code>NARUTO-X-BORUTO-...rar</code> (étape 4) et extrayez-le avec <strong>WinRAR</strong> ou <strong>7-Zip</strong> pour obtenir le fichier <code>.nsp</code>.</li>
+                                <li>Placez ce fichier <code>.nsp</code> dans un dossier dédié (ex. <code>MesJeuxSwitch</code>).</li>
+                                <li>Dans <strong>Eden</strong>, cliquez sur <strong>Add New Game Directory</strong> et sélectionnez ce dossier : <strong>NARUTO X BORUTO: Ultimate Ninja STORM CONNECTIONS</strong> s'affiche automatiquement.</li>
+                                <li>Ouvrez <code>Emulation → Configure → Controls</code> pour régler votre manette (Xbox, PS4/PS5 ou clavier), puis double-cliquez sur le jeu pour démarrer.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -733,6 +841,18 @@
             }, { passive: false });
         });
     })();
+
+    /* ---------- Menus déroulants tutoriel ---------- */
+    document.querySelectorAll('.tuto-acc-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.closest('.tuto-acc-item');
+            if (!item) return;
+            const willOpen = !item.classList.contains('open');
+            item.classList.toggle('open', willOpen);
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            playSfx('click');
+        });
+    });
 </script>
 </body>
 </html>

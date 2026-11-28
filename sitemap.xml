@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <url>
     <loc>https://kiddogamplay.vercel.app/</loc>
@@ -38,12 +37,6 @@
       <image:loc>https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg</image:loc>
       <image:title>Grand Theft Auto V (GTA 5) — PC</image:title>
     </image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/z93m06A5Q4w/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Tutoriel d'installation GTA V sur PC</video:title>
-      <video:description>Tutoriel complet étape par étape pour installer Grand Theft Auto V (GTA 5) sur PC.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/z93m06A5Q4w</video:player_loc>
-    </video:video>
   </url>
 
   <url>
@@ -55,12 +48,6 @@
       <image:loc>https://cdn.cloudflare.steamstatic.com/steam/apps/12210/header.jpg</image:loc>
       <image:title>Grand Theft Auto IV (GTA 4) — PC</image:title>
     </image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/z93m06A5Q4w/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Tutoriel d'installation GTA IV sur PC</video:title>
-      <video:description>Tutoriel complet étape par étape pour installer Grand Theft Auto IV (GTA 4) sur PC.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/z93m06A5Q4w</video:player_loc>
-    </video:video>
   </url>
 
   <url>
@@ -83,12 +70,6 @@
       <image:loc>https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg</image:loc>
       <image:title>EA SPORTS FIFA 23 — PC</image:title>
     </image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/I96dZH3Bo40/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Tutoriel d'installation EA SPORTS FIFA 23 sur PC</video:title>
-      <video:description>Tutoriel complet pour installer EA SPORTS FIFA 23 (Nintendo Switch Legacy Edition) sur PC.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/I96dZH3Bo40</video:player_loc>
-    </video:video>
   </url>
 
   <url>
@@ -100,12 +81,6 @@
       <image:loc>https://i.ibb.co/jPXyMJdZ/images-2.webp</image:loc>
       <image:title>BLUR — Jeu de course PC</image:title>
     </image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/XyYmjedmAyY/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Tutoriel d'installation BLUR sur PC</video:title>
-      <video:description>Tutoriel complet pour installer le jeu de course BLUR sur PC.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/XyYmjedmAyY</video:player_loc>
-    </video:video>
   </url>
 
   <url>
