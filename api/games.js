@@ -56,7 +56,7 @@ const INITIAL_GAMES = [
         title: 'NARUTO X BORUTO: Ultimate Ninja STORM CONNECTIONS',
         description: "Affrontez les plus grands ninjas de l'univers Naruto et Boruto dans des combats spectaculaires.",
         image_url: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1020790/header.jpg',
-        download_url: 'https://datanodes.to/vu16i4ad9eo8/NARUTO-X-BORUTO-Ultimate-Ninja-STORM-CONNECTIONS-Switch-NSP-Base-Game.rar',
+        download_url: 'https://gofile.io/d/h7cnhfD8',
         icon_class: 'fas fa-gamepad',
         page_url: 'jeu.html?g=narutostorm',
         sort_order: 6
@@ -137,6 +137,11 @@ async function ensureSchema(sql) {
         UPDATE games
         SET page_url = 'jeu.html?g=' || slug
         WHERE page_url = slug || '.html'
+    `;
+    await sql`
+        UPDATE games
+        SET download_url = 'https://gofile.io/d/h7cnhfD8'
+        WHERE slug = 'narutostorm' AND download_url LIKE '%datanodes.to%'
     `;
     schemaReady = true;
 }

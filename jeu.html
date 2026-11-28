@@ -624,64 +624,6 @@
             </div>
             <div class="final-note"><i class="fas fa-circle-info"></i><div>Installez d'abord PPSSPP pour PC (étape 3), puis téléchargez vos ROMs PSP (étapes 1 ou 2).</div></div>
             ${buildSpecsTable(game, 'Configuration PC recommandée')}`;
-        } else if (game.mode === 'switch-eden') {
-            html += `<div class="section-title"><i class="fas fa-list-check"></i> Tutoriel d'installation</div>
-            <div class="step-card">
-                <div class="step-head"><div class="step-num">1</div><div class="step-title">Télécharger l'émulateur (Eden)</div></div>
-                <div class="step-btn-group">
-                    <a class="step-btn" href="https://stable.eden-emu.dev/v0.2.1/Eden-Windows-v0.2.1-amd64-gcc-standard.zip"><i class="fab fa-windows"></i> Émulateur — Windows</a>
-                    <a class="step-btn" href="https://stable.eden-emu.dev/v0.2.1/Eden-macOS-v0.2.1.dmg"><i class="fab fa-apple"></i> Émulateur — macOS (Apple Silicon)</a>
-                    <a class="step-btn" href="https://stable.eden-emu.dev/v0.2.1/Eden-Linux-aarch64-gcc-standard.AppImage"><i class="fab fa-linux"></i> Émulateur — Linux (ARM64)</a>
-                    <a class="step-btn" href="https://stable.eden-emu.dev/v0.2.1/Eden-Android-v0.2.1-chromeos.apk"><i class="fab fa-chrome"></i> Émulateur — ChromeOS</a>
-                </div>
-            </div>
-            <div class="step-card">
-                <div class="step-head"><div class="step-num">2</div><div class="step-title">Télécharger le Firmware</div></div>
-                <a class="step-btn" href="https://github.com/THZoria/NX_Firmware/releases/download/19.0.1/Firmware.19.0.1.zip"><i class="fas fa-download"></i> Télécharger le Firmware</a>
-            </div>
-            <div class="step-card">
-                <div class="step-head"><div class="step-num">3</div><div class="step-title">Télécharger les ProdKeys</div></div>
-                <a class="step-btn" href="https://files.prodkeys.net/ProdKeys.net-v19.0.1.zip"><i class="fas fa-download"></i> Télécharger les ProdKeys</a>
-            </div>
-            <div class="step-card">
-                <div class="step-head"><div class="step-num">4</div><div class="step-title">Télécharger le fichier du jeu</div></div>
-                <a class="step-btn" id="btn-game" href="${esc(game.downloadUrl)}"><i class="fas fa-download"></i> ${esc(game.btnLabel || 'Télécharger le jeu')}</a>
-            </div>
-            <div class="step-card">
-                <div class="step-head"><div class="step-num">5</div><div class="step-title">Tutoriel détaillé d'installation</div></div>
-                <div class="tuto-acc">
-                    ${buildAccItem('fas fa-desktop', "1. Installer l'émulateur Eden (Windows / macOS / Linux / ChromeOS)",
-                        buildDiagramSvg('Eden', 'Installer app', 'ProdKeys', 'prod.keys', 'Firmware', '19.0.1 .zip') +
-                        `<ol class="tuto-list">
-                            <li>À l'étape 1, téléchargez la version d'<strong>Eden</strong> adaptée à votre système :</li>
-                            <li><strong>Windows</strong> : extrayez le <code>.zip</code> avec WinRAR ou 7-Zip puis ouvrez <code>eden.exe</code>.</li>
-                            <li><strong>macOS</strong> : ouvrez le <code>.dmg</code> et glissez <strong>Eden</strong> dans le dossier <code>Applications</code>.</li>
-                            <li><strong>Linux</strong> : clic droit sur <code>.AppImage</code> → <em>Propriétés → Autoriser l'exécution</em>, puis ouvrez-le.</li>
-                            <li><strong>ChromeOS</strong> : installez le fichier <code>.apk</code> depuis l'application Fichiers de votre Chromebook.</li>
-                        </ol>`
-                    )}
-                    ${buildAccItem('fas fa-key', '2. Installer les ProdKeys &amp; le Firmware 19.0.1 dans Eden',
-                        `<ol class="tuto-list">
-                            <li>Extrayez <code>ProdKeys.net-v19.0.1.zip</code> (étape 3) pour obtenir le fichier <code>prod.keys</code>.</li>
-                            <li>Dans <strong>Eden</strong>, ouvrez <code>File</code> (ou <code>Tools</code>) → <strong>Install Decryption Keys</strong>, puis sélectionnez <code>prod.keys</code>.</li>
-                            <li>Toujours dans <strong>Eden</strong>, ouvrez <code>Tools</code> → <strong>Install Firmware</strong> → <strong>Install from ZIP</strong> et sélectionnez directement <code>Firmware.19.0.1.zip</code> (sans le décompresser).</li>
-                            <li>Redémarrez Eden pour valider les clés et le firmware.</li>
-                        </ol>
-                        <div class="tuto-tip"><i class="fas fa-circle-check"></i><span>Sans <code>prod.keys</code> et le Firmware 19.0.1, le jeu n'apparaîtra pas dans Eden.</span></div>`
-                    )}
-                    ${buildAccItem('fas fa-gamepad', '3. Extraire ' + esc(game.title) + ' (.nsp) et configurer la manette',
-                        buildDiagramSvg('Archive .rar', 'Extraire jeu', 'Fichier .nsp', 'Dossier Jeux', 'Eden', 'Lancer jeu') +
-                        `<ol class="tuto-list">
-                            <li>Téléchargez <code>${esc(game.archiveName || 'archive.rar')}</code> (étape 4) et extrayez-le avec <strong>WinRAR</strong> ou <strong>7-Zip</strong> pour obtenir le fichier <code>.nsp</code>.</li>
-                            <li>Placez ce fichier <code>.nsp</code> dans un dossier dédié (ex. <code>MesJeuxSwitch</code>).</li>
-                            <li>Dans <strong>Eden</strong>, cliquez sur <strong>Add New Game Directory</strong> et sélectionnez ce dossier : <strong>${esc(game.title)}</strong> s'affiche automatiquement.</li>
-                            <li>Ouvrez <code>Emulation → Configure → Controls</code> pour régler votre manette (Xbox, PS4/PS5 ou clavier), puis double-cliquez sur le jeu pour démarrer.</li>
-                        </ol>`
-                    )}
-                </div>
-            </div>
-            <div class="final-note"><i class="fas fa-circle-info"></i><div>Téléchargez bien les 4 fichiers dans l'ordre (émulateur, firmware, prodkeys, jeu) et suivez le tutoriel pour une installation réussie.</div></div>
-            ${buildSpecsTable(game, 'Configuration PC conseillée')}`;
         } else {
             // Mode par défaut : pc-direct (Windows direct .rar -> .exe sans émulateur, macOS via GameHub)
             const exe = game.exe || 'Jeu.exe';

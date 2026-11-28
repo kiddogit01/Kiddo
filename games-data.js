@@ -96,15 +96,18 @@ window.KIDDO_GAMES = {
     narutostorm: {
         slug: 'narutostorm',
         title: 'NARUTO X BORUTO: Ultimate Ninja STORM CONNECTIONS',
-        mode: 'switch-eden',
-        description: 'Téléchargez NARUTO X BORUTO: Ultimate Ninja STORM CONNECTIONS pour PC (émulateur Eden, Firmware, ProdKeys) avec tutoriel détaillé sur キ𝗞𝗶𝗱𝗱𝗼シ.',
+        mode: 'pc-direct',
+        description: 'Téléchargez NARUTO X BORUTO: Ultimate Ninja STORM CONNECTIONS pour PC (Windows direct .exe sans émulateur, et macOS via GameHub) avec tutoriel détaillé sur キ𝗞𝗶𝗱𝗱𝗼シ.',
         image: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1020790/header.jpg',
-        downloadUrl: 'https://datanodes.to/vu16i4ad9eo8/NARUTO-X-BORUTO-Ultimate-Ninja-STORM-CONNECTIONS-Switch-NSP-Base-Game.rar',
-        btnLabel: 'Télécharger le jeu',
-        archiveName: 'NARUTO-X-BORUTO-...rar',
+        downloadUrl: 'https://gofile.io/d/h7cnhfD8',
+        btnLabel: 'Télécharger Naruto Storm Connections',
+        archiveLabel: 'Archive jeu',
+        folder: 'C:\\Jeux\\Naruto_Storm_Connections',
+        exe: 'NSUNSC.exe',
+        winTip: "Si Windows Defender met un fichier en quarantaine lors de l'extraction, ajoutez le dossier du jeu aux exclusions puis ré-extrayez l'archive.",
         specs: [
-            ['Système', 'Windows / macOS / Linux / ChromeOS'],
-            ['Processeur', 'Intel Core i5 / AMD Ryzen 5 ou Apple Silicon'],
+            ['Système', 'Windows 10 / 11 ou macOS (Apple Silicon)'],
+            ['Processeur', 'Intel Core i5 / AMD Ryzen 5 ou Apple M1'],
             ['RAM', '8 Go']
         ]
     },
