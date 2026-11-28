@@ -86,7 +86,7 @@
     <script src="ads-guard.js?v=2"></script>
     <script src="https://quge5.com/88/tag.min.js" data-zone="266466" async data-cfasync="false"></script>
     <script defer src="anti-adblock.js?v=2"></script>
-    <script defer src="kiddo-sfx.js?v=3"></script>
+    <script defer src="kiddo-sfx.js?v=4"></script>
 
     <style>
         /* ============================================================
@@ -1314,11 +1314,9 @@
         });
     }
 
-    // Changement d'onglet — son d'abord, switch après 150ms
+    // Changement d'onglet instantané (sans effet sonore)
     function switchTab(tab) {
         const mobileOS = (tab === 'download') ? detectMobileOS() : null;
-
-        playSfx('tab');
 
         // Sur Android / iOS : ouvre la popup + lance le vocal dans le geste utilisateur
         if (mobileOS) {

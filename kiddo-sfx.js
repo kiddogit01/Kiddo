@@ -8,7 +8,6 @@
     'use strict';
 
     var FILES = {
-        tab:   { src: 'audio/sfx-tab.mp3?v=3',   vol: 0.90 },
         click: { src: 'audio/sfx-click.mp3?v=3', vol: 0.92 },
         back:  { src: 'audio/sfx-back.mp3?v=3',  vol: 0.88 },
         ready: { src: 'audio/sfx-ready.mp3?v=3', vol: 0.90 }
@@ -118,7 +117,6 @@
     }
 
     window.kiddoSfx = {
-        tab:   function () { play('tab'); },
         click: function () { play('click'); },
         back:  function () { play('back'); },
         ready: function () { play('ready'); }
