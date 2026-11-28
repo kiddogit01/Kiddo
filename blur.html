@@ -211,9 +211,11 @@
         .specs-note { display: block; margin-top: 3px; font-size: 0.73rem; font-weight: 400; color: var(--muted); }
 
         /* Popup pub forcée + choix plateforme + confirmation */
+        html.no-scroll, body.no-scroll { overflow: hidden !important; overscroll-behavior: none; }
         .ad-popup-overlay {
             position: fixed; inset: 0; z-index: 5000;
             background: rgba(10, 26, 48, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            overscroll-behavior: contain;
             display: none; align-items: center; justify-content: center; padding: 20px;
         }
         .ad-popup-overlay.show { display: flex; }
@@ -467,6 +469,22 @@
             window.addEventListener('resize', init);
             document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
         }
+    })();
+
+    /* ---------- Blocage du scroll arrière-plan quand une popup est ouverte ---------- */
+    (function() {
+        function syncScrollLock() {
+            const open = !!document.querySelector('.ad-popup-overlay.show');
+            document.documentElement.classList.toggle('no-scroll', open);
+            document.body.classList.toggle('no-scroll', open);
+        }
+        document.querySelectorAll('.ad-popup-overlay').forEach(el => {
+            new MutationObserver(syncScrollLock).observe(el, { attributes: true, attributeFilter: ['class'] });
+            el.addEventListener('touchmove', function(e) {
+                const box = e.target.closest('.ad-popup-box');
+                if (!box || box.scrollHeight <= box.clientHeight) e.preventDefault();
+            }, { passive: false });
+        });
     })();
 </script>
 </body>

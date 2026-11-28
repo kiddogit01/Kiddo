@@ -485,10 +485,12 @@
         .footer a:hover { text-decoration: underline; }
 
         /* ---------- Popups ---------- */
+        html.no-scroll, body.no-scroll { overflow: hidden !important; overscroll-behavior: none; }
         .popup-overlay {
             position: fixed; inset: 0; z-index: 1000;
             background: rgba(14, 42, 74, 0.45);
             backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            overscroll-behavior: contain;
             display: none; align-items: center; justify-content: center; padding: 20px;
         }
         .popup-overlay.show { display: flex; }
