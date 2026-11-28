@@ -21,8 +21,8 @@ const INITIAL_GAMES = [
     },
     {
         slug: 'fifa23',
-        title: 'EA SPORTS FIFA 23 (Nintendo Switch)',
-        description: "Le FIFA culte enfin jouable sur Switch (émulé). Constitue ton équipe et affronte les meilleurs joueurs du monde.",
+        title: 'EA SPORTS FIFA 23',
+        description: "Le FIFA culte sur PC (direct en .exe sur Windows, ou via GameHub sur macOS). Constitue ton équipe et joue dès maintenant.",
         image_url: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg',
         icon_class: 'fas fa-futbol',
         page_url: 'fifa23.html',
@@ -103,6 +103,13 @@ async function ensureSchema(sql) {
                 ON CONFLICT (slug) DO NOTHING
             `;
         }
+    } else {
+        await sql`
+            UPDATE games
+            SET title = 'EA SPORTS FIFA 23',
+                description = 'Le FIFA culte sur PC (direct en .exe sur Windows, ou via GameHub sur macOS). Constitue ton équipe et joue dès maintenant.'
+            WHERE slug = 'fifa23' AND title LIKE '%Switch%'
+        `;
     }
     schemaReady = true;
 }
