@@ -1447,7 +1447,7 @@
         }
 
         function pulseClass(el, cls, ms) {
-            el.classList.remove('ks-typing', 'ks-deleting');
+            el.classList.remove('ks-typing', 'ks-deleting', 'ks-paste-sweep');
             void el.offsetWidth;
             el.classList.add(cls);
             clearTimeout(el._ksFxTimer);
@@ -1497,8 +1497,7 @@
             if (added.length > 0 && newVal.length >= oldVal.length) {
                 pulseClass(el, 'ks-typing', 150);
                 const m = measureCaret(el, pre);
-                const visible = added.replace(/
-/g, '').trim() ? added.slice(-2) : ' ';
+                const visible = added.replace(/\n/g, '').trim() ? added.slice(-2) : ' ';
                 if (visible.trim()) {
                     spawn(layer, 'ks-char-pop', visible, m.x, m.y, m.cs);
                 } else {
@@ -1508,8 +1507,7 @@
             } else if (deleted.length > 0) {
                 pulseClass(el, 'ks-deleting', 160);
                 const m = measureCaret(el, pre);
-                const showDel = deleted.replace(/
-/g, ' ').slice(0, 4);
+                const showDel = deleted.replace(/\n/g, ' ').slice(0, 4);
                 if (showDel.trim()) {
                     spawn(layer, 'ks-char-del', showDel, m.x, m.y, m.cs);
                 } else {
