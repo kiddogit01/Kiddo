@@ -87,6 +87,29 @@
             background: var(--ks-bg); color: var(--ks-text);
             font-family: 'Poppins', sans-serif; overflow-y: auto; overflow-x: hidden;
         }
+        #ks-app,
+        #ks-app * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        #ks-app input,
+        #ks-app textarea,
+        #ks-app [contenteditable="true"] {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+            -webkit-touch-callout: default;
+        }
+        #ks-app img,
+        #ks-app a,
+        #ks-app button {
+            -webkit-user-drag: none;
+            user-drag: none;
+        }
         .ks-inner { max-width: 480px; margin: 0 auto; min-height: 100%; padding-bottom: 40px; position: relative; }
         .ks-top-actions {
             display: flex; justify-content: flex-end; padding: 18px 20px 0;
@@ -1579,6 +1602,25 @@
             window.addEventListener('resize', init);
             document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
         }
+    })();
+
+    /* ---------- Protection anti-copie sur tout le contenu Kiddo Services (hors champs de saisie) ---------- */
+    (function() {
+        const ksApp = document.getElementById('ks-app');
+        if (!ksApp) return;
+
+        function isEditable(target) {
+            const el = target && target.nodeType === 1 ? target : (target && target.parentElement);
+            return !!(el && el.closest && el.closest('input, textarea, [contenteditable="true"]'));
+        }
+
+        ['copy', 'cut', 'selectstart', 'contextmenu', 'dragstart'].forEach(evt => {
+            ksApp.addEventListener(evt, function(e) {
+                if (!isEditable(e.target)) {
+                    e.preventDefault();
+                }
+            }, true);
+        });
     })();
 
 </script>

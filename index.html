@@ -378,7 +378,15 @@
         .tab-content { display: none; }
         .tab-content.active { display: block; animation: tabIn 0.42s var(--ease) both; }
         #tab-properties,
-        #tab-properties * {
+        #tab-properties *,
+        .username,
+        .username *,
+        .handle,
+        .handle *,
+        #ks-btn,
+        #ks-btn *,
+        .footer,
+        .footer * {
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
@@ -387,7 +395,9 @@
         }
         #tab-properties img,
         #tab-properties a,
-        #tab-properties button {
+        #tab-properties button,
+        .handle a,
+        #ks-btn {
             -webkit-user-drag: none;
             user-drag: none;
             -webkit-touch-callout: none;
@@ -1912,79 +1922,94 @@
         });
     })();
 
-    /* ---------- Onglet Propriétés : blocage copie, sélection, menu contextuel et appui long ---------- */
+    /* ---------- Zones protégées (pseudo, nom d'affichage, Kiddo Services, Propriétés, filigrane) ---------- */
     (function() {
-        const propsTab = document.getElementById('tab-properties');
-        if (!propsTab) return;
+        const PROTECTED_SELECTOR = '#tab-properties, .username, .handle, #ks-btn, .footer';
+
+        function isProtectedNode(node) {
+            const el = node && node.nodeType === 1 ? node : (node && node.parentElement);
+            return !!(el && el.closest && el.closest(PROTECTED_SELECTOR));
+        }
+
+        function selectionTouchesProtected() {
+            const sel = window.getSelection ? window.getSelection() : null;
+            if (!sel || sel.isCollapsed) return false;
+            return isProtectedNode(sel.anchorNode) || isProtectedNode(sel.focusNode);
+        }
 
         ['copy', 'cut', 'selectstart', 'contextmenu', 'dragstart'].forEach(evt => {
-            propsTab.addEventListener(evt, function(e) {
-                e.preventDefault();
-            });
+            document.addEventListener(evt, function(e) {
+                if (isProtectedNode(e.target) || ((evt === 'copy' || evt === 'cut') && selectionTouchesProtected())) {
+                    e.preventDefault();
+                }
+            }, true);
         });
 
-        let pressStart = 0;
-        let pressTimer = null;
-        let longPressed = false;
-        let startX = 0;
-        let startY = 0;
+        const pressZones = [document.getElementById('tab-properties'), document.querySelector('.handle')].filter(Boolean);
+        pressZones.forEach(zone => {
+            let pressStart = 0;
+            let pressTimer = null;
+            let longPressed = false;
+            let startX = 0;
+            let startY = 0;
 
-        function clearPressTimer() {
-            if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
-        }
+            function clearPressTimer() {
+                if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+            }
 
-        function onDown(x, y) {
-            clearPressTimer();
-            pressStart = Date.now();
-            longPressed = false;
-            startX = x;
-            startY = y;
-            pressTimer = setTimeout(() => { longPressed = true; }, 300);
-        }
-
-        function onMove(x, y) {
-            if (Math.abs(x - startX) > 10 || Math.abs(y - startY) > 10) {
+            function onDown(x, y) {
                 clearPressTimer();
-                pressStart = 0;
-            }
-        }
-
-        function onUp() {
-            clearPressTimer();
-            if (pressStart && Date.now() - pressStart >= 300) {
-                longPressed = true;
-            }
-        }
-
-        if (window.PointerEvent) {
-            propsTab.addEventListener('pointerdown', e => {
-                if (e.button && e.button !== 0) return;
-                onDown(e.clientX, e.clientY);
-            }, { passive: true });
-            propsTab.addEventListener('pointermove', e => onMove(e.clientX, e.clientY), { passive: true });
-            propsTab.addEventListener('pointerup', onUp, { passive: true });
-            propsTab.addEventListener('pointercancel', clearPressTimer, { passive: true });
-        } else {
-            propsTab.addEventListener('touchstart', e => {
-                const t = e.touches[0];
-                if (t) onDown(t.clientX, t.clientY);
-            }, { passive: true });
-            propsTab.addEventListener('touchmove', e => {
-                const t = e.touches[0];
-                if (t) onMove(t.clientX, t.clientY);
-            }, { passive: true });
-            propsTab.addEventListener('touchend', onUp, { passive: true });
-            propsTab.addEventListener('touchcancel', clearPressTimer, { passive: true });
-        }
-
-        propsTab.addEventListener('click', function(e) {
-            if (longPressed || (pressStart && Date.now() - pressStart >= 300)) {
-                e.preventDefault();
-                e.stopPropagation();
+                pressStart = Date.now();
                 longPressed = false;
-                pressStart = 0;
+                startX = x;
+                startY = y;
+                pressTimer = setTimeout(() => { longPressed = true; }, 300);
             }
-        }, true);
+
+            function onMove(x, y) {
+                if (Math.abs(x - startX) > 10 || Math.abs(y - startY) > 10) {
+                    clearPressTimer();
+                    pressStart = 0;
+                }
+            }
+
+            function onUp() {
+                clearPressTimer();
+                if (pressStart && Date.now() - pressStart >= 300) {
+                    longPressed = true;
+                }
+            }
+
+            if (window.PointerEvent) {
+                zone.addEventListener('pointerdown', e => {
+                    if (e.button && e.button !== 0) return;
+                    onDown(e.clientX, e.clientY);
+                }, { passive: true });
+                zone.addEventListener('pointermove', e => onMove(e.clientX, e.clientY), { passive: true });
+                zone.addEventListener('pointerup', onUp, { passive: true });
+                zone.addEventListener('pointercancel', clearPressTimer, { passive: true });
+            } else {
+                zone.addEventListener('touchstart', e => {
+                    const t = e.touches[0];
+                    if (t) onDown(t.clientX, t.clientY);
+                }, { passive: true });
+                zone.addEventListener('touchmove', e => {
+                    const t = e.touches[0];
+                    if (t) onMove(t.clientX, t.clientY);
+                }, { passive: true });
+                zone.addEventListener('touchend', onUp, { passive: true });
+                zone.addEventListener('touchcancel', clearPressTimer, { passive: true });
+            }
+
+            zone.addEventListener('click', function(e) {
+                if (longPressed || (pressStart && Date.now() - pressStart >= 300)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    longPressed = false;
+                    pressStart = 0;
+                }
+            }, true);
+        });
     })();
 </script>
 
