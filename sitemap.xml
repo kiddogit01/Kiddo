@@ -106,6 +106,17 @@
   </url>
 
   <url>
+    <loc>https://kiddogamplay.vercel.app/tombraider.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://steamrip.com/wp-content/uploads/2024/09/tomb-raider-definitive-edition-preinstalled-steamrip.jpg</image:loc>
+      <image:title>Tomb Raider: Definitive Edition — PC</image:title>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://kiddogamplay.vercel.app/conditions-utilisation.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>

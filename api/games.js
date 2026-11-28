@@ -63,6 +63,15 @@ const INITIAL_GAMES = [
         icon_class: 'fas fa-compact-disc',
         page_url: 'ppsspp.html',
         sort_order: 7
+    },
+    {
+        slug: 'tombraider',
+        title: 'Tomb Raider: Definitive Edition',
+        description: "Incarnez Lara Croft dans une aventure d'action et de survie intense sur PC (direct en .exe sur Windows, ou via GameHub sur macOS).",
+        image_url: 'https://steamrip.com/wp-content/uploads/2024/09/tomb-raider-definitive-edition-preinstalled-steamrip.jpg',
+        icon_class: 'fas fa-gamepad',
+        page_url: 'tombraider.html',
+        sort_order: 8
     }
 ];
 
@@ -94,23 +103,19 @@ async function ensureSchema(sql) {
             last_voted_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
     `;
-    const [{ count }] = await sql`SELECT COUNT(*)::int AS count FROM games`;
-    if (count === 0) {
-        for (const g of INITIAL_GAMES) {
-            await sql`
-                INSERT INTO games (slug, title, description, image_url, icon_class, page_url, sort_order)
-                VALUES (${g.slug}, ${g.title}, ${g.description}, ${g.image_url}, ${g.icon_class}, ${g.page_url}, ${g.sort_order})
-                ON CONFLICT (slug) DO NOTHING
-            `;
-        }
-    } else {
+    for (const g of INITIAL_GAMES) {
         await sql`
-            UPDATE games
-            SET title = 'EA SPORTS FIFA 23',
-                description = 'Le FIFA culte sur PC (direct en .exe sur Windows, ou via GameHub sur macOS). Constitue ton équipe et joue dès maintenant.'
-            WHERE slug = 'fifa23' AND title LIKE '%Switch%'
+            INSERT INTO games (slug, title, description, image_url, icon_class, page_url, sort_order)
+            VALUES (${g.slug}, ${g.title}, ${g.description}, ${g.image_url}, ${g.icon_class}, ${g.page_url}, ${g.sort_order})
+            ON CONFLICT (slug) DO NOTHING
         `;
     }
+    await sql`
+        UPDATE games
+        SET title = 'EA SPORTS FIFA 23',
+            description = 'Le FIFA culte sur PC (direct en .exe sur Windows, ou via GameHub sur macOS). Constitue ton équipe et joue dès maintenant.'
+        WHERE slug = 'fifa23' AND title LIKE '%Switch%'
+    `;
     schemaReady = true;
 }
 

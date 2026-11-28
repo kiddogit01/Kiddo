@@ -31,6 +31,7 @@
 - [EA SPORTS FIFA 23](https://kiddogamplay.vercel.app/fifa23.html)
 - [BLUR](https://kiddogamplay.vercel.app/blur.html)
 - [Naruto Shippuden: Ultimate Ninja STORM](https://kiddogamplay.vercel.app/narutostorm.html)
+- [Tomb Raider: Definitive Edition](https://kiddogamplay.vercel.app/tombraider.html)
 - [PPSSPP PC (émulateur PSP pour Windows/macOS/Linux)](https://kiddogamplay.vercel.app/ppsspp.html)
 
 ## Notes techniques & indexation
