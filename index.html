@@ -1708,6 +1708,21 @@
         }, { threshold: 0.12 });
         els.forEach(el => observer.observe(el));
     })();
+    /* ---------- Blocage du scroll arrière-plan quand une popup est ouverte ---------- */
+    (function() {
+        function syncScrollLock() {
+            const open = !!document.querySelector('.popup-overlay.show');
+            document.documentElement.classList.toggle('no-scroll', open);
+            document.body.classList.toggle('no-scroll', open);
+        }
+        document.querySelectorAll('.popup-overlay').forEach(el => {
+            new MutationObserver(syncScrollLock).observe(el, { attributes: true, attributeFilter: ['class'] });
+            el.addEventListener('touchmove', function(e) {
+                const box = e.target.closest('.popup-box');
+                if (!box || box.scrollHeight <= box.clientHeight) e.preventDefault();
+            }, { passive: false });
+        });
+    })();
 </script>
 
 </body>
