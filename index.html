@@ -203,39 +203,26 @@
         .avatar-wrap::before {
             content: '';
             position: absolute;
-            inset: 4px;
+            inset: -6px;
             border-radius: 50%;
-            z-index: 2;
+            z-index: 0;
             pointer-events: none;
-            background: radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 34%, transparent 55%),
-                        linear-gradient(140deg, rgba(255, 255, 255, 0.16) 0%, transparent 45%);
-            box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.52), inset 0 -2px 4px rgba(10, 132, 255, 0.14);
+            background: rgba(255, 255, 255, 0.42);
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 28px rgba(14, 42, 74, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
-        .avatar-wrap::after {
-            content: '';
-            position: absolute;
-            inset: 4px;
-            border-radius: 50%;
-            z-index: 3;
-            pointer-events: none;
-            overflow: hidden;
-            background: linear-gradient(112deg, transparent 26%, rgba(255, 255, 255, 0.34) 50%, transparent 74%);
-            opacity: 0;
-            transition: opacity 0.3s var(--ease);
-        }
-        .avatar-wrap:hover {
-            transform: translateY(-2px) scale(1.025);
-        }
-        .avatar-wrap:hover::after { opacity: 1; }
+        .avatar-wrap:hover { transform: translateY(-2px) scale(1.025); }
         .avatar {
             position: relative;
-            z-index: 1;
+            z-index: 2;
             width: 100%;
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
             border: 4px solid #ffffff;
-            box-shadow: 0 8px 24px rgba(14, 42, 74, 0.22);
+            box-shadow: 0 6px 18px rgba(14, 42, 74, 0.18);
             display: block;
             background: var(--accent-soft);
         }
@@ -484,23 +471,24 @@
         #tab-download .card-media {
             margin: 10px 10px 0;
             width: calc(100% - 20px);
-            border-radius: 16px;
-            border: 1.5px solid rgba(255, 255, 255, 0.92);
-            box-shadow: 0 8px 22px rgba(14, 42, 74, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+            padding: 5px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.44);
+            backdrop-filter: blur(14px) saturate(175%);
+            -webkit-backdrop-filter: blur(14px) saturate(175%);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow: 0 8px 22px rgba(14, 42, 74, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
-        .card-media::before {
-            content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-            background: linear-gradient(138deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.10) 30%, transparent 54%, rgba(255, 255, 255, 0.14) 100%);
-            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(10, 132, 255, 0.20), inset 0 0 22px rgba(255, 255, 255, 0.22);
-        }
-        #tab-download .card-media::after {
-            content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-            background: linear-gradient(112deg, transparent 22%, rgba(255, 255, 255, 0.55) 50%, transparent 78%);
-            transform: translateX(-125%); transition: transform 0.65s var(--ease);
-        }
-        a.card:hover #tab-download .card-media::after { transform: translateX(125%); }
         .card-media .card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: transform 0.6s var(--ease); }
-        a.card:hover .card-media .card-img { transform: scale(1.045); }
+        #tab-download .card-media .card-img {
+            inset: 5px;
+            width: calc(100% - 10px);
+            height: calc(100% - 10px);
+            border-radius: 13px;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(14, 42, 74, 0.12);
+        }
+        a.card:hover .card-media .card-img { transform: scale(1.03); }
         .card-media-icon {
             position: absolute; inset: 0;
             display: flex; align-items: center; justify-content: center;
