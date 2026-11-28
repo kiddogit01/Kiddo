@@ -203,16 +203,69 @@
         }
         .step-btn:active { transform: scale(0.965); }
 
-        /* Cadre vidéo tutoriel */
-        .tuto-video-box {
-            position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 14px;
-            overflow: hidden; display: flex; align-items: center; justify-content: center;
-            background: #f4f9ff; border: 1px solid var(--line);
-            box-shadow: var(--shadow-sm);
+        /* Menus déroulants tutoriel (Liquid Glass) */
+        .tuto-acc { display: flex; flex-direction: column; gap: 10px; }
+        .tuto-acc-item {
+            background: rgba(244, 249, 255, 0.85);
+            border: 1px solid rgba(191, 220, 249, 0.9);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: border-color 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
         }
-        .tuto-video-box i { font-size: 2.2rem; color: rgba(14,42,74,0.12); }
-        .tuto-video-box.ready { border: 1px solid var(--line); }
-        .tuto-video-box.ready iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .tuto-acc-item.open {
+            background: #ffffff;
+            border-color: rgba(10, 132, 255, 0.42);
+            box-shadow: 0 10px 26px rgba(10, 132, 255, 0.10);
+        }
+        .tuto-acc-trigger {
+            width: 100%; border: 0; background: transparent; color: var(--ink);
+            padding: 13px 15px; cursor: pointer;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            font-family: 'Poppins', sans-serif; font-size: 0.88rem; font-weight: 600;
+            text-align: left;
+            transition: color 0.2s var(--ease), background 0.2s var(--ease);
+        }
+        .tuto-acc-trigger:hover { background: rgba(10, 132, 255, 0.05); color: var(--accent-dark); }
+        .tuto-acc-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .tuto-acc-badge {
+            width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+            background: var(--accent-soft); color: var(--accent);
+            border: 1px solid rgba(10, 132, 255, 0.2);
+            display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+        }
+        .tuto-acc-chevron {
+            flex-shrink: 0; font-size: 0.8rem; color: var(--muted);
+            transition: transform 0.32s var(--spring), color 0.2s var(--ease);
+        }
+        .tuto-acc-item.open .tuto-acc-chevron { transform: rotate(180deg); color: var(--accent); }
+        .tuto-acc-panel {
+            display: grid; grid-template-rows: 0fr;
+            transition: grid-template-rows 0.34s var(--ease);
+        }
+        .tuto-acc-item.open .tuto-acc-panel { grid-template-rows: 1fr; }
+        .tuto-acc-inner { overflow: hidden; }
+        .tuto-acc-body {
+            padding: 2px 15px 15px;
+            border-top: 1px solid rgba(214, 231, 250, 0.7);
+            font-size: 0.83rem; color: var(--ink); line-height: 1.6;
+        }
+        .tuto-diagram {
+            margin: 12px 0; padding: 10px;
+            background: #f4f9ff; border: 1px solid #d6e7fa; border-radius: 12px;
+        }
+        .tuto-diagram svg { width: 100%; height: auto; display: block; }
+        .tuto-list { margin: 10px 0 4px; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
+        .tuto-list li { color: var(--ink); }
+        .tuto-list code {
+            background: #e5f1ff; color: var(--accent-dark);
+            padding: 1px 6px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;
+        }
+        .tuto-tip {
+            margin-top: 10px; padding: 9px 11px; border-radius: 10px;
+            background: rgba(10, 132, 255, 0.08); border: 1px solid rgba(10, 132, 255, 0.18);
+            font-size: 0.78rem; color: var(--muted); display: flex; align-items: flex-start; gap: 8px;
+        }
+        .tuto-tip i { color: var(--accent); margin-top: 3px; flex-shrink: 0; }
 
         /* Note finale */
         .final-note {
@@ -418,18 +471,55 @@
     <div class="step-card">
         <div class="step-head">
             <div class="step-num">3</div>
-            <div class="step-title">Suivre ce tutoriel</div>
+            <div class="step-title">Tutoriel détaillé d'installation</div>
         </div>
-        <div class="tuto-video-box">
-            <iframe src="https://www.youtube.com/embed/z93m06A5Q4w?rel=0&modestbranding=1"
-                    title="Tutoriel d'installation GTA IV" allow="autoplay; encrypted-media; picture-in-picture"
-                    allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
+        <div class="tuto-acc">
+            <div class="tuto-acc-item">
+                <button type="button" class="tuto-acc-trigger" aria-expanded="false">
+                    <span class="tuto-acc-left"><span class="tuto-acc-badge"><i class="fab fa-windows"></i></span><span>Tutoriel Windows — Installer Grand Theft Auto IV</span></span>
+                    <i class="fas fa-chevron-down tuto-acc-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="tuto-acc-panel">
+                    <div class="tuto-acc-inner">
+                        <div class="tuto-acc-body">
+                            <div class="tuto-diagram"><svg viewBox="0 0 520 88" role="img" aria-label="Schéma des étapes"><rect x="8" y="10" width="148" height="68" rx="12" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5"></rect><circle cx="32" cy="44" r="14" fill="#e5f1ff"></circle><text x="32" y="48" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#0a84ff">1</text><text x="54" y="39" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0e2a4a">Archive</text><text x="54" y="55" font-family="Poppins,sans-serif" font-size="9.5" fill="#5b7a9d">Archive GTA IV</text><path d="M160 44 L182 44 M177 39 L182 44 L177 49" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><rect x="186" y="10" width="148" height="68" rx="12" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5"></rect><circle cx="210" cy="44" r="14" fill="#e5f1ff"></circle><text x="210" y="48" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#0a84ff">2</text><text x="232" y="39" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0e2a4a">Extraire</text><text x="232" y="55" font-family="Poppins,sans-serif" font-size="9.5" fill="#5b7a9d">WinRAR / 7-Zip</text><path d="M338 44 L360 44 M355 39 L360 44 L355 49" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><rect x="364" y="10" width="148" height="68" rx="12" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5"></rect><circle cx="388" cy="44" r="14" fill="#e5f1ff"></circle><text x="388" y="48" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#0a84ff">3</text><text x="410" y="39" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0e2a4a">Jouer</text><text x="410" y="55" font-family="Poppins,sans-serif" font-size="9.5" fill="#5b7a9d">LaunchGTAIV.exe</text></svg></div>
+                            <ol class="tuto-list">
+                                <li>Téléchargez l'archive complète de <strong>Grand Theft Auto IV</strong> à l'étape 2 et attendez la fin du téléchargement.</li>
+                                <li>Faites un clic droit sur le fichier téléchargé puis cliquez sur <code>Extraire ici</code> ou <code>Extraire vers...</code> avec <strong>WinRAR</strong> ou <strong>7-Zip</strong> dans un dossier propre (ex. <code>C:\Jeux\Grand_Theft_Auto_IV</code>).</li>
+                                <li>Ouvrez le dossier extrait sans supprimer ni déplacer les fichiers <code>.dll</code> autour du jeu.</li>
+                                <li>Faites un clic droit sur <code>LaunchGTAIV.exe</code> puis choisissez <strong>Exécuter en tant qu'administrateur</strong>.</li>
+                            </ol>
+                            <div class="tuto-tip"><i class="fas fa-shield-halved"></i><span>Lancez le jeu en mode administrateur. Si besoin sur Windows 10/11, activez la compatibilité Windows 7/8 dans Propriétés du .exe.</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tuto-acc-item">
+                <button type="button" class="tuto-acc-trigger" aria-expanded="false">
+                    <span class="tuto-acc-left"><span class="tuto-acc-badge"><i class="fab fa-apple"></i></span><span>Tutoriel macOS — Lancer Grand Theft Auto IV avec GameMac</span></span>
+                    <i class="fas fa-chevron-down tuto-acc-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="tuto-acc-panel">
+                    <div class="tuto-acc-inner">
+                        <div class="tuto-acc-body">
+                            <div class="tuto-diagram"><svg viewBox="0 0 520 88" role="img" aria-label="Schéma des étapes"><rect x="8" y="10" width="148" height="68" rx="12" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5"></rect><circle cx="32" cy="44" r="14" fill="#e5f1ff"></circle><text x="32" y="48" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#0a84ff">1</text><text x="54" y="39" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0e2a4a">GameMac</text><text x="54" y="55" font-family="Poppins,sans-serif" font-size="9.5" fill="#5b7a9d">Installer app</text><path d="M160 44 L182 44 M177 39 L182 44 L177 49" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><rect x="186" y="10" width="148" height="68" rx="12" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5"></rect><circle cx="210" cy="44" r="14" fill="#e5f1ff"></circle><text x="210" y="48" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#0a84ff">2</text><text x="232" y="39" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0e2a4a">Dossier jeu</text><text x="232" y="55" font-family="Poppins,sans-serif" font-size="9.5" fill="#5b7a9d">Extraire archive</text><path d="M338 44 L360 44 M355 39 L360 44 L355 49" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><rect x="364" y="10" width="148" height="68" rx="12" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5"></rect><circle cx="388" cy="44" r="14" fill="#e5f1ff"></circle><text x="388" y="48" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#0a84ff">3</text><text x="410" y="39" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0e2a4a">Importer</text><text x="410" y="55" font-family="Poppins,sans-serif" font-size="9.5" fill="#5b7a9d">Lancer jeu</text></svg></div>
+                            <ol class="tuto-list">
+                                <li>Téléchargez et installez d'abord <strong>GameMac</strong> depuis l'étape 1.</li>
+                                <li>Téléchargez l'archive du jeu (étape 2) puis décompressez-la avec <strong>The Unarchiver</strong> ou <strong>Keka</strong>.</li>
+                                <li>Ouvrez <strong>GameMac</strong>, créez un profil Windows puis sélectionnez le dossier extrait et l'exécutable <code>LaunchGTAIV.exe</code>.</li>
+                                <li>Lancez Grand Theft Auto IV depuis GameMac et adaptez la résolution à votre Mac (Apple Silicon M1/M2/M3).</li>
+                            </ol>
+                            <div class="tuto-tip"><i class="fas fa-circle-info"></i><span>Sur macOS, gardez le dossier du jeu dans <code>Applications</code> ou <code>Documents</code> (évitez iCloud Drive pour les gros fichiers).</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
     <div class="final-note">
         <i class="fas fa-circle-info"></i>
-        <div>Suivez toutes les étapes du tutoriel pour une installation réussie.</div>
+        <div>Ouvrez le menu déroulant ci-dessus correspondant à votre système pour suivre les étapes détaillées.</div>
     </div>
 
     <div class="section-title"><i class="fas fa-microchip"></i> Caractéristiques recommandées</div>
@@ -707,6 +797,18 @@
             }, { passive: false });
         });
     })();
+
+    /* ---------- Menus déroulants tutoriel ---------- */
+    document.querySelectorAll('.tuto-acc-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.closest('.tuto-acc-item');
+            if (!item) return;
+            const willOpen = !item.classList.contains('open');
+            item.classList.toggle('open', willOpen);
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            playSfx('click');
+        });
+    });
 </script>
 </body>
 </html>
