@@ -6,7 +6,7 @@
     <script src="ads-guard.js?v=2"></script>
     <script src="https://quge5.com/88/tag.min.js" data-zone="266466" async data-cfasync="false"></script>
     <script defer src="anti-adblock.js?v=2"></script>
-    <script defer src="kiddo-sfx.js?v=2"></script>
+    <script defer src="kiddo-sfx.js?v=3"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kiddo Services | キ𝗞𝗶𝗱𝗱𝗼シ</title>
@@ -40,7 +40,6 @@
             --ks-gold:    #c49000;
             --ks-green:   #0a9d58;
             --ks-red:     #e03131;
-            --kiddo-logo: url("Kiddo_Services-logo.webp");
         }
 
 
@@ -58,49 +57,6 @@
         #app-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 
-        /* ---------- Animation d'intro (4s) ---------- */
-        #ks-intro {
-            position: fixed; inset: 0; z-index: 3000; display: flex;
-            align-items: center; justify-content: center; flex-direction: column;
-            background: radial-gradient(circle at 50% 40%, #ffffff 0%, #eaf3ff 75%);
-            overflow: hidden; opacity: 1; transition: opacity 0.5s ease;
-        }
-        #ks-intro.ks-intro-fadeout { opacity: 0; }
-        .ks-intro-ring {
-            position: absolute; border-radius: 50%; border: 2px solid rgba(10,132,255,0.45);
-            width: 140px; height: 140px; opacity: 0;
-        }
-        #ks-intro.ks-intro-playing .ks-intro-ring { animation: ksRing 2.2s ease-out infinite; }
-        #ks-intro.ks-intro-playing .ks-ring-2 { animation-delay: 0.7s; border-color: rgba(245,200,66,0.4); }
-        @keyframes ksRing { 0% { transform: scale(0.5); opacity: 0.8; } 100% { transform: scale(2.8); opacity: 0; } }
-        .ks-intro-logo {
-            width: 150px; height: 150px; border-radius: 34px;
-            background-image: var(--kiddo-logo); background-size: cover; background-position: center;
-            opacity: 0; transform: scale(0.5) rotate(-8deg);
-        }
-        #ks-intro.ks-intro-playing .ks-intro-logo { animation: ksLogoIn 1.3s cubic-bezier(0.34,1.56,0.64,1) forwards; }
-        @keyframes ksLogoIn {
-            0%   { transform: scale(0.5) rotate(-8deg); opacity: 0; filter: drop-shadow(0 0 0 rgba(41,193,255,0)); }
-            45%  { transform: scale(1.08) rotate(2deg); opacity: 1; filter: drop-shadow(0 0 40px rgba(10,132,255,0.35)); }
-            65%  { transform: scale(0.97) rotate(-1deg); }
-            100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 50px rgba(10,132,255,0.3)); }
-        }
-        .ks-intro-title {
-            margin-top: 22px; font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 700;
-            letter-spacing: 3px; color: var(--ks-text); opacity: 0; transform: translateY(14px);
-        }
-        .ks-intro-title span { color: var(--ks-accent); }
-        #ks-intro.ks-intro-playing .ks-intro-title { animation: ksTitleIn 0.8s ease forwards; animation-delay: 1.3s; }
-        @keyframes ksTitleIn { to { opacity: 1; transform: translateY(0); } }
-        .ks-intro-sub {
-            margin-top: 10px; font-size: 0.78rem; color: var(--ks-sub); letter-spacing: 1px;
-            opacity: 0; display: flex; align-items: center; gap: 5px;
-        }
-        #ks-intro.ks-intro-playing .ks-intro-sub { animation: ksTitleIn 0.6s ease forwards; animation-delay: 2s; }
-        .ks-dots i { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--ks-accent); opacity: 0.2; animation: ksDot 1.2s ease-in-out infinite; }
-        .ks-dots i:nth-child(2) { animation-delay: 0.2s; }
-        .ks-dots i:nth-child(3) { animation-delay: 0.4s; }
-        @keyframes ksDot { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
 
 
         /* ---------- Application Kiddo Services ---------- */
@@ -364,14 +320,6 @@
 </head>
 <body>
 
-<div id="ks-intro" aria-hidden="true">
-    <div class="ks-intro-ring ks-ring-1"></div>
-    <div class="ks-intro-ring ks-ring-2"></div>
-    <div class="ks-intro-logo"></div>
-    <div class="ks-intro-title">KIDDO <span>SERVICES</span></div>
-    <div class="ks-intro-sub">Ouverture en cours<span class="ks-dots"><i></i><i></i><i></i></span></div>
-</div>
-
 <!-- ============================================================
      ✨ KIDDO SERVICES — Interface application cachée
 ============================================================ -->
@@ -488,38 +436,9 @@
         if (window.kiddoSfx && window.kiddoSfx[kind]) window.kiddoSfx[kind]();
     }
 
-    /* ---------- Intro rapide (1s la 1ère fois, instantanée ensuite, cliquable) ---------- */
-    function playIntro() {
-        const intro = document.getElementById('ks-intro');
-        if (!intro) return;
-        let seen = false;
-        try { seen = sessionStorage.getItem('ks_intro_seen') === '1'; } catch (e) {}
-        if (seen) {
-            intro.style.display = 'none';
-            return;
-        }
-        try { sessionStorage.setItem('ks_intro_seen', '1'); } catch (e) {}
-        intro.classList.add('ks-intro-playing');
-        playSfx('intro');
-        let hidden = false;
-        function hideIntro() {
-            if (hidden) return;
-            hidden = true;
-            intro.classList.add('ks-intro-fadeout');
-            setTimeout(() => { intro.style.display = 'none'; }, 350);
-        }
-        intro.addEventListener('click', hideIntro, { once: true });
-        setTimeout(hideIntro, 1050);
-    }
-    if (document.readyState === 'complete' || document.readyState === 'interactive') {
-        playIntro();
-    } else {
-        document.addEventListener('DOMContentLoaded', playIntro);
-    }
-
     function closeKiddoServices() {
         playSfx('back');
-        setTimeout(() => { window.location.href = 'index.html'; }, 160);
+        setTimeout(() => { window.location.href = 'index.html'; }, 110);
     }
 
     /* ---------- Configuration globale ---------- */

@@ -1,6 +1,6 @@
 /* ============================================================
-   キ𝗞𝗶𝗱𝗱𝗼シ — kiddo-sfx.js (v2)
-   1) Vrais effets sonores MP3 locaux (audio/sfx-*.mp3), préchargés
+   キ𝗞𝗶𝗱𝗱𝗼シ — kiddo-sfx.js (v3)
+   1) Effets sonores tactiles modernes (audio/sfx-*.mp3), préchargés
       en mémoire Web Audio API (0 ms) + repli HTMLAudio instantané
    2) Préchargement intelligent des pages internes au survol / toucher
 ============================================================ */
@@ -8,11 +8,10 @@
     'use strict';
 
     var FILES = {
-        tab:   { src: 'audio/sfx-tab.mp3?v=2',   vol: 0.90 },
-        click: { src: 'audio/sfx-click.mp3?v=2', vol: 0.90 },
-        back:  { src: 'audio/sfx-back.mp3?v=2',  vol: 0.90 },
-        ready: { src: 'audio/sfx-ready.mp3?v=2', vol: 0.95 },
-        intro: { src: 'audio/sfx-intro.mp3?v=2', vol: 0.85 }
+        tab:   { src: 'audio/sfx-tab.mp3?v=3',   vol: 0.90 },
+        click: { src: 'audio/sfx-click.mp3?v=3', vol: 0.92 },
+        back:  { src: 'audio/sfx-back.mp3?v=3',  vol: 0.88 },
+        ready: { src: 'audio/sfx-ready.mp3?v=3', vol: 0.90 }
     };
 
     var Ctx = window.AudioContext || window.webkitAudioContext;
@@ -80,32 +79,9 @@
     document.addEventListener('keydown', unlock, true);
 
     if (document.readyState === 'complete' || document.readyState === 'interactive') {
-        setTimeout(preloadAll, 80);
+        setTimeout(preloadAll, 60);
     } else {
         document.addEventListener('DOMContentLoaded', preloadAll, { once: true });
-    }
-
-    function playFallbackSynth(name) {
-        var c = getCtx();
-        if (!c || c.state !== 'running') return;
-        try {
-            var now = c.currentTime;
-            var osc = c.createOscillator();
-            var gain = c.createGain();
-            var f0 = name === 'back' ? 660 : (name === 'ready' ? 880 : 620);
-            var f1 = name === 'back' ? 320 : (name === 'ready' ? 1175 : 940);
-            var dur = name === 'ready' ? 0.22 : 0.12;
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(f0, now);
-            osc.frequency.exponentialRampToValueAtTime(f1, now + dur);
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.45, now + 0.006);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-            osc.connect(gain);
-            gain.connect(c.destination);
-            osc.start(now);
-            osc.stop(now + dur + 0.02);
-        } catch (e) {}
     }
 
     function play(name) {
@@ -117,7 +93,6 @@
             try { c.resume().catch(function () {}); } catch (e) {}
         }
 
-        /* 1) Chemin principal ultra rapide : Web Audio AudioBuffer déjà décodé */
         if (c && c.state === 'running' && buffers[name]) {
             try {
                 var src = c.createBufferSource();
@@ -131,29 +106,22 @@
             } catch (e) {}
         }
 
-        /* 2) Chemin immédiat au premier clic ou si AudioBuffer charge encore : HTMLAudio */
         try {
             var base = getAudioEl(name);
             var inst = base.paused ? base : base.cloneNode(true);
             inst.volume = cfg.vol;
             inst.currentTime = 0;
             var p = inst.play();
-            if (p && typeof p.catch === 'function') {
-                p.catch(function () { playFallbackSynth(name); });
-            }
+            if (p && typeof p.catch === 'function') p.catch(function () {});
             loadBuffer(name);
-            return;
         } catch (e) {}
-
-        playFallbackSynth(name);
     }
 
     window.kiddoSfx = {
         tab:   function () { play('tab'); },
         click: function () { play('click'); },
         back:  function () { play('back'); },
-        ready: function () { play('ready'); },
-        intro: function () { play('intro'); }
+        ready: function () { play('ready'); }
     };
 
     /* Préchargement spéculatif au survol / toucher pour navigation instantanée */
