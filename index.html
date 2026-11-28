@@ -3,52 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>キKiddoシ - Liens Officiels & Kiddo Services</title>
+    <title>キ𝗞𝗶𝗱𝗱𝗼シ - Liens Officiels & Kiddo Services</title>
+
+    <!-- 👤 Identité du créateur — pour Google et les agents IA -->
+    <meta name="author" content="Sylla Karamoko John Privat">
+    <meta name="creator" content="Sylla Karamoko John Privat (キ𝗞𝗶𝗱𝗱𝗼シ)">
+    <meta name="theme-color" content="#eaf3ff">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="geo.region" content="CI">
+    <meta name="geo.placename" content="Côte d'Ivoire">
+    <meta name="ICBM" content="5.36, -4.0">
 
     <!-- ⚡ Préconnexions — accélère la 1ère requête vers ces domaines -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://files.catbox.moe">
+    <!-- ⚡ Optimisation (sans toucher aux pubs) : préchargement des images principales + DNS des CDN d'images de jeux -->
+    <link rel="preload" as="image" href="kiddo-banner.jpg" fetchpriority="high">
+    <link rel="preload" as="image" href="kiddo-profile.jpg" fetchpriority="high">
+    <link rel="dns-prefetch" href="https://i.ibb.co">
+    <link rel="dns-prefetch" href="https://cdn.cloudflare.steamstatic.com">
 
     <!-- ✅ Vérification de propriété Google Search Console -->
     <meta name="google-site-verification" content="oL3GMqviVbmSIS5pVWYz-D3QMdY077xIGKJf1deU2yE" />
     <meta name="google-site-verification" content="dKbOl2ijU_72LGKSe47MTcMc0jco2ZUwh523CfWyE8w" />
 
     <!-- ✅ SEO de base -->
-    <meta name="description" content="キKiddoシ (Kiddo Gamplay) — tous mes réseaux (TikTok @syllakaramokojohnprivat, YouTube, Telegram, WhatsApp), mes propriétés (Lv-UP STORE, GAME Lv-UP, iOS GAMES), téléchargement de jeux Android/PC/console (GTA 5, GTA 4, GTA San Andreas, FIFA 26, FIFA 23, BLUR, PPSSPP...) et Kiddo Services, au même endroit.">
-    <meta name="keywords" content="Kiddo, Kiddo Gamplay, syllakaramokojohnprivat, Kiddo Services, Kiddo Liens Officiels, Lv-UP STORE, Game Lv-UP, iOS GAMES, Kiddo Application, Kiddo site, Kiddo web, Kiddo TikTok, Kiddo Telegram, Kiddo WhatsApp, Kiddo GTA 5, Kiddo GTA 4, Kiddo FIFA 23, jeux PPSSPP, télécharger jeux Android">
+    <meta name="description" content="キ𝗞𝗶𝗱𝗱𝗼シ, créé par Sylla Karamoko John Privat (né le 08/09/2008, Ivoirien) — tous ses réseaux (TikTok @syllakaramokojohnprivat, YouTube, Telegram, WhatsApp), ses propriétés (Lv-UP STORE, GAME Lv-UP, iOS GAMES), téléchargement de jeux Android/PC/console (GTA 5, GTA 4, GTA San Andreas, FIFA 26, FIFA 23, BLUR, PPSSPP...) et Kiddo Services, au même endroit.">
+    <meta name="keywords" content="キ𝗞𝗶𝗱𝗱𝗼シ, Kiddo, Kiddo Gamplay, Sylla Karamoko John Privat, syllakaramokojohnprivat, Kiddo Services, Kiddo Liens Officiels, Lv-UP STORE, Game Lv-UP, iOS GAMES, Kiddo Application, Kiddo site, Kiddo web, Kiddo TikTok, Kiddo Telegram, Kiddo WhatsApp, Kiddo GTA 5, Kiddo GTA 4, Kiddo FIFA 23, jeux PPSSPP, télécharger jeux Android, créateur ivoirien, Côte d'Ivoire">
     <link rel="canonical" href="https://kiddogamplay.vercel.app/">
 
-    <!-- ✅ Données structurées — aide Google à relier la marque à ses différents noms et réseaux -->
+    <!-- ✅ Données structurées — aide Google et les agents IA à identifier le créateur et la marque -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "キKiddoシ",
-        "alternateName": ["Kiddo", "Kiddo Gamplay", "syllakaramokojohnprivat", "Kiddo Services", "Kiddo Liens Officiels", "Lv-UP STORE", "Game Lv-UP", "iOS GAMES"],
-        "url": "https://kiddogamplay.vercel.app/",
-        "logo": "https://kiddogamplay.vercel.app/kiddo-profile.jpg",
-        "sameAs": [
-            "https://youtube.com/@kiddo_gamplay",
-            "https://www.tiktok.com/@syllakaramokojohnprivat",
-            "https://www.instagram.com/kiddo_gamplay",
-            "https://www.facebook.com/profile.php?id=61577173139608",
-            "https://t.me/KiddoGamplay",
-            "https://www.whatsapp.com/channel/0029VbCF1Ux4CrfalXO1Yh2Z",
-            "https://www.snapchat.com/add/kiddo_snap01",
-            "https://gamelvup.com",
-            "https://ios.gamelvup.com"
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": "https://kiddogamplay.vercel.app/#person",
+                "name": "Sylla Karamoko John Privat",
+                "alternateName": ["キ𝗞𝗶𝗱𝗱𝗼シ", "キKiddoシ", "Kiddo", "Kiddo Gamplay", "syllakaramokojohnprivat"],
+                "birthDate": "2008-09-08",
+                "nationality": { "@type": "Country", "name": "Côte d'Ivoire", "alternateName": "Ivoirien" },
+                "address": { "@type": "PostalAddress", "addressCountry": "CI", "addressLocality": "Abidjan" },
+                "jobTitle": "Créateur de contenu gaming",
+                "url": "https://kiddogamplay.vercel.app/",
+                "image": "https://kiddogamplay.vercel.app/kiddo-profile.jpg",
+                "sameAs": [
+                    "https://www.tiktok.com/@syllakaramokojohnprivat",
+                    "https://youtube.com/@kiddo_gamplay",
+                    "https://www.instagram.com/kiddo_gamplay",
+                    "https://www.facebook.com/profile.php?id=61577173139608",
+                    "https://t.me/KiddoGamplay",
+                    "https://www.whatsapp.com/channel/0029VbCF1Ux4CrfalXO1Yh2Z",
+                    "https://www.snapchat.com/add/kiddo_snap01"
+                ]
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://kiddogamplay.vercel.app/#organization",
+                "name": "キ𝗞𝗶𝗱𝗱𝗼シ",
+                "alternateName": ["キKiddoシ", "Kiddo", "Kiddo Gamplay", "syllakaramokojohnprivat", "Kiddo Services", "Kiddo Liens Officiels", "Lv-UP STORE", "Game Lv-UP", "iOS GAMES"],
+                "url": "https://kiddogamplay.vercel.app/",
+                "logo": "https://kiddogamplay.vercel.app/kiddo-profile.jpg",
+                "founder": { "@id": "https://kiddogamplay.vercel.app/#person" },
+                "sameAs": [
+                    "https://youtube.com/@kiddo_gamplay",
+                    "https://www.tiktok.com/@syllakaramokojohnprivat",
+                    "https://www.instagram.com/kiddo_gamplay",
+                    "https://www.facebook.com/profile.php?id=61577173139608",
+                    "https://t.me/KiddoGamplay",
+                    "https://www.whatsapp.com/channel/0029VbCF1Ux4CrfalXO1Yh2Z",
+                    "https://www.snapchat.com/add/kiddo_snap01",
+                    "https://gamelvup.com",
+                    "https://ios.gamelvup.com"
+                ]
+            }
         ]
     }
     </script>
 
     <!-- ✅ Open Graph (aperçu joli sur réseaux sociaux + Google) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="キKiddoシ - Liens Officiels & Kiddo Services">
-    <meta property="og:description" content="Retrouvez tous mes réseaux, mes propriétés (Lv-UP STORE, GAME Lv-UP, iOS GAMES), l'installation de jeux et Kiddo Services au même endroit.">
+    <meta property="og:locale" content="fr_CI">
+    <meta property="og:title" content="キ𝗞𝗶𝗱𝗱𝗼シ - Liens Officiels & Kiddo Services">
+    <meta property="og:description" content="Par Sylla Karamoko John Privat (né le 08/09/2008, Ivoirien). Retrouvez tous ses réseaux, ses propriétés (Lv-UP STORE, GAME Lv-UP, iOS GAMES), l'installation de jeux et Kiddo Services au même endroit.">
     <meta property="og:url" content="https://kiddogamplay.vercel.app/">
     <meta property="og:image" content="https://kiddogamplay.vercel.app/kiddo-banner.jpg">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="900">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="キ𝗞𝗶𝗱𝗱𝗼シ - Liens Officiels & Kiddo Services">
+    <meta name="twitter:description" content="Par Sylla Karamoko John Privat (né le 08/09/2008, Ivoirien). Réseaux, propriétés Lv-UP STORE / GAME Lv-UP / iOS GAMES, jeux et Kiddo Services.">
+    <meta name="twitter:image" content="https://kiddogamplay.vercel.app/kiddo-banner.jpg">
 
     <!-- ✅ Favicon — icône affichée dans l'onglet, les favoris et les résultats Google -->
     <link rel="icon" type="image/png" href="kiddo-app-icon.png">
@@ -626,17 +674,17 @@
     <!-- ============ BANNIÈRE + PROFIL (inspiré du profil TikTok) ============ -->
     <header>
         <div class="banner">
-            <img src="kiddo-banner.jpg" alt="Bannière キKiddoシ" fetchpriority="high">
+            <img src="kiddo-banner.jpg" alt="Bannière キ𝗞𝗶𝗱𝗱𝗼シ" width="1600" height="900" fetchpriority="high">
             <div class="banner-fade"></div>
         </div>
 
         <div class="profile-card">
             <div class="avatar-wrap">
                 <!-- 🖼️ PHOTO DE PROFIL — kiddo-profile.jpg (image 1:1 envoyée) -->
-                <img src="kiddo-profile.jpg" alt="キKiddoシ" class="avatar" fetchpriority="high">
+                <img src="kiddo-profile.jpg" alt="キ𝗞𝗶𝗱𝗱𝗼シ" class="avatar" width="512" height="512" fetchpriority="high">
                 <span class="avatar-badge" title="Compte officiel"><i class="fas fa-check"></i></span>
             </div>
-            <h1 class="username">キKiddoシ <i class="fas fa-circle-check verified"></i></h1>
+            <h1 class="username">キ𝗞𝗶𝗱𝗱𝗼シ <i class="fas fa-circle-check verified"></i></h1>
             <p class="handle"><a href="https://www.tiktok.com/@syllakaramokojohnprivat?_r=1&_t=ZN-9BlkoH1Yif5" target="_blank" rel="noopener noreferrer">@syllakaramokojohnprivat</a></p>
 
             <!-- Statistiques — comme sur TikTok -->
@@ -648,6 +696,7 @@
 
             <p class="bio">Android and iOS games &amp; apps<br><a href="https://ios.gamelvup.com" target="_blank" rel="noopener noreferrer">ios.gamelvup.com</a></p>
             <p class="bio-sub">Retrouvez-moi sur tous mes réseaux ! 🎮🔥</p>
+            <p class="bio-sub" style="margin-top: 6px;">Sylla Karamoko John Privat · Né le 08/09/2008 · Ivoirien 🇨🇮</p>
 
             <!-- Actions : Partager + Kiddo Services (remplace l'ancien bouton flottant) -->
             <div class="actions">
@@ -717,7 +766,7 @@
             <a href="https://www.facebook.com/profile.php?id=61577173139608"
                target="_blank" rel="noopener noreferrer" class="link-item link-facebook" style="--d:0.16s">
                 <span class="link-icon"><i class="fab fa-facebook-f"></i></span>
-                <span class="link-text"><span class="link-name">Facebook</span><span class="link-sub" style="display:block">キKiddoシ</span></span>
+                <span class="link-text"><span class="link-name">Facebook</span><span class="link-sub" style="display:block">キ𝗞𝗶𝗱𝗱𝗼シ</span></span>
                 <i class="fas fa-chevron-right link-arrow"></i>
             </a>
 
@@ -733,7 +782,7 @@
             <a href="https://my.play/キKiddoシ"
                target="_blank" rel="noopener noreferrer" class="link-item link-gplay" style="--d:0.24s">
                 <span class="link-icon"><i class="fab fa-google-play"></i></span>
-                <span class="link-text"><span class="link-name">Google Play</span><span class="link-sub" style="display:block">キKiddoシ</span></span>
+                <span class="link-text"><span class="link-name">Google Play</span><span class="link-sub" style="display:block">キ𝗞𝗶𝗱𝗱𝗼シ</span></span>
                 <i class="fas fa-chevron-right link-arrow"></i>
             </a>
 
@@ -747,21 +796,21 @@
 
         </div>
 
-        <!-- Soutenir キKiddoシ -->
+        <!-- Soutenir キ𝗞𝗶𝗱𝗱𝗼シ -->
         <div class="section-sep">
             <div class="section-title">
-                <i class="fas fa-heart"></i> Soutenir キKiddoシ
+                <i class="fas fa-heart"></i> Soutenir キ𝗞𝗶𝗱𝗱𝗼シ
             </div>
         </div>
 
         <div class="card support-card reveal">
             <div class="card-title">🚀 Vers la sortie de Lv-UP STORE</div>
             <div class="card-desc">
-                キKiddoシ développe actuellement Lv-UP STORE, une nouvelle plateforme de jeux et services.<br><br>
+                キ𝗞𝗶𝗱𝗱𝗼シ développe actuellement Lv-UP STORE, une nouvelle plateforme de jeux et services.<br><br>
                 Le développement et l'hébergement ont un coût réel : un soutien, même modeste, aide concrètement à faire avancer le projet.
             </div>
             <button type="button" class="support-btn" id="support-link-btn" onclick="openSupportPopup()">
-                <i class="fas fa-hand-holding-heart"></i> Soutenir キKiddoシ
+                <i class="fas fa-hand-holding-heart"></i> Soutenir キ𝗞𝗶𝗱𝗱𝗼シ
             </button>
         </div>
     </div>
@@ -777,7 +826,7 @@
             <!-- 🏪 PROPRIÉTÉ 1 — Lv-UP STORE (bêta ouverte) -->
             <div class="card reveal" id="beta-lvup-card">
                 <div class="card-media">
-                    <img class="card-img" loading="lazy"
+                    <img class="card-img" loading="lazy" decoding="async"
                          src="https://www.gamelvup.com/lvupstore%20banner.jpg"
                          alt="Lv-UP STORE — bêta ouverte sur le Play Store"
                          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
@@ -852,7 +901,7 @@
             <!-- 📥 BLUR -->
             <a class="card reveal" id="blur-card" data-video="XyYmjedmAyY" href="blur.html">
                 <div class="card-media">
-                    <img class="card-img" loading="lazy"
+                    <img class="card-img" loading="lazy" decoding="async"
                      src="https://i.ibb.co/jPXyMJdZ/images-2.webp"
                      alt="BLUR"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
@@ -869,7 +918,7 @@
             <!-- 📥 CALL OF DUTY: MODERN WARFARE 4 -->
             <a class="card reveal" id="codmw4-card" data-video="REMPLACEZ_ID_VIDEO" href="codmw4.html">
                 <div class="card-media">
-                    <img class="card-img" loading="lazy"
+                    <img class="card-img" loading="lazy" decoding="async"
                      src="https://i.ibb.co/SDYWkGn5/images.webp"
                      alt="Call of Duty: Modern Warfare 4"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
@@ -886,7 +935,7 @@
             <!-- 📥 EA SPORTS FIFA 23 — Nintendo Switch Legacy Edition -->
             <a class="card reveal" id="fifa23-card" data-video="REMPLACEZ_ID_VIDEO" href="fifa23.html">
                 <div class="card-media">
-                    <img class="card-img" loading="lazy"
+                    <img class="card-img" loading="lazy" decoding="async"
                      src="https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg"
                      alt="EA SPORTS FIFA 23 (Nintendo Switch Legacy Edition)"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
@@ -903,7 +952,7 @@
             <!-- 📥 FIFA 26 (MODE) -->
             <a class="card reveal" id="fifa26-card" data-video="REMPLACEZ_ID_VIDEO" href="fifa26.html">
                 <div class="card-media">
-                    <img class="card-img" loading="lazy"
+                    <img class="card-img" loading="lazy" decoding="async"
                      src="https://files.catbox.moe/v4syx8.webp"
                      alt="FIFA 26 (Mode)"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
@@ -920,7 +969,7 @@
             <!-- 📥 GRAND THEFT AUTO IV -->
             <a class="card reveal" id="gta4-card" data-video="REMPLACEZ_ID_VIDEO" href="gta4.html">
                 <div class="card-media">
-                    <img class="card-img" loading="lazy"
+                    <img class="card-img" loading="lazy" decoding="async"
                      src="https://cdn.cloudflare.steamstatic.com/steam/apps/12210/header.jpg"
                      alt="Grand Theft Auto IV"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
@@ -937,7 +986,7 @@
             <!-- 📥 GRAND THEFT AUTO V -->
             <a class="card reveal" id="gta5-card" data-video="uOBFZBcfksY" href="gta5.html">
                 <div class="card-media">
-                    <img class="card-img" loading="lazy"
+                    <img class="card-img" loading="lazy" decoding="async"
                      src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
                      alt="Grand Theft Auto V"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
@@ -954,7 +1003,7 @@
             <!-- 📥 GTA SAN ANDREAS — THE DEFINITIVE EDITION -->
             <a class="card reveal" id="gtasa-card" data-video="UmH3yT3sk98" href="gtasa.html">
                 <div class="card-media">
-                    <img class="card-img" loading="lazy"
+                    <img class="card-img" loading="lazy" decoding="async"
                      src="https://i.ibb.co/8DRQDvNb/images-3.webp"
                      alt="GTA San Andreas: The Definitive Edition"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
@@ -971,7 +1020,7 @@
             <!-- 📥 NARUTO X BORUTO — ULTIMATE NINJA STORM CONNECTIONS -->
             <a class="card reveal" id="naruto-card" data-video="REMPLACEZ_ID_VIDEO" href="narutostorm.html">
                 <div class="card-media">
-                    <img class="card-img" loading="lazy"
+                    <img class="card-img" loading="lazy" decoding="async"
                      src="https://cdn.cloudflare.steamstatic.com/steam/apps/1020790/header.jpg"
                      alt="NARUTO X BORUTO: Ultimate Ninja STORM CONNECTIONS"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
@@ -988,7 +1037,7 @@
             <!-- 📥 PPSSPP — Android/iOS -->
             <a class="card reveal" id="ppsspp-card" data-video="REMPLACEZ_ID_VIDEO" href="ppsspp.html">
                 <div class="card-media">
-                    <img class="card-img" loading="lazy"
+                    <img class="card-img" loading="lazy" decoding="async"
                      src="https://i.ibb.co/q39SGNtk/images-4.webp"
                      alt="PPSSPP"
                      onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
@@ -1008,13 +1057,13 @@
     </div>
 
     <footer class="footer">
-        © <span id="year"></span> キKiddoシ — Tous droits réservés · <a href="Kiddo_Services.html">Kiddo Services</a>
+        Créé par Sylla Karamoko John Privat (né le 08/09/2008, Ivoirien) · © <span id="year"></span> キ𝗞𝗶𝗱𝗱𝗼シ — Tous droits réservés · <a href="Kiddo_Services.html">Kiddo Services</a>
     </footer>
 
 </div>
 
 <!-- ============================================================
-     💛 POPUP — Soutenir キKiddoシ (MTN Money / Wave)
+     💛 POPUP — Soutenir キ𝗞𝗶𝗱𝗱𝗼シ (MTN Money / Wave)
 ============================================================ -->
 <div class="popup-overlay" id="support-popup">
     <div class="popup-box" style="text-align: left;">
@@ -1023,7 +1072,7 @@
             <i class="fas fa-arrow-left"></i>
         </button>
 
-        <div class="popup-title">Soutenir キKiddoシ 💛</div>
+        <div class="popup-title">Soutenir キ𝗞𝗶𝗱𝗱𝗼シ 💛</div>
 
         <!-- Étape 1 : choix opérateur -->
         <div id="support-step-operator">
@@ -1324,7 +1373,7 @@
 
     /* ---------- Popup Soutenir — MTN Money / Wave ---------- */
     const SUPPORT_NUMBER = '2250574748557';
-    const SUPPORT_NAME = 'キKiddoシ (Kiddo Gamplay)';
+    const SUPPORT_NAME = 'Sylla Karamoko John Privat (キ𝗞𝗶𝗱𝗱𝗼シ)';
     const supportPopup = document.getElementById('support-popup');
     const supportBackBtn = document.getElementById('support-back-btn');
     let supportOperator = null; // 'wave' | 'mtn-ussd' | 'mtn-app'
@@ -1419,8 +1468,8 @@
         playSound(sndShare);
         setTimeout(() => {
             const shareData = {
-                title: 'キKiddoシ',
-                text: 'Retrouve キKiddoシ sur tous ses réseaux et services !',
+                title: 'キ𝗞𝗶𝗱𝗱𝗼シ',
+                text: 'Retrouve キ𝗞𝗶𝗱𝗱𝗼シ (Sylla Karamoko John Privat) sur tous ses réseaux et services !',
                 url: window.location.href
             };
             if (navigator.share) {

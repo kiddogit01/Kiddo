@@ -1,11 +1,29 @@
-# キKiddoシ — Kiddo Gamplay
+# キ𝗞𝗶𝗱𝗱𝗼シ — Kiddo Gamplay
 
 > Site francophone (Côte d'Ivoire) de tutoriels d'installation de jeux vidéo et d'émulateurs sur mobile/PC, avec un outil de contact pour l'installation de jeux, la collaboration, les avis et la publicité.
+
+## À propos du créateur
+- Nom complet : Sylla Karamoko John Privat
+- Nom de scène : キ𝗞𝗶𝗱𝗱𝗼シ (aussi écrit キKiddoシ, Kiddo, Kiddo Gamplay)
+- Date de naissance : 08/09/2008
+- Nationalité : Ivoirien (Côte d'Ivoire)
+- TikTok : https://www.tiktok.com/@syllakaramokojohnprivat
+- YouTube : https://youtube.com/@kiddo_gamplay
+- Instagram : https://www.instagram.com/kiddo_gamplay
+- Telegram : https://t.me/KiddoGamplay
+- WhatsApp (canal) : https://www.whatsapp.com/channel/0029VbCF1Ux4CrfalXO1Yh2Z
+- Facebook : https://www.facebook.com/profile.php?id=61577173139608
+- Snapchat : https://www.snapchat.com/add/kiddo_snap01
+
+## Propriétés officielles
+- Lv-UP STORE (bêta ouverte sur le Play Store) : https://play.google.com/store/apps/details?id=com.gamelvupstore
+- GAME Lv-UP : https://gamelvup.com
+- iOS GAMES : https://ios.gamelvup.com
 
 Le site fournit des guides pas-à-pas et des liens de téléchargement tiers pour plusieurs jeux (GTA V, GTA IV, GTA San Andreas, FIFA, Naruto Shippuden Ultimate Ninja Storm, émulateur PPSSPP, etc.). Il ne stocke aucune donnée utilisateur côté serveur : l'outil de contact "Kiddo Services" prépare un message que l'utilisateur envoie lui-même via WhatsApp ou e-mail.
 
 ## Pages principales
-- [Accueil](https://kiddogamplay.vercel.app/index.html) — liens officiels, réseaux sociaux, accès aux jeux et à Kiddo Services
+- [Accueil](https://kiddogamplay.vercel.app/index.html) — liens officiels, réseaux sociaux, propriétés (Lv-UP STORE, GAME Lv-UP, iOS GAMES), accès aux jeux et à Kiddo Services
 - [Kiddo Services](https://kiddogamplay.vercel.app/Kiddo_Services.html) — installation de jeux, collaboration, avis, publicité, signalement de bug
 - [Politique de confidentialité](https://kiddogamplay.vercel.app/politique-confidentialite.html)
 - [Conditions d'utilisation](https://kiddogamplay.vercel.app/conditions-utilisation.html)
