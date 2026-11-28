@@ -12,8 +12,8 @@
     <script src="ads-guard.js"></script>
     <script src="https://quge5.com/88/tag.min.js" data-zone="266466" async data-cfasync="false"></script>
     <script defer src="anti-adblock.js"></script>
-    <title>PPSSPP — Jeux PPSSPP Android/iOS | キ𝗞𝗶𝗱𝗱𝗼シ</title>
-    <meta name="description" content="Téléchargez PPSSPP et vos jeux PPSSPP favoris (ROMs) pour Android et iOS sur キ𝗞𝗶𝗱𝗱𝗼シ.">
+    <title>PPSSPP — Jeux PPSSPP PC | キ𝗞𝗶𝗱𝗱𝗼シ</title>
+    <meta name="description" content="Téléchargez PPSSPP et vos jeux PPSSPP favoris (ROMs) pour PC (Windows, macOS, Linux) sur キ𝗞𝗶𝗱𝗱𝗼シ.">
     <link rel="icon" type="image/png" href="https://i.ibb.co/q39SGNtk/images-4.webp">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -57,24 +57,20 @@
             z-index: 0; pointer-events: none;
         }
 
-        .top-bar {
-            display: flex; align-items: center; gap: 14px;
-            padding: 14px 20px; border-bottom: 1px solid var(--line);
-            position: sticky; top: 0; background: rgba(255,255,255,0.88);
-            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-            z-index: 50;
+        .top-actions {
+            display: flex; align-items: center; justify-content: flex-start;
+            margin-bottom: 14px;
         }
         .back-btn {
-            width: 38px; height: 38px; border-radius: 50%;
+            width: 40px; height: 40px; border-radius: 50%;
             background: #ffffff; border: 1px solid var(--line);
             color: var(--ink); display: flex; align-items: center; justify-content: center;
             text-decoration: none; flex-shrink: 0;
             box-shadow: var(--shadow-sm); transition: all 0.25s var(--ease);
         }
         .back-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-        .top-bar-title { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 1px; color: var(--ink); }
 
-        .container { position: relative; z-index: 1; max-width: 580px; margin: 0 auto; padding: 26px 18px 0; }
+        .container { position: relative; z-index: 1; max-width: 580px; margin: 0 auto; padding: 20px 18px 0; }
 
         .game-title {
             font-family: 'Orbitron', sans-serif; font-size: 1.55rem; font-weight: 700;
@@ -272,14 +268,13 @@
 
 <canvas id="particles" aria-hidden="true"></canvas>
 
-<div class="top-bar">
-    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
-    <div class="top-bar-title">キ𝗞𝗶𝗱𝗱𝗼シ</div>
-</div>
-
 <div class="container">
 
-    <h1 class="game-title">PPSSPP — Android/iOS</h1>
+    <div class="top-actions">
+        <a href="index.html" class="back-btn" aria-label="Retour à l'accueil"><i class="fas fa-arrow-left"></i></a>
+    </div>
+
+    <h1 class="game-title">PPSSPP — PC (Windows / macOS / Linux)</h1>
 
     <!-- Couverture -->
     <div class="video-frame">
@@ -310,13 +305,13 @@
         </a>
     </div>
 
-    <!-- Étape 3 — Bouton premium, ouvre un choix Android / iOS -->
+    <!-- Étape 3 — Émulateur PC officiel -->
     <div class="step-card">
         <div class="step-head">
             <div class="step-num">3</div>
-            <div class="step-title">Émulateur PPSSPP officiel</div>
+            <div class="step-title">Émulateur PPSSPP officiel (PC)</div>
         </div>
-        <a class="step-btn step-btn-premium" id="btn-emulator-official" href="#">
+        <a class="step-btn step-btn-premium" id="btn-emulator-official" href="https://www.ppsspp.org/download/">
             <i class="fas fa-gamepad"></i> Télécharger PPSSPP <span class="premium-badge">OFFICIEL</span>
         </a>
     </div>
@@ -343,17 +338,6 @@
     <div class="step-card">
         <div class="step-head">
             <div class="step-num">5</div>
-            <div class="step-title">Télécharger des mods</div>
-        </div>
-        <a class="step-btn" id="btn-mods" href="https://play.google.com/store/apps/details?id=com.pspgames.library">
-            <i class="fas fa-puzzle-piece"></i> Voir les mods (PPSSPP Library)
-        </a>
-    </div>
-
-    <!-- Étape 6 -->
-    <div class="step-card">
-        <div class="step-head">
-            <div class="step-num">6</div>
             <div class="step-title">Installer un mod dans l'émulateur</div>
         </div>
         <div class="tuto-video-box">
@@ -370,26 +354,17 @@
 
     <div class="final-note">
         <i class="fas fa-circle-info"></i>
-        <div>Installez d'abord PPSSPP (étape 3), puis téléchargez vos ROMs (étapes 1 ou 2) et vos mods (étape 5).</div>
+        <div>Installez d'abord PPSSPP pour PC (étape 3), puis téléchargez vos ROMs PSP (étapes 1 ou 2).</div>
     </div>
 
     <div class="section-title"><i class="fas fa-microchip"></i> Caractéristiques recommandées</div>
 
-    <div class="specs-grid">
-        <table class="specs-table">
-            <tr><th colspan="2"><i class="fab fa-apple"></i> iOS / iPadOS</th></tr>
-            <tr><td>Version</td><td>iOS 13.0 ou iPadOS 13</td></tr>
-            <tr><td>Processeur</td><td>A9</td></tr>
-            <tr><td>RAM</td><td>2 Go</td></tr>
-        </table>
-
-        <table class="specs-table">
-            <tr><th colspan="2"><i class="fab fa-android"></i> Android</th></tr>
-            <tr><td>Version</td><td>Android 10</td></tr>
-            <tr><td>Processeur</td><td>Mediatek Helio G80<span class="specs-note">Un processeur supportant bien l'API graphique Vulkan suffit largement</span></td></tr>
-            <tr><td>RAM</td><td>3 Go</td></tr>
-        </table>
-    </div>
+    <table class="specs-table">
+        <tr><th colspan="2">Configuration PC recommandée</th></tr>
+        <tr><td>Système</td><td>Windows / macOS / Linux</td></tr>
+        <tr><td>Processeur</td><td>Processeur 64-bit compatible OpenGL / Vulkan</td></tr>
+        <tr><td>RAM</td><td>4 Go</td></tr>
+    </table>
 
 
 </div>
@@ -407,31 +382,7 @@
     </div>
 </div>
 
-<!-- ============================================================
-     📱 POPUP CHOIX PLATEFORME — Android ou iOS
-============================================================ -->
-<div class="ad-popup-overlay" id="os-choice-popup">
-    <div class="ad-popup-box">
-        <div class="confirm-popup-title">Quelle est ta plateforme ? 📱</div>
-        <div class="confirm-actions">
-            <button class="confirm-btn confirm-btn-android" onclick="chooseOS('android')"><i class="fab fa-android"></i> Android</button>
-            <button class="confirm-btn confirm-btn-ios" onclick="chooseOS('ios')"><i class="fab fa-apple"></i> iOS</button>
-        </div>
-    </div>
-</div>
 
-<!-- ============================================================
-     📲 POPUP CONFIRMATION — retour depuis le store
-============================================================ -->
-<div class="ad-popup-overlay" id="confirm-popup">
-    <div class="ad-popup-box">
-        <div class="confirm-popup-title">Avez-vous réussi à télécharger PPSSPP ? 📲</div>
-        <div class="confirm-actions">
-            <button class="confirm-btn confirm-btn-yes" onclick="confirmDownloadYes()">Oui ✅</button>
-            <button class="confirm-btn confirm-btn-no" onclick="confirmDownloadNo()">Non ❌</button>
-        </div>
-    </div>
-</div>
 
 <!-- Son de clic (identique au reste du site) -->
 <audio id="snd-click" preload="none">
@@ -477,51 +428,16 @@
         }, 1000);
     }
 
-    /* ---------- Cas spécial : bouton émulateur officiel (étape 3) ---------- */
-    const confirmPopup = document.getElementById('confirm-popup');
-    const osChoicePopup = document.getElementById('os-choice-popup');
-    let awaitingPlayStoreReturn = false;
-
-    function confirmDownloadYes() {
-        confirmPopup.classList.remove('show');
-    }
-    function confirmDownloadNo() {
-        confirmPopup.classList.remove('show');
-        const msg = encodeURIComponent("Bonjour, je n'ai pas réussi à télécharger PPSSPP sur le site キ𝗞𝗶𝗱𝗱𝗼シ.");
-        kiddoOpen('https://wa.me/2250574748557?text=' + msg, '_blank', 'noopener,noreferrer');
-    }
-
-    function chooseOS(os) {
-        osChoicePopup.classList.remove('show');
-        const url = os === 'android'
-            ? 'https://play.google.com/store/apps/details?id=org.ppsspp.ppsspp'
-            : 'https://apps.apple.com/us/app/ppsspp-psp-emulator/id6496972903';
-        kiddoOpenWithFallback(url);
-        awaitingPlayStoreReturn = true;
-    }
-
-    document.getElementById('btn-emulator-official').addEventListener('click', function(e) {
-        e.preventDefault();
-        playClick();
-        osChoicePopup.classList.add('show');
-    });
-
-    // Détecte le retour sur l'onglet : priorité au cas émulateur officiel, sinon pub classique
+    // Détecte le retour sur l'onglet après un clic téléchargement
     document.addEventListener('visibilitychange', function() {
-        if (document.visibilityState !== 'visible') return;
-        if (awaitingPlayStoreReturn) {
-            awaitingPlayStoreReturn = false;
-            confirmPopup.classList.add('show');
-            return;
-        }
-        if (awaitingAdReturn) {
+        if (document.visibilityState === 'visible' && awaitingAdReturn) {
             awaitingAdReturn = false;
             showAdPopup(10, 'Votre téléchargement est prêt 📥', 'Merci de patienter quelques secondes...');
         }
     });
 
-    // Clic téléchargement (hors bouton émulateur officiel) : popup 15s (avec pub) puis ouverture automatique du lien
-    document.querySelectorAll('.step-btn:not(#btn-emulator-official)').forEach(btn => {
+    // Clic téléchargement : popup 15s (avec pub) puis ouverture automatique du lien
+    document.querySelectorAll('.step-btn').forEach(btn => {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
             const url = this.href;

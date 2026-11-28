@@ -948,22 +948,6 @@
                 </div>
             </a>
 
-            <!-- 📥 FIFA 26 (MODE) -->
-            <a class="card reveal" id="fifa26-card" href="fifa26.html">
-                <div class="card-media">
-                    <img class="card-img" loading="lazy" decoding="async"
-                     src="https://files.catbox.moe/v4syx8.webp"
-                     alt="FIFA 26 (Mode)"
-                     onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
-                </div>
-                <div class="img-placeholder"><i class="fas fa-futbol"></i></div>
-                <div class="card-body">
-                    <div class="card-title">FIFA 26 (Mode)</div>
-                    <div class="card-desc">Constituez votre équipe et affrontez les meilleurs joueurs du monde entier dans la dernière expérience FIFA sur mobile.</div>
-                    <span class="card-cta"><i class="fas fa-download"></i> Télécharger</span>
-                </div>
-            </a>
-
             <!-- 📥 GRAND THEFT AUTO IV -->
             <a class="card reveal" id="gta4-card" href="gta4.html">
                 <div class="card-media">
@@ -996,22 +980,6 @@
                 </div>
             </a>
 
-            <!-- 📥 GTA SAN ANDREAS — THE DEFINITIVE EDITION -->
-            <a class="card reveal" id="gtasa-card" href="gtasa.html">
-                <div class="card-media">
-                    <img class="card-img" loading="lazy" decoding="async"
-                     src="https://i.ibb.co/8DRQDvNb/images-3.webp"
-                     alt="GTA San Andreas: The Definitive Edition"
-                     onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
-                </div>
-                <div class="img-placeholder"><i class="fas fa-gamepad"></i></div>
-                <div class="card-body">
-                    <div class="card-title">GTA San Andreas: The Definitive Edition</div>
-                    <div class="card-desc">CJ revient à Los Santos, remasterisé. Un classique intemporel, en version définitive.</div>
-                    <span class="card-cta"><i class="fas fa-download"></i> Télécharger</span>
-                </div>
-            </a>
-
             <!-- 📥 NARUTO X BORUTO — ULTIMATE NINJA STORM CONNECTIONS -->
             <a class="card reveal" id="naruto-card" href="narutostorm.html">
                 <div class="card-media">
@@ -1028,7 +996,7 @@
                 </div>
             </a>
 
-            <!-- 📥 PPSSPP — Android/iOS -->
+            <!-- 📥 PPSSPP — PC -->
             <a class="card reveal" id="ppsspp-card" href="ppsspp.html">
                 <div class="card-media">
                     <img class="card-img" loading="lazy" decoding="async"
@@ -1038,8 +1006,8 @@
                 </div>
                 <div class="img-placeholder"><i class="fas fa-compact-disc"></i></div>
                 <div class="card-body">
-                    <div class="card-title">PPSSPP — Android/iOS</div>
-                    <div class="card-desc">L'émulateur PSP le plus populaire, plus tes ROMs PSP préférées, réunis au même endroit.</div>
+                    <div class="card-title">PPSSPP — PC (Windows / macOS / Linux)</div>
+                    <div class="card-desc">L'émulateur PSP le plus populaire sur PC, plus tes ROMs PSP préférées, réunis au même endroit.</div>
                     <span class="card-cta"><i class="fas fa-download"></i> Télécharger</span>
                 </div>
             </a>
@@ -1233,7 +1201,7 @@
     const TAGLINES = {
         social:     'Retrouvez-moi sur tous mes réseaux !',
         properties: 'Retrouve mes propriétés officielles',
-        download:   'Télécharge tous tes jeux préférés ici !'
+        download:   'Télécharge tous tes jeux PC préférés ici !'
     };
     function updateTagline(tab) {
         const tagline = document.getElementById('tab-tagline');
@@ -1486,7 +1454,7 @@
     });
 
     // Navigation vers les pages de jeux dédiées (même onglet au retour)
-    ['blur', 'codmw4', 'fifa23', 'fifa26', 'gta4', 'gta5', 'gtasa', 'ppsspp', 'naruto'].forEach(function(name) {
+    ['blur', 'codmw4', 'fifa23', 'gta4', 'gta5', 'ppsspp', 'naruto'].forEach(function(name) {
         const card = document.getElementById(name + '-card');
         if (card) {
             card.addEventListener('click', function(e) {
