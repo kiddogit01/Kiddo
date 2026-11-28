@@ -111,4 +111,35 @@
         }
         return nativeAnchorClick.apply(this, arguments);
     };
+
+    /* Protection globale des images : blocage du clic droit, de l'appui long et du glisser-déposer */
+    var IMG_GUARD_SELECTOR = 'img, picture, .banner, .banner-fade, .avatar-wrap, .card-media, .video-frame:not(.has-video), .ks-cover-art';
+
+    function isProtectedImageTarget(target) {
+        var el = target && target.nodeType === 1 ? target : (target && target.parentElement);
+        return !!(el && el.closest && el.closest(IMG_GUARD_SELECTOR));
+    }
+
+    document.addEventListener('contextmenu', function (e) {
+        if (isProtectedImageTarget(e.target)) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    }, true);
+
+    document.addEventListener('dragstart', function (e) {
+        if (isProtectedImageTarget(e.target)) {
+            e.preventDefault();
+        }
+    }, true);
+
+    if (document.head && !document.getElementById('kiddo-img-guard-css')) {
+        var guardStyle = document.createElement('style');
+        guardStyle.id = 'kiddo-img-guard-css';
+        guardStyle.textContent =
+            'img, picture, .banner, .banner-fade, .avatar-wrap, .card-media, .video-frame:not(.has-video), .ks-cover-art {' +
+            '-webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }' +
+            'img { -webkit-user-drag: none; user-drag: none; }';
+        document.head.appendChild(guardStyle);
+    }
 })();
