@@ -108,8 +108,13 @@
             --shadow-sm:     0 2px 10px rgba(14, 42, 74, 0.06);
             --shadow-md:     0 10px 30px rgba(14, 42, 74, 0.10);
             --shadow-lg:     0 18px 44px rgba(14, 42, 74, 0.14);
+            --glass:         rgba(255, 255, 255, 0.72);
+            --glass-strong:  rgba(255, 255, 255, 0.86);
+            --glass-border:  rgba(255, 255, 255, 0.90);
+            --glass-shadow:  0 10px 30px rgba(14, 42, 74, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(191, 220, 249, 0.32);
             --radius:        20px;
-            --ease:          cubic-bezier(0.22, 0.61, 0.36, 1);
+            --ease:          cubic-bezier(0.22, 1, 0.36, 1);
+            --spring:        cubic-bezier(0.34, 1.38, 0.64, 1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -177,10 +182,12 @@
         .profile-card {
             position: relative;
             margin-top: -58px;
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 24px;
-            box-shadow: var(--shadow-md);
+            background: var(--glass-strong);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 26px;
+            box-shadow: 0 16px 38px rgba(14, 42, 74, 0.10), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
             padding: 0 22px 22px;
             text-align: center;
             animation: rise 0.7s var(--ease) 0.08s both;
@@ -225,6 +232,8 @@
         /* Boutons d'action — Partager + Kiddo Services */
         .actions { display: flex; gap: 10px; margin-top: 18px; }
         .btn {
+            position: relative;
+            overflow: hidden;
             flex: 1;
             display: inline-flex;
             align-items: center;
@@ -238,41 +247,59 @@
             cursor: pointer;
             text-decoration: none;
             border: 1px solid transparent;
-            transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
+            transition: transform 0.3s var(--spring), box-shadow 0.3s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease);
         }
-        .btn:active { transform: scale(0.97); }
+        .btn:active { transform: scale(0.96); }
         .btn-outline {
-            background: #ffffff;
-            border-color: var(--line);
+            background: var(--glass);
+            backdrop-filter: blur(12px) saturate(160%);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            border-color: var(--glass-border);
             color: var(--ink);
+            box-shadow: var(--glass-shadow);
         }
-        .btn-outline:hover { border-color: var(--accent); color: var(--accent-dark); box-shadow: var(--shadow-sm); }
+        .btn-outline:hover { transform: translateY(-2px); border-color: rgba(10, 132, 255, 0.45); color: var(--accent-dark); box-shadow: 0 10px 24px rgba(14, 42, 74, 0.10), inset 0 1px 0 rgba(255,255,255,0.95); }
         .btn-primary {
             background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
             color: #ffffff;
-            box-shadow: 0 8px 20px rgba(10, 132, 255, 0.28);
+            box-shadow: 0 8px 22px rgba(10, 132, 255, 0.28), inset 0 1px 0 rgba(255,255,255,0.45);
         }
         .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(10, 132, 255, 0.34); }
         .btn-primary img { width: 22px; height: 22px; border-radius: 6px; object-fit: cover; }
 
-        /* ---------- Onglets ---------- */
+        /* ---------- Onglets Liquid Glass ---------- */
         .tab-nav {
             position: sticky;
             top: 12px;
             z-index: 50;
             display: flex;
-            gap: 6px;
+            gap: 4px;
             margin: 22px 0 8px;
             padding: 6px;
-            background: rgba(255, 255, 255, 0.88);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            box-shadow: var(--shadow-sm);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            box-shadow: 0 10px 28px rgba(14, 42, 74, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(22px) saturate(185%);
+            -webkit-backdrop-filter: blur(22px) saturate(185%);
             animation: rise 0.7s var(--ease) 0.16s both;
         }
+        .tab-pill {
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            left: 0;
+            z-index: 1;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(10, 132, 255, 0.94) 0%, rgba(0, 102, 214, 0.96) 100%);
+            box-shadow: 0 6px 18px rgba(10, 132, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            pointer-events: none;
+            transition: transform 0.42s var(--spring), width 0.38s var(--ease);
+            will-change: transform, width;
+        }
         .tab-btn {
+            position: relative;
+            z-index: 2;
             flex: 1;
             display: flex;
             align-items: center;
@@ -280,7 +307,7 @@
             gap: 6px;
             padding: 11px 4px;
             border: 1px solid transparent;
-            border-radius: 12px;
+            border-radius: 14px;
             background: transparent;
             color: var(--muted);
             font-family: 'Poppins', sans-serif;
@@ -288,54 +315,69 @@
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
-            transition: background 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+            transition: color 0.25s var(--ease), transform 0.28s var(--spring);
         }
-        .tab-btn i { font-size: 0.9rem; }
-        .tab-btn:hover { color: var(--ink); background: var(--accent-soft); }
-        .tab-btn.active {
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-            color: #ffffff;
-            box-shadow: 0 6px 16px rgba(10, 132, 255, 0.28);
-        }
+        .tab-btn i { font-size: 0.9rem; transition: transform 0.3s var(--spring); }
+        .tab-btn:hover:not(.active) { color: var(--ink); }
+        .tab-btn:active { transform: scale(0.96); }
+        .tab-btn.active { color: #ffffff; }
+        .tab-btn.active i { transform: scale(1.08); }
         .tab-tagline {
             text-align: center;
             font-size: 0.82rem;
             color: var(--muted);
             margin: 10px 4px 18px;
             min-height: 1.2em;
+            transition: opacity 0.25s var(--ease);
         }
 
         /* ---------- Contenus onglets ---------- */
         .tab-content { display: none; }
-        .tab-content.active { display: block; animation: tabIn 0.35s var(--ease) both; }
+        .tab-content.active { display: block; animation: tabIn 0.42s var(--ease) both; }
         @keyframes tabIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to   { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(4px); }
+            to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
         }
 
         /* ---------- Réseaux ---------- */
         .links-grid { display: flex; flex-direction: column; gap: 12px; }
         .link-item {
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             gap: 14px;
             padding: 14px 16px;
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 16px;
+            background: var(--glass);
+            backdrop-filter: blur(18px) saturate(175%);
+            -webkit-backdrop-filter: blur(18px) saturate(175%);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
             text-decoration: none;
             color: var(--ink);
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.34s var(--spring), box-shadow 0.32s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease);
             animation: rise 0.55s var(--ease) both;
             animation-delay: var(--d, 0s);
         }
-        .link-item:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-            box-shadow: var(--shadow-md);
+        .link-item::after, .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(112deg, transparent 25%, rgba(255, 255, 255, 0.58) 50%, transparent 75%);
+            transform: translateX(-115%);
+            transition: transform 0.65s var(--ease);
+            pointer-events: none;
+            z-index: 2;
         }
-        .link-item:active { transform: scale(0.98); }
+        .link-item:hover::after, a.card:hover::after { transform: translateX(115%); }
+        .link-item:hover {
+            transform: translateY(-3px) scale(1.01);
+            background: var(--glass-strong);
+            border-color: rgba(10, 132, 255, 0.42);
+            box-shadow: 0 14px 32px rgba(10, 132, 255, 0.12), inset 0 1px 0 rgba(255,255,255,0.98);
+        }
+        .link-item:active { transform: scale(0.975); }
         .link-icon {
             width: 46px;
             height: 46px;
@@ -387,22 +429,27 @@
         /* ---------- Cartes génériques (propriétés / jeux / soutenir) ---------- */
         .card-grid { display: flex; flex-direction: column; gap: 16px; margin-bottom: 10px; }
         .card {
+            position: relative;
             contain: layout style;
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
+            background: var(--glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
             overflow: hidden;
-            box-shadow: var(--shadow-sm);
+            box-shadow: var(--glass-shadow);
             text-decoration: none;
             color: var(--ink);
             display: block;
-            transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+            transition: transform 0.36s var(--spring), box-shadow 0.34s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease);
             animation: rise 0.55s var(--ease) both;
             animation-delay: var(--d, 0s);
         }
-        a.card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-md); }
+        a.card:hover { transform: translateY(-4px) scale(1.01); background: var(--glass-strong); border-color: rgba(10, 132, 255, 0.45); box-shadow: 0 18px 40px rgba(10, 132, 255, 0.14), inset 0 1px 0 rgba(255,255,255,0.98); }
+        a.card:active { transform: scale(0.98); }
         .card-media { position: relative; width: 100%; height: 170px; overflow: hidden; background: var(--accent-soft); }
-        .card-media .card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+        .card-media .card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: transform 0.6s var(--ease); }
+        a.card:hover .card-media .card-img { transform: scale(1.045); }
         .card-media-icon {
             position: absolute; inset: 0;
             display: flex; align-items: center; justify-content: center;
@@ -490,23 +537,32 @@
         html.no-scroll, body.no-scroll { overflow: hidden !important; overscroll-behavior: none; }
         .popup-overlay {
             position: fixed; inset: 0; z-index: 1000;
-            background: rgba(14, 42, 74, 0.45);
-            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            background: rgba(14, 42, 74, 0.36);
+            backdrop-filter: blur(10px) saturate(140%); -webkit-backdrop-filter: blur(10px) saturate(140%);
             overscroll-behavior: contain;
-            display: none; align-items: center; justify-content: center; padding: 20px;
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 0.28s var(--ease), visibility 0.28s;
         }
-        .popup-overlay.show { display: flex; }
+        .popup-overlay.show { opacity: 1; visibility: visible; pointer-events: auto; }
         .popup-box {
             position: relative;
-            background: #ffffff;
-            border: 1px solid var(--line);
-            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(26px) saturate(190%);
+            -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.94);
+            border-radius: 26px;
             padding: 28px 24px;
             max-width: 360px; width: 100%;
-            box-shadow: var(--shadow-lg);
-            animation: popIn 0.35s var(--ease) both;
+            box-shadow: 0 24px 60px rgba(14, 42, 74, 0.20), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+            opacity: 0;
+            transform: translateY(18px) scale(0.93);
+            transition: transform 0.38s var(--spring), opacity 0.26s var(--ease);
         }
-        @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .popup-overlay.show .popup-box {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
         .popup-title { font-size: 1rem; font-weight: 700; margin-bottom: 10px; text-align: center; color: var(--ink); }
         .popup-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.65; margin-bottom: 22px; text-align: center; }
         .popup-actions { display: flex; gap: 10px; flex-direction: column; }
@@ -648,7 +704,7 @@
         .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
         .reveal.in { opacity: 1; transform: translateY(0); }
 
-        @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
 
         /* ---------- Adaptation PC / tablette ---------- */
         @media (min-width: 768px) {
@@ -715,6 +771,7 @@
 
     <!-- ============ NAVIGATION — 3 ONGLETS ============ -->
     <nav class="tab-nav" aria-label="Sections du site">
+        <div class="tab-pill" id="tab-pill" aria-hidden="true"></div>
         <button class="tab-btn active" id="btn-social" onclick="switchTab('social')">
             <i class="fas fa-users"></i> Réseaux
         </button>
@@ -1171,12 +1228,31 @@
         if (tagline) tagline.textContent = TAGLINES[tab] || TAGLINES.social;
     }
 
+    const tabPill = document.getElementById('tab-pill');
+    function moveTabPill(instant) {
+        const activeBtn = document.querySelector('.tab-btn.active');
+        if (!tabPill || !activeBtn) return;
+        if (instant) tabPill.style.transition = 'none';
+        tabPill.style.width = activeBtn.offsetWidth + 'px';
+        tabPill.style.transform = 'translateX(' + activeBtn.offsetLeft + 'px)';
+        if (instant) {
+            tabPill.offsetWidth;
+            tabPill.style.transition = '';
+        }
+    }
+    window.addEventListener('resize', () => moveTabPill(true));
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => moveTabPill(true));
+    }
+    moveTabPill(true);
+
     // Active visuellement un onglet (sans son, réutilisable)
     function activateTabState(tab) {
         document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.getElementById('tab-' + tab).classList.add('active');
         document.getElementById('btn-' + tab).classList.add('active');
+        moveTabPill(false);
         updateTagline(tab);
     }
 

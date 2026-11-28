@@ -40,6 +40,12 @@
             --ks-gold:    #c49000;
             --ks-green:   #0a9d58;
             --ks-red:     #e03131;
+            --ks-glass:   rgba(255, 255, 255, 0.72);
+            --ks-glass-hi:rgba(255, 255, 255, 0.86);
+            --ks-rim:     rgba(255, 255, 255, 0.92);
+            --ks-gshadow: 0 10px 30px rgba(14, 42, 74, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(191, 220, 249, 0.30);
+            --ks-ease:    cubic-bezier(0.22, 1, 0.36, 1);
+            --ks-spring:  cubic-bezier(0.34, 1.38, 0.64, 1);
         }
 
 
@@ -71,13 +77,16 @@
             position: relative; z-index: 3;
         }
         .ks-close-btn {
-            width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--ks-border);
-            background: #ffffff; color: var(--ks-sub);
-            box-shadow: 0 4px 14px rgba(14,42,74,0.08);
+            width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--ks-rim);
+            background: var(--ks-glass-hi);
+            backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+            color: var(--ks-sub);
+            box-shadow: var(--ks-gshadow);
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer; transition: all 0.25s ease;
+            cursor: pointer; transition: transform 0.32s var(--ks-spring), color 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.28s ease;
         }
-        .ks-close-btn:hover { color: var(--ks-red); border-color: var(--ks-red); background: #fdecec; transform: translateY(-1px); }
+        .ks-close-btn:hover { color: var(--ks-red); border-color: rgba(224,49,49,0.45); background: rgba(253,236,236,0.92); transform: translateY(-2px) scale(1.04); }
+        .ks-close-btn:active { transform: scale(0.94); }
 
         .ks-bubble {
             position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
@@ -109,66 +118,164 @@
 
         .ks-preview-grid { display: flex; flex-direction: column; gap: 12px; animation: ksRise 0.65s cubic-bezier(0.22,0.61,0.36,1) 0.08s both; }
         .ks-preview-card {
+            position: relative; overflow: hidden;
             display: flex; align-items: center; gap: 14px; padding: 15px 16px;
-            background: var(--ks-card); border: 1px solid var(--ks-border); border-radius: 16px;
-            box-shadow: 0 4px 16px rgba(14,42,74,0.06);
-            cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            background: var(--ks-glass);
+            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--ks-rim); border-radius: 20px;
+            box-shadow: var(--ks-gshadow);
+            cursor: pointer;
+            animation: ksRise 0.55s var(--ks-ease) both;
+            transition: transform 0.36s var(--ks-spring), box-shadow 0.34s var(--ks-ease), border-color 0.28s ease, background 0.28s ease;
         }
-        .ks-preview-card:hover { transform: translateY(-2px); border-color: rgba(10,132,255,0.35); box-shadow: 0 10px 24px rgba(10,132,255,0.12); }
-        .ks-preview-card:active { transform: scale(0.98); }
+        .ks-preview-card::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(112deg, transparent 25%, rgba(255,255,255,0.58) 50%, transparent 75%);
+            transform: translateX(-115%); transition: transform 0.6s var(--ks-ease); pointer-events: none;
+        }
+        .ks-preview-card:hover::after { transform: translateX(115%); }
+        .ks-preview-card:hover { transform: translateY(-3px) scale(1.01); background: var(--ks-glass-hi); border-color: rgba(10,132,255,0.42); box-shadow: 0 16px 34px rgba(10,132,255,0.13), inset 0 1px 0 rgba(255,255,255,0.98); }
+        .ks-preview-card:active { transform: scale(0.975); }
         .ks-preview-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
         .ks-preview-text b { display: block; font-size: 0.85rem; margin-bottom: 2px; }
         .ks-preview-text span { font-size: 0.74rem; color: var(--ks-sub); }
 
-        /* ---------- Système de "pages" plein écran (assistant Kiddo) ---------- */
+        /* ---------- Système de "pages" plein écran Liquid Glass (assistant Kiddo) ---------- */
         #ks-page-view {
-            position: fixed; inset: 0; z-index: 2100; display: none;
-            background: rgba(234,243,255,0.92); backdrop-filter: blur(8px);
+            position: fixed; inset: 0; z-index: 2100; display: flex;
+            background: rgba(226, 239, 255, 0.65);
+            backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%);
             justify-content: center; overflow-y: auto; padding: 18px 16px 36px;
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 0.28s var(--ks-ease), visibility 0.28s;
         }
-        #ks-page-view.open { display: flex; }
-        .ks-page-inner { width: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; height: fit-content; }
+        #ks-page-view.open { opacity: 1; visibility: visible; pointer-events: auto; }
+        .ks-page-inner {
+            width: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; height: fit-content;
+            opacity: 0; transform: translateY(18px) scale(0.95);
+            transition: transform 0.38s var(--ks-spring), opacity 0.28s var(--ks-ease);
+        }
+        #ks-page-view.open .ks-page-inner { opacity: 1; transform: translateY(0) scale(1); }
         .ks-page-top {
             display: flex; align-items: center; justify-content: space-between; gap: 10px;
         }
         .ks-back-btn, .ks-x-btn {
-            width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--ks-border);
-            background: #ffffff; color: var(--ks-text);
-            box-shadow: 0 4px 14px rgba(14,42,74,0.08);
+            width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--ks-rim);
+            background: var(--ks-glass-hi);
+            backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+            color: var(--ks-text);
+            box-shadow: var(--ks-gshadow);
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 0.9rem; flex-shrink: 0; transition: all 0.2s ease;
+            cursor: pointer; font-size: 0.9rem; flex-shrink: 0;
+            transition: transform 0.3s var(--ks-spring), border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
         }
-        .ks-back-btn:hover { border-color: var(--ks-accent); color: var(--ks-accent); transform: translateY(-1px); }
-        .ks-x-btn:hover { border-color: var(--ks-red); color: var(--ks-red); background: #fdecec; transform: translateY(-1px); }
+        .ks-back-btn:hover { border-color: rgba(10,132,255,0.45); color: var(--ks-accent); transform: translateY(-2px) scale(1.04); }
+        .ks-x-btn:hover { border-color: rgba(224,49,49,0.45); color: var(--ks-red); background: rgba(253,236,236,0.92); transform: translateY(-2px) scale(1.04); }
+        .ks-back-btn:active, .ks-x-btn:active { transform: scale(0.93); }
         .ks-back-btn.hidden { visibility: hidden; pointer-events: none; }
         .ks-progress-text {
             font-size: 0.72rem; color: var(--ks-accent2); letter-spacing: 0.8px; text-transform: uppercase; font-weight: 700;
-            padding: 7px 14px; border-radius: 999px; background: #ffffff; border: 1px solid var(--ks-border);
-            box-shadow: 0 4px 12px rgba(14,42,74,0.06); text-align: center;
+            padding: 8px 16px; border-radius: 999px;
+            background: var(--ks-glass-hi);
+            backdrop-filter: blur(16px) saturate(175%); -webkit-backdrop-filter: blur(16px) saturate(175%);
+            border: 1px solid var(--ks-rim);
+            box-shadow: var(--ks-gshadow); text-align: center;
         }
         .ks-progress-text:empty { display: none; }
         .ks-form-card {
-            background: #ffffff; border: 1px solid var(--ks-border); border-radius: 22px;
-            box-shadow: 0 12px 34px rgba(14,42,74,0.09); padding: 24px 20px;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(26px) saturate(190%); -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 26px;
+            box-shadow: 0 20px 50px rgba(14,42,74,0.12), inset 0 1.5px 0 rgba(255,255,255,0.98);
+            padding: 24px 20px;
         }
         .ks-page-body { padding: 0; }
-        .ks-page-body.ks-anim { animation: ksPageIn 0.28s cubic-bezier(0.22,0.61,0.36,1); }
-        @keyframes ksPageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .ks-page-body.ks-anim { animation: ksPageIn 0.34s var(--ks-ease); }
+        @keyframes ksPageIn { from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
         .ks-page-footer { margin-top: 22px; }
         .ks-page-footer:empty { display: none; margin-top: 0; }
 
         .ks-step-title { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; text-align: center; color: var(--ks-text); }
         .ks-step-sub { font-size: 0.84rem; color: var(--ks-sub); line-height: 1.6; margin-bottom: 22px; text-align: center; }
 
-        .ks-field { margin-bottom: 16px; }
+        .ks-field { position: relative; margin-bottom: 16px; }
         .ks-field:last-child { margin-bottom: 0; }
         .ks-label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ks-sub); margin-bottom: 8px; text-align: center; }
         .ks-input, .ks-textarea {
-            width: 100%; background: #f4f9ff; border: 1px solid var(--ks-border);
-            border-radius: 14px; padding: 13px 15px; font-size: 0.9rem; color: var(--ks-text);
-            font-family: 'Poppins', sans-serif; outline: none; transition: all 0.2s ease;
+            width: 100%;
+            background: rgba(244, 249, 255, 0.78);
+            border: 1px solid rgba(191, 220, 249, 0.85);
+            box-shadow: inset 0 1px 3px rgba(14, 42, 74, 0.04), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+            border-radius: 15px; padding: 13px 15px; font-size: 0.9rem; color: var(--ks-text);
+            font-family: 'Poppins', sans-serif; outline: none;
+            transition: background 0.24s var(--ks-ease), border-color 0.24s var(--ks-ease), box-shadow 0.24s var(--ks-ease), transform 0.16s var(--ks-spring);
         }
-        .ks-input:focus, .ks-textarea:focus { background: #ffffff; border-color: var(--ks-accent); box-shadow: 0 0 0 3px rgba(10,132,255,0.15); }
+        .ks-input:focus, .ks-textarea:focus {
+            background: rgba(255, 255, 255, 0.94);
+            border-color: var(--ks-accent);
+            box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.14), 0 8px 22px rgba(10, 132, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+        .ks-input.ks-typing, .ks-textarea.ks-typing {
+            border-color: #3b9cff;
+            box-shadow: 0 0 0 5px rgba(10, 132, 255, 0.18), 0 8px 24px rgba(10, 132, 255, 0.12);
+            transform: scale(1.006);
+        }
+        .ks-input.ks-deleting, .ks-textarea.ks-deleting {
+            border-color: #7eb6f7;
+            box-shadow: 0 0 0 4px rgba(91, 122, 157, 0.16);
+            transform: scale(0.996);
+        }
+        .ks-input.ks-paste-sweep, .ks-textarea.ks-paste-sweep {
+            animation: ksPasteGlow 0.42s var(--ks-ease);
+        }
+        @keyframes ksPasteGlow {
+            0%   { box-shadow: 0 0 0 0 rgba(10,132,255,0.35); background: rgba(227,240,255,0.95); }
+            100% { box-shadow: 0 0 0 4px rgba(10,132,255,0.14); background: rgba(255,255,255,0.94); }
+        }
+        .ks-fx-layer {
+            position: absolute;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 6;
+            border-radius: 15px;
+        }
+        .ks-char-pop, .ks-char-del, .ks-caret-pulse {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            white-space: pre;
+            will-change: transform, opacity;
+        }
+        .ks-char-pop {
+            color: var(--ks-accent);
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(10, 132, 255, 0.35);
+            animation: ksCharPop 0.25s var(--ks-spring) forwards;
+        }
+        @keyframes ksCharPop {
+            0%   { opacity: 0.95; transform: translateY(6px) scale(1.48); filter: blur(1px); }
+            55%  { opacity: 0.85; transform: translateY(-2px) scale(1.06); filter: blur(0); }
+            100% { opacity: 0; transform: translateY(0) scale(0.95); }
+        }
+        .ks-char-del {
+            color: var(--ks-sub);
+            font-weight: 500;
+            animation: ksCharDel 0.28s var(--ks-ease) forwards;
+        }
+        @keyframes ksCharDel {
+            0%   { opacity: 0.92; transform: translateY(0) scale(1.05); filter: blur(0); }
+            100% { opacity: 0; transform: translateY(-16px) scale(0.55); filter: blur(2.5px); }
+        }
+        .ks-caret-pulse {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(10,132,255,0.55) 0%, rgba(10,132,255,0) 75%);
+            animation: ksPulseDot 0.26s ease-out forwards;
+        }
+        @keyframes ksPulseDot {
+            0%   { opacity: 0.9; transform: translate(-50%, -50%) scale(0.5); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(2.8); }
+        }
         .ks-textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
         .ks-counter { text-align: right; font-size: 0.72rem; color: var(--ks-sub); margin-top: 6px; }
 
@@ -230,22 +337,26 @@
 
         .ks-chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
         .ks-chip {
-            padding: 13px 12px; border-radius: 13px; border: 1px solid var(--ks-border);
-            background: #f4f9ff; color: var(--ks-text); font-size: 0.82rem; font-weight: 600;
-            text-align: center; cursor: pointer; transition: all 0.2s ease;
+            padding: 13px 12px; border-radius: 15px; border: 1px solid rgba(191,220,249,0.85);
+            background: rgba(244,249,255,0.82); color: var(--ks-text); font-size: 0.82rem; font-weight: 600;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 4px 12px rgba(14,42,74,0.04);
+            text-align: center; cursor: pointer;
+            transition: transform 0.3s var(--ks-spring), border-color 0.24s ease, background 0.24s ease, color 0.24s ease, box-shadow 0.28s ease;
         }
-        .ks-chip:hover { border-color: var(--ks-accent); background: #eaf3ff; color: var(--ks-accent2); transform: translateY(-1px); }
-        .ks-chip:active { transform: scale(0.96); }
+        .ks-chip:hover { border-color: rgba(10,132,255,0.45); background: rgba(227,240,255,0.92); color: var(--ks-accent2); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(10,132,255,0.12); }
+        .ks-chip:active { transform: scale(0.95); }
         .ks-warn { font-size: 0.76rem; color: #9a6e00; background: #fff9e6; border: 1px solid #f5dfa0; border-radius: 12px; padding: 10px 12px; margin: 12px 0 0; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
 
         .ks-toggle-row { display: flex; gap: 12px; margin-bottom: 4px; }
         .ks-toggle-btn {
-            flex: 1; padding: 15px 12px; border-radius: 14px; border: 1px solid var(--ks-border);
-            background: #f4f9ff; color: var(--ks-text); font-size: 0.85rem; font-weight: 600;
-            text-align: center; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;
+            flex: 1; padding: 15px 12px; border-radius: 16px; border: 1px solid rgba(191,220,249,0.85);
+            background: rgba(244,249,255,0.82); color: var(--ks-text); font-size: 0.85rem; font-weight: 600;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 4px 12px rgba(14,42,74,0.04);
+            text-align: center; cursor: pointer; transition: transform 0.3s var(--ks-spring), border-color 0.24s ease, background 0.24s ease, color 0.24s ease, box-shadow 0.28s ease;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
         }
-        .ks-toggle-btn:hover { border-color: var(--ks-accent); background: #eaf3ff; color: var(--ks-accent2); transform: translateY(-1px); }
-        .ks-toggle-btn:active { transform: scale(0.97); }
+        .ks-toggle-btn:hover { border-color: rgba(10,132,255,0.45); background: rgba(227,240,255,0.92); color: var(--ks-accent2); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(10,132,255,0.12); }
+        .ks-toggle-btn:active { transform: scale(0.95); }
 
         .ks-btn-row { display: flex; gap: 10px; }
         .ks-btn-primary, .ks-btn-secondary {
@@ -283,7 +394,7 @@
         }
         .ks-inner { z-index: 1; }
 
-        @keyframes ksRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes ksRise { from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -1258,6 +1369,156 @@
         'bug-name': tplBugName, 'bug-category': tplBugCategory, 'bug-desc': tplBugDesc, 'bug-recap': tplBugRecap,
         done: tplDone
     };
+
+    /* ---------- Animation cinétique du texte (saisie & suppression) dans les champs ---------- */
+    (function() {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+
+        const stateMap = new WeakMap();
+        const mirror = document.createElement('div');
+        mirror.style.cssText = 'position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;overflow:hidden;';
+        document.body.appendChild(mirror);
+
+        const MIRROR_PROPS = [
+            'fontFamily','fontSize','fontWeight','fontStyle','letterSpacing','lineHeight',
+            'textTransform','paddingTop','paddingRight','paddingBottom','paddingLeft',
+            'borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','boxSizing','textAlign'
+        ];
+
+        function getLayer(el) {
+            const parent = el.parentElement;
+            if (!parent) return null;
+            if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+            let layer = parent.querySelector(':scope > .ks-fx-layer[data-for="' + (el.id || 'ks') + '"]');
+            if (!layer) {
+                layer = document.createElement('div');
+                layer.className = 'ks-fx-layer';
+                layer.dataset.for = el.id || 'ks';
+                parent.appendChild(layer);
+            }
+            layer.style.left = el.offsetLeft + 'px';
+            layer.style.top = el.offsetTop + 'px';
+            layer.style.width = el.offsetWidth + 'px';
+            layer.style.height = el.offsetHeight + 'px';
+            return layer;
+        }
+
+        function measureCaret(el, index) {
+            const cs = getComputedStyle(el);
+            for (const p of MIRROR_PROPS) mirror.style[p] = cs[p];
+            mirror.style.width = el.offsetWidth + 'px';
+            const isTA = el.tagName === 'TEXTAREA';
+            mirror.style.whiteSpace = isTA ? 'pre-wrap' : 'pre';
+            mirror.style.wordWrap = isTA ? 'break-word' : 'normal';
+            mirror.style.overflowWrap = isTA ? 'break-word' : 'normal';
+
+            const val = el.value.slice(0, Math.max(0, index));
+            mirror.textContent = val;
+            const marker = document.createElement('span');
+            marker.textContent = '​';
+            mirror.appendChild(marker);
+
+            const fontSize = parseFloat(cs.fontSize) || 14;
+            const x = Math.max(10, Math.min(el.offsetWidth - 18, marker.offsetLeft - el.scrollLeft));
+            const y = isTA
+                ? Math.max(8, Math.min(el.offsetHeight - fontSize - 6, marker.offsetTop - el.scrollTop))
+                : Math.max(6, (el.offsetHeight - fontSize * 1.25) / 2);
+            return { x, y, cs };
+        }
+
+        function spawn(layer, cls, text, x, y, cs) {
+            if (!layer) return;
+            while (layer.childElementCount > 14) layer.firstElementChild.remove();
+            const span = document.createElement('span');
+            span.className = cls;
+            span.textContent = text;
+            span.style.left = x + 'px';
+            span.style.top = y + 'px';
+            if (cs) {
+                span.style.fontFamily = cs.fontFamily;
+                span.style.fontSize = cs.fontSize;
+                span.style.lineHeight = cs.lineHeight;
+            }
+            layer.appendChild(span);
+            const clean = () => { if (span.parentNode) span.remove(); };
+            span.addEventListener('animationend', clean, { once: true });
+            setTimeout(clean, 380);
+        }
+
+        function pulseClass(el, cls, ms) {
+            el.classList.remove('ks-typing', 'ks-deleting');
+            void el.offsetWidth;
+            el.classList.add(cls);
+            clearTimeout(el._ksFxTimer);
+            el._ksFxTimer = setTimeout(() => el.classList.remove(cls), ms);
+        }
+
+        document.addEventListener('focusin', function(e) {
+            const el = e.target;
+            if (!el || !el.matches || !el.matches('.ks-input, .ks-textarea')) return;
+            stateMap.set(el, { val: el.value, pos: el.selectionStart || el.value.length });
+        });
+
+        document.addEventListener('beforeinput', function(e) {
+            const el = e.target;
+            if (!el || !el.matches || !el.matches('.ks-input, .ks-textarea')) return;
+            stateMap.set(el, { val: el.value, pos: el.selectionStart != null ? el.selectionStart : el.value.length });
+        });
+
+        document.addEventListener('input', function(e) {
+            const el = e.target;
+            if (!el || !el.matches || !el.matches('.ks-input, .ks-textarea')) return;
+
+            const prev = stateMap.get(el) || { val: '', pos: 0 };
+            const oldVal = prev.val;
+            const newVal = el.value;
+            const caret = el.selectionStart != null ? el.selectionStart : newVal.length;
+            stateMap.set(el, { val: newVal, pos: caret });
+
+            if (oldVal === newVal) return;
+
+            // Trouver préfixe et suffixe communs pour isoler l'ajout ou la suppression exacte
+            let pre = 0;
+            const minLen = Math.min(oldVal.length, newVal.length);
+            while (pre < minLen && oldVal[pre] === newVal[pre]) pre++;
+            let suf = 0;
+            while (suf < (minLen - pre) && oldVal[oldVal.length - 1 - suf] === newVal[newVal.length - 1 - suf]) suf++;
+
+            const added = newVal.slice(pre, newVal.length - suf);
+            const deleted = oldVal.slice(pre, oldVal.length - suf);
+            const layer = getLayer(el);
+
+            if (added.length > 10 || deleted.length > 14) {
+                pulseClass(el, 'ks-paste-sweep', 420);
+                return;
+            }
+
+            if (added.length > 0 && newVal.length >= oldVal.length) {
+                pulseClass(el, 'ks-typing', 150);
+                const m = measureCaret(el, pre);
+                const visible = added.replace(/
+/g, '').trim() ? added.slice(-2) : ' ';
+                if (visible.trim()) {
+                    spawn(layer, 'ks-char-pop', visible, m.x, m.y, m.cs);
+                } else {
+                    const dotY = m.y + (parseFloat(m.cs.fontSize) || 14) * 0.65;
+                    spawn(layer, 'ks-caret-pulse', '', m.x + 2, dotY, null);
+                }
+            } else if (deleted.length > 0) {
+                pulseClass(el, 'ks-deleting', 160);
+                const m = measureCaret(el, pre);
+                const showDel = deleted.replace(/
+/g, ' ').slice(0, 4);
+                if (showDel.trim()) {
+                    spawn(layer, 'ks-char-del', showDel, m.x, m.y, m.cs);
+                } else {
+                    const dotY = m.y + (parseFloat(m.cs.fontSize) || 14) * 0.65;
+                    spawn(layer, 'ks-caret-pulse', '', m.x + 2, dotY, null);
+                }
+            }
+        });
+    })();
 
     /* ---------- Raccourci clavier (Échap) ---------- */
     document.addEventListener('keydown', function(e) {

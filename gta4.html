@@ -41,7 +41,12 @@
             --red:           #e03131;
             --shadow-sm:     0 2px 10px rgba(14, 42, 74, 0.06);
             --shadow-md:     0 10px 30px rgba(14, 42, 74, 0.10);
-            --ease:          cubic-bezier(0.22, 0.61, 0.36, 1);
+            --glass:         rgba(255, 255, 255, 0.72);
+            --glass-strong:  rgba(255, 255, 255, 0.86);
+            --glass-border:  rgba(255, 255, 255, 0.90);
+            --glass-shadow:  0 10px 30px rgba(14, 42, 74, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(191, 220, 249, 0.32);
+            --ease:          cubic-bezier(0.22, 1, 0.36, 1);
+            --spring:        cubic-bezier(0.34, 1.38, 0.64, 1);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         a, button, .step-btn, .ad-btn-dl, .ad-btn-cancel { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -64,13 +69,17 @@
             margin-bottom: 14px;
         }
         .back-btn {
-            width: 40px; height: 40px; border-radius: 50%;
-            background: #ffffff; border: 1px solid var(--line);
+            width: 42px; height: 42px; border-radius: 50%;
+            background: var(--glass-strong);
+            backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border: 1px solid var(--glass-border);
             color: var(--ink); display: flex; align-items: center; justify-content: center;
             text-decoration: none; flex-shrink: 0;
-            box-shadow: var(--shadow-sm); transition: all 0.25s var(--ease);
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.32s var(--spring), border-color 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.3s var(--ease);
         }
-        .back-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+        .back-btn:hover { border-color: rgba(10,132,255,0.45); color: var(--accent); transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 26px rgba(10,132,255,0.14), inset 0 1px 0 rgba(255,255,255,0.98); }
+        .back-btn:active { transform: scale(0.94); }
 
         .container { position: relative; z-index: 1; max-width: 580px; margin: 0 auto; padding: 20px 18px 0; }
 
@@ -81,15 +90,18 @@
             animation: rise 0.65s var(--ease) both;
         }
 
-        /* Cadre haut — couverture du jeu */
+        /* Cadre haut — couverture du jeu (Liquid Glass) */
         .video-frame {
-            position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 20px;
-            overflow: hidden; box-shadow: var(--shadow-md);
-            border: 3px solid #ffffff; background: var(--accent-soft);
+            position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(14, 42, 74, 0.14), inset 0 1px 0 rgba(255,255,255,0.95);
+            border: 2px solid rgba(255, 255, 255, 0.92);
+            background: var(--accent-soft);
             margin-bottom: 28px;
-            animation: rise 0.65s var(--ease) 0.06s both;
+            animation: rise 0.68s var(--ease) 0.06s both;
         }
-        .video-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+        .video-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s var(--ease); }
+        .video-frame:hover img { transform: scale(1.03); }
 
         .section-title {
             font-family: 'Orbitron', sans-serif; font-size: 0.78rem; font-weight: 700;
@@ -102,15 +114,28 @@
         }
         .section-title i { color: var(--accent); font-size: 0.9rem; }
 
-        /* Étapes */
+        /* Étapes Liquid Glass */
         .step-card {
+            position: relative; overflow: hidden;
             contain: layout style;
-            background: var(--card); border: 1px solid var(--line);
-            border-radius: 18px; padding: 20px; margin-bottom: 16px;
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+            background: var(--glass);
+            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px; padding: 20px; margin-bottom: 16px;
+            box-shadow: var(--glass-shadow);
+            animation: rise 0.58s var(--ease) both;
+            transition: transform 0.36s var(--spring), box-shadow 0.34s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease);
         }
-        .step-card:hover { border-color: #b8d7f8; box-shadow: var(--shadow-md); }
+        .step-card:nth-of-type(1) { animation-delay: 0.08s; }
+        .step-card:nth-of-type(2) { animation-delay: 0.14s; }
+        .step-card:nth-of-type(3) { animation-delay: 0.20s; }
+        .step-card:nth-of-type(4) { animation-delay: 0.26s; }
+        .step-card:hover {
+            background: var(--glass-strong);
+            border-color: rgba(10,132,255,0.38);
+            transform: translateY(-3px);
+            box-shadow: 0 16px 36px rgba(10,132,255,0.12), inset 0 1px 0 rgba(255,255,255,0.98);
+        }
         .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
         .step-num {
             width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
@@ -124,19 +149,30 @@
         .step-btn-group { display: flex; flex-direction: column; gap: 10px; }
 
         .step-btn {
+            position: relative; overflow: hidden;
             display: flex; align-items: center; justify-content: center; gap: 9px;
-            width: 100%; padding: 13px 16px; border-radius: 13px;
-            background: var(--bg-soft); border: 1px solid #bfdcf9;
+            width: 100%; padding: 13px 16px; border-radius: 14px;
+            background: rgba(244, 249, 255, 0.85);
+            border: 1px solid rgba(191, 220, 249, 0.9);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 4px 12px rgba(14,42,74,0.04);
             color: var(--accent-dark);
             font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.9rem;
-            text-decoration: none; cursor: pointer; transition: all 0.22s var(--ease);
+            text-decoration: none; cursor: pointer;
+            transition: transform 0.32s var(--spring), background 0.28s var(--ease), border-color 0.28s var(--ease), color 0.25s var(--ease), box-shadow 0.3s var(--ease);
         }
+        .step-btn::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(112deg, transparent 25%, rgba(255,255,255,0.5) 50%, transparent 75%);
+            transform: translateX(-115%); transition: transform 0.55s var(--ease); pointer-events: none;
+        }
+        .step-btn:hover::after { transform: translateX(115%); }
         .step-btn:hover {
             background: linear-gradient(135deg, var(--accent), var(--accent-dark));
             border-color: var(--accent); color: #ffffff;
-            box-shadow: 0 8px 20px rgba(10,132,255,0.24); transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(10,132,255,0.26), inset 0 1px 0 rgba(255,255,255,0.45);
+            transform: translateY(-2px);
         }
-        .step-btn:active { transform: scale(0.98); }
+        .step-btn:active { transform: scale(0.965); }
 
         /* Bouton "Premium" — téléchargement direct Play Store / App Store */
         .step-btn-premium {
@@ -193,8 +229,11 @@
         .specs-grid { display: flex; flex-direction: column; gap: 14px; }
         .specs-table {
             width: 100%; border-collapse: collapse; overflow: hidden;
-            border-radius: 16px; border: 1px solid var(--line);
-            background: var(--card); box-shadow: var(--shadow-sm);
+            border-radius: 20px; border: 1px solid var(--glass-border);
+            background: var(--glass);
+            backdrop-filter: blur(18px) saturate(175%); -webkit-backdrop-filter: blur(18px) saturate(175%);
+            box-shadow: var(--glass-shadow);
+            animation: rise 0.6s var(--ease) 0.12s both;
         }
         .specs-table th {
             background: var(--accent-soft);
@@ -213,18 +252,23 @@
         html.no-scroll, body.no-scroll { overflow: hidden !important; overscroll-behavior: none; }
         .ad-popup-overlay {
             position: fixed; inset: 0; z-index: 5000;
-            background: rgba(10, 26, 48, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            background: rgba(10, 26, 48, 0.38); backdrop-filter: blur(10px) saturate(145%); -webkit-backdrop-filter: blur(10px) saturate(145%);
             overscroll-behavior: contain;
-            display: none; align-items: center; justify-content: center; padding: 20px;
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 0.28s var(--ease), visibility 0.28s;
         }
-        .ad-popup-overlay.show { display: flex; }
+        .ad-popup-overlay.show { opacity: 1; visibility: visible; pointer-events: auto; }
         .ad-popup-box {
-            background: #ffffff; border: 1px solid var(--line); border-radius: 22px;
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(26px) saturate(190%); -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.94); border-radius: 26px;
             padding: 28px 24px; max-width: 340px; width: 100%; text-align: center;
-            box-shadow: 0 24px 60px rgba(14,42,74,0.22);
-            animation: popIn 0.35s var(--ease);
+            box-shadow: 0 24px 60px rgba(14,42,74,0.22), inset 0 1.5px 0 rgba(255,255,255,0.98);
+            opacity: 0; transform: translateY(18px) scale(0.93);
+            transition: transform 0.38s var(--spring), opacity 0.26s var(--ease);
         }
-        @keyframes popIn { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .ad-popup-overlay.show .ad-popup-box { opacity: 1; transform: translateY(0) scale(1); }
         .ad-countdown-ring {
             width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px;
             display: flex; align-items: center; justify-content: center;
@@ -268,7 +312,7 @@
         .confirm-btn-android { background: linear-gradient(135deg, #10b981, #0a9d58); color: #ffffff; }
         .confirm-btn-ios     { background: linear-gradient(135deg, #2d3748, #111827); color: #ffffff; }
 
-        @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
