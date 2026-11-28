@@ -3,33 +3,49 @@
 <head>
     <link rel="preconnect" href="https://quge5.com">
     <link rel="dns-prefetch" href="https://n6wxm.com">
-    <script src="ads-guard.js"></script>
+    <script src="ads-guard.js?v=2"></script>
     <script src="https://quge5.com/88/tag.min.js" data-zone="266466" async data-cfasync="false"></script>
-    <script defer src="anti-adblock.js"></script>
+    <script defer src="anti-adblock.js?v=2"></script>
+    <script defer src="kiddo-sfx.js?v=4"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kiddo Services | キKiddoシ</title>
-    <meta name="description" content="Contactez キKiddoシ pour une installation de jeux, une collaboration, un avis ou une demande de publicité.">
+    <title>Kiddo Services | キ𝗞𝗶𝗱𝗱𝗼シ</title>
+    <meta name="description" content="Contactez キ𝗞𝗶𝗱𝗱𝗼シ pour une installation de jeux, une collaboration, un avis ou une demande de publicité.">
+    <meta name="theme-color" content="#eaf3ff">
+    <link rel="preload" as="image" href="Kiddo_Services-logo.webp" fetchpriority="high">
     <link rel="icon" type="image/png" href="Kiddo_Services-logo.webp">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    </noscript>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        a, button, .ks-preview-card, .ks-chip, .ks-toggle-btn, .ks-cover { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
         body { font-family: 'Poppins', sans-serif; }
 
         :root {
-            --ks-bg:      #060b16;
-            --ks-bg2:     #0b1a30;
-            --ks-card:    rgba(13,28,50,0.82);
-            --ks-border:  rgba(56,189,248,0.22);
-            --ks-text:    #eaf4ff;
-            --ks-sub:     #7fa3c4;
-            --ks-accent:  #29c1ff;
-            --ks-accent2: #0a6ebd;
-            --ks-gold:    #f5c842;
-            --ks-green:   #34d399;
-            --ks-red:     #ff5c5c;
-            --kiddo-logo: url("Kiddo_Services-logo.webp");
+            --ks-bg:      #eaf3ff;
+            --ks-bg2:     #ffffff;
+            --ks-card:    #ffffff;
+            --ks-border:  #d6e6f7;
+            --ks-text:    #0e2a4a;
+            --ks-sub:     #5b7a9d;
+            --ks-accent:  #0a84ff;
+            --ks-accent2: #0066d6;
+            --ks-gold:    #c49000;
+            --ks-green:   #0a9d58;
+            --ks-red:     #e03131;
+            --ks-glass:   rgba(255, 255, 255, 0.72);
+            --ks-glass-hi:rgba(255, 255, 255, 0.86);
+            --ks-rim:     rgba(255, 255, 255, 0.92);
+            --ks-gshadow: 0 10px 30px rgba(14, 42, 74, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(191, 220, 249, 0.30);
+            --ks-ease:    cubic-bezier(0.22, 1, 0.36, 1);
+            --ks-spring:  cubic-bezier(0.34, 1.38, 0.64, 1);
         }
 
 
@@ -47,49 +63,6 @@
         #app-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 
-        /* ---------- Animation d'intro (4s) ---------- */
-        #ks-intro {
-            position: fixed; inset: 0; z-index: 3000; display: flex;
-            align-items: center; justify-content: center; flex-direction: column;
-            background: radial-gradient(circle at 50% 40%, #0c1c33 0%, #050a14 75%);
-            overflow: hidden; opacity: 1; transition: opacity 0.5s ease;
-        }
-        #ks-intro.ks-intro-fadeout { opacity: 0; }
-        .ks-intro-ring {
-            position: absolute; border-radius: 50%; border: 2px solid rgba(41,193,255,0.5);
-            width: 140px; height: 140px; opacity: 0;
-        }
-        #ks-intro.ks-intro-playing .ks-intro-ring { animation: ksRing 2.2s ease-out infinite; }
-        #ks-intro.ks-intro-playing .ks-ring-2 { animation-delay: 0.7s; border-color: rgba(245,200,66,0.4); }
-        @keyframes ksRing { 0% { transform: scale(0.5); opacity: 0.8; } 100% { transform: scale(2.8); opacity: 0; } }
-        .ks-intro-logo {
-            width: 150px; height: 150px; border-radius: 34px;
-            background-image: var(--kiddo-logo); background-size: cover; background-position: center;
-            opacity: 0; transform: scale(0.5) rotate(-8deg);
-        }
-        #ks-intro.ks-intro-playing .ks-intro-logo { animation: ksLogoIn 1.3s cubic-bezier(0.34,1.56,0.64,1) forwards; }
-        @keyframes ksLogoIn {
-            0%   { transform: scale(0.5) rotate(-8deg); opacity: 0; filter: drop-shadow(0 0 0 rgba(41,193,255,0)); }
-            45%  { transform: scale(1.08) rotate(2deg); opacity: 1; filter: drop-shadow(0 0 40px rgba(41,193,255,0.65)); }
-            65%  { transform: scale(0.97) rotate(-1deg); }
-            100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 50px rgba(41,193,255,0.5)); }
-        }
-        .ks-intro-title {
-            margin-top: 22px; font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 700;
-            letter-spacing: 3px; color: #ffffff; opacity: 0; transform: translateY(14px);
-        }
-        .ks-intro-title span { color: var(--ks-accent); }
-        #ks-intro.ks-intro-playing .ks-intro-title { animation: ksTitleIn 0.8s ease forwards; animation-delay: 1.3s; }
-        @keyframes ksTitleIn { to { opacity: 1; transform: translateY(0); } }
-        .ks-intro-sub {
-            margin-top: 10px; font-size: 0.78rem; color: var(--ks-sub); letter-spacing: 1px;
-            opacity: 0; display: flex; align-items: center; gap: 5px;
-        }
-        #ks-intro.ks-intro-playing .ks-intro-sub { animation: ksTitleIn 0.6s ease forwards; animation-delay: 2s; }
-        .ks-dots i { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--ks-accent); opacity: 0.2; animation: ksDot 1.2s ease-in-out infinite; }
-        .ks-dots i:nth-child(2) { animation-delay: 0.2s; }
-        .ks-dots i:nth-child(3) { animation-delay: 0.4s; }
-        @keyframes ksDot { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
 
 
         /* ---------- Application Kiddo Services ---------- */
@@ -99,98 +72,211 @@
             font-family: 'Poppins', sans-serif; overflow-y: auto; overflow-x: hidden;
         }
         .ks-inner { max-width: 480px; margin: 0 auto; min-height: 100%; padding-bottom: 40px; position: relative; }
-        .ks-header {
-            position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
-            padding: 16px 20px; background: rgba(6,11,22,0.85); backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--ks-border);
+        .ks-top-actions {
+            display: flex; justify-content: flex-end; padding: 18px 20px 0;
+            position: relative; z-index: 3;
         }
-        .ks-header-left { display: flex; align-items: center; gap: 11px; }
-        .ks-header-logo { width: 36px; height: 36px; border-radius: 10px; background-image: var(--kiddo-logo); background-size: cover; background-position: center; }
-        .ks-header-title { font-family: 'Orbitron', sans-serif; font-size: 0.92rem; font-weight: 700; letter-spacing: 1px; }
-        .ks-header-title span { color: var(--ks-accent); }
         .ks-close-btn {
-            width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--ks-border);
-            background: rgba(255,255,255,0.04); color: var(--ks-sub);
+            width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--ks-rim);
+            background: var(--ks-glass-hi);
+            backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+            color: var(--ks-sub);
+            box-shadow: var(--ks-gshadow);
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer; transition: all 0.25s ease;
+            cursor: pointer; transition: transform 0.32s var(--ks-spring), color 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.28s ease;
         }
-        .ks-close-btn:hover { color: #fff; border-color: var(--ks-red); background: rgba(255,92,92,0.12); }
+        .ks-close-btn:hover { color: var(--ks-red); border-color: rgba(224,49,49,0.45); background: rgba(253,236,236,0.92); transform: translateY(-2px) scale(1.04); }
+        .ks-close-btn:active { transform: scale(0.94); }
 
         .ks-bubble {
             position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
-            background: radial-gradient(circle at 30% 30%, rgba(41,193,255,0.10), transparent 70%);
-            border: 1px solid rgba(41,193,255,0.08);
+            background: radial-gradient(circle at 30% 30%, rgba(10,132,255,0.08), transparent 70%);
+            border: 1px solid rgba(10,132,255,0.10);
         }
 
-        .ks-home { padding: 26px 20px 10px; position: relative; z-index: 2; }
-        .ks-hero { text-align: center; margin-bottom: 26px; }
-        .ks-hero-emoji { font-size: 2.6rem; margin-bottom: 10px; }
-        .ks-hero-title { font-family: 'Orbitron', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
-        .ks-hero-desc { font-size: 0.86rem; color: var(--ks-sub); line-height: 1.7; max-width: 340px; margin: 0 auto; }
+        .ks-home { padding: 10px 20px 10px; position: relative; z-index: 2; }
+        .ks-hero { text-align: center; margin-bottom: 28px; animation: ksRise 0.65s cubic-bezier(0.22,0.61,0.36,1) both; }
+        .ks-hero-logo {
+            width: 84px; height: 84px; border-radius: 22px; object-fit: cover;
+            display: block; margin: 0 auto 14px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 10px 28px rgba(10,132,255,0.20);
+        }
+        .ks-hero-brand { font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 6px; }
+        .ks-hero-brand span { color: var(--ks-accent); }
+        .ks-hero-title { font-size: 0.92rem; font-weight: 600; color: var(--ks-text); margin-bottom: 10px; }
+        .ks-hero-desc { font-size: 0.86rem; color: var(--ks-sub); line-height: 1.7; max-width: 360px; margin: 0 auto; }
 
         .ks-cta-btn {
             display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
             padding: 17px; border-radius: 16px; border: none; cursor: pointer;
             background: linear-gradient(135deg, var(--ks-accent), var(--ks-accent2));
             color: #fff; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.95rem;
-            box-shadow: 0 8px 26px rgba(41,193,255,0.3); transition: all 0.25s ease; margin-bottom: 30px;
+            box-shadow: 0 8px 26px rgba(10,132,255,0.28); transition: all 0.25s ease; margin-bottom: 30px;
         }
         .ks-cta-btn:active { transform: scale(0.97); }
 
-        .ks-preview-grid { display: flex; flex-direction: column; gap: 10px; }
+        .ks-preview-grid { display: flex; flex-direction: column; gap: 12px; animation: ksRise 0.65s cubic-bezier(0.22,0.61,0.36,1) 0.08s both; }
         .ks-preview-card {
-            display: flex; align-items: center; gap: 13px; padding: 14px 16px;
-            background: var(--ks-card); border: 1px solid var(--ks-border); border-radius: 14px;
-            cursor: pointer; transition: all 0.25s ease;
+            position: relative; overflow: hidden;
+            display: flex; align-items: center; gap: 14px; padding: 15px 16px;
+            background: var(--ks-glass);
+            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--ks-rim); border-radius: 20px;
+            box-shadow: var(--ks-gshadow);
+            cursor: pointer;
+            animation: ksRise 0.55s var(--ks-ease) both;
+            transition: transform 0.36s var(--ks-spring), box-shadow 0.34s var(--ks-ease), border-color 0.28s ease, background 0.28s ease;
         }
-        .ks-preview-card:active { transform: scale(0.98); }
+        .ks-preview-card::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(112deg, transparent 25%, rgba(255,255,255,0.58) 50%, transparent 75%);
+            transform: translateX(-115%); transition: transform 0.6s var(--ks-ease); pointer-events: none;
+        }
+        .ks-preview-card:hover::after { transform: translateX(115%); }
+        .ks-preview-card:hover { transform: translateY(-3px) scale(1.01); background: var(--ks-glass-hi); border-color: rgba(10,132,255,0.42); box-shadow: 0 16px 34px rgba(10,132,255,0.13), inset 0 1px 0 rgba(255,255,255,0.98); }
+        .ks-preview-card:active { transform: scale(0.975); }
         .ks-preview-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
         .ks-preview-text b { display: block; font-size: 0.85rem; margin-bottom: 2px; }
         .ks-preview-text span { font-size: 0.74rem; color: var(--ks-sub); }
 
-        /* ---------- Modal assistant "Contacter Kiddo" (bottom sheet) ---------- */
-        /* ---------- Système de "pages" plein écran (assistant Kiddo) ---------- */
+        /* ---------- Système de "pages" plein écran Liquid Glass (assistant Kiddo) ---------- */
         #ks-page-view {
-            position: fixed; inset: 0; z-index: 2100; display: none;
-            background: var(--ks-bg); justify-content: center;
+            position: fixed; inset: 0; z-index: 2100; display: flex;
+            background: rgba(226, 239, 255, 0.65);
+            backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%);
+            justify-content: center; overflow-y: auto; padding: 18px 16px 36px;
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 0.28s var(--ks-ease), visibility 0.28s;
         }
-        #ks-page-view.open { display: flex; }
-        .ks-page-inner { width: 100%; max-width: 480px; height: 100%; display: flex; flex-direction: column; }
-        .ks-page-header {
-            flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
-            padding: 16px 20px; background: rgba(6,11,22,0.85); backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--ks-border);
+        #ks-page-view.open { opacity: 1; visibility: visible; pointer-events: auto; }
+        .ks-page-inner {
+            width: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; height: fit-content;
+            opacity: 0; transform: translateY(18px) scale(0.95);
+            transition: transform 0.38s var(--ks-spring), opacity 0.28s var(--ks-ease);
+        }
+        #ks-page-view.open .ks-page-inner { opacity: 1; transform: translateY(0) scale(1); }
+        .ks-page-top {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
         }
         .ks-back-btn, .ks-x-btn {
-            width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--ks-border);
-            background: rgba(255,255,255,0.04); color: var(--ks-text);
+            width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--ks-rim);
+            background: var(--ks-glass-hi);
+            backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+            color: var(--ks-text);
+            box-shadow: var(--ks-gshadow);
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 0.85rem; flex-shrink: 0;
+            cursor: pointer; font-size: 0.9rem; flex-shrink: 0;
+            transition: transform 0.3s var(--ks-spring), border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
         }
-        .ks-back-btn.hidden { visibility: hidden; }
-        .ks-progress-text { font-size: 0.7rem; color: var(--ks-sub); letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
-        .ks-page-body { flex: 1; overflow-y: auto; padding: 22px 20px 20px; }
-        .ks-page-body.ks-anim { animation: ksPageIn 0.32s ease; }
-        @keyframes ksPageIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
-        .ks-page-footer {
-            flex-shrink: 0; padding: 14px 20px 22px;
-            background: rgba(6,11,22,0.85); backdrop-filter: blur(20px);
-            border-top: 1px solid var(--ks-border);
+        .ks-back-btn:hover { border-color: rgba(10,132,255,0.45); color: var(--ks-accent); transform: translateY(-2px) scale(1.04); }
+        .ks-x-btn:hover { border-color: rgba(224,49,49,0.45); color: var(--ks-red); background: rgba(253,236,236,0.92); transform: translateY(-2px) scale(1.04); }
+        .ks-back-btn:active, .ks-x-btn:active { transform: scale(0.93); }
+        .ks-back-btn.hidden { visibility: hidden; pointer-events: none; }
+        .ks-progress-text {
+            font-size: 0.72rem; color: var(--ks-accent2); letter-spacing: 0.8px; text-transform: uppercase; font-weight: 700;
+            padding: 8px 16px; border-radius: 999px;
+            background: var(--ks-glass-hi);
+            backdrop-filter: blur(16px) saturate(175%); -webkit-backdrop-filter: blur(16px) saturate(175%);
+            border: 1px solid var(--ks-rim);
+            box-shadow: var(--ks-gshadow); text-align: center;
         }
-        .ks-page-footer:empty { display: none; padding: 0; border-top: none; }
+        .ks-progress-text:empty { display: none; }
+        .ks-form-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(26px) saturate(190%); -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 26px;
+            box-shadow: 0 20px 50px rgba(14,42,74,0.12), inset 0 1.5px 0 rgba(255,255,255,0.98);
+            padding: 24px 20px;
+        }
+        .ks-page-body { padding: 0; }
+        .ks-page-body.ks-anim { animation: ksPageIn 0.34s var(--ks-ease); }
+        @keyframes ksPageIn { from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+        .ks-page-footer { margin-top: 22px; }
+        .ks-page-footer:empty { display: none; margin-top: 0; }
 
-        .ks-step-title { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 6px; text-align: center; }
-        .ks-step-sub { font-size: 0.82rem; color: var(--ks-sub); line-height: 1.6; margin-bottom: 20px; text-align: center; }
+        .ks-step-title { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; text-align: center; color: var(--ks-text); }
+        .ks-step-sub { font-size: 0.84rem; color: var(--ks-sub); line-height: 1.6; margin-bottom: 22px; text-align: center; }
 
-        .ks-field { margin-bottom: 16px; }
+        .ks-field { position: relative; margin-bottom: 16px; }
+        .ks-field:last-child { margin-bottom: 0; }
         .ks-label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ks-sub); margin-bottom: 8px; text-align: center; }
         .ks-input, .ks-textarea {
-            width: 100%; background: var(--ks-bg2); border: 1px solid var(--ks-border);
-            border-radius: 13px; padding: 13px 15px; font-size: 0.88rem; color: var(--ks-text);
-            font-family: 'Poppins', sans-serif; outline: none; transition: all 0.2s ease;
+            width: 100%;
+            background: rgba(244, 249, 255, 0.78);
+            border: 1px solid rgba(191, 220, 249, 0.85);
+            box-shadow: inset 0 1px 3px rgba(14, 42, 74, 0.04), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+            border-radius: 15px; padding: 13px 15px; font-size: 0.9rem; color: var(--ks-text);
+            font-family: 'Poppins', sans-serif; outline: none;
+            transition: background 0.24s var(--ks-ease), border-color 0.24s var(--ks-ease), box-shadow 0.24s var(--ks-ease), transform 0.16s var(--ks-spring);
         }
-        .ks-input:focus, .ks-textarea:focus { border-color: var(--ks-accent); box-shadow: 0 0 0 3px rgba(41,193,255,0.15); }
-        .ks-textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+        .ks-input:focus, .ks-textarea:focus {
+            background: rgba(255, 255, 255, 0.94);
+            border-color: var(--ks-accent);
+            box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.14), 0 8px 22px rgba(10, 132, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+        .ks-input.ks-typing, .ks-textarea.ks-typing {
+            border-color: #3b9cff;
+            box-shadow: 0 0 0 5px rgba(10, 132, 255, 0.18), 0 8px 24px rgba(10, 132, 255, 0.12);
+            transform: scale(1.006);
+        }
+        .ks-input.ks-deleting, .ks-textarea.ks-deleting {
+            border-color: #7eb6f7;
+            box-shadow: 0 0 0 4px rgba(91, 122, 157, 0.16);
+            transform: scale(0.996);
+        }
+        .ks-input.ks-paste-sweep, .ks-textarea.ks-paste-sweep {
+            animation: ksPasteGlow 0.42s var(--ks-ease);
+        }
+        @keyframes ksPasteGlow {
+            0%   { box-shadow: 0 0 0 0 rgba(10,132,255,0.35); background: rgba(227,240,255,0.95); }
+            100% { box-shadow: 0 0 0 4px rgba(10,132,255,0.14); background: rgba(255,255,255,0.94); }
+        }
+        .ks-fx-layer {
+            position: absolute;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 6;
+            border-radius: 15px;
+        }
+        .ks-char-pop, .ks-char-del, .ks-caret-pulse {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            white-space: pre;
+            will-change: transform, opacity;
+        }
+        .ks-char-pop {
+            color: var(--ks-accent);
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(10, 132, 255, 0.35);
+            animation: ksCharPop 0.25s var(--ks-spring) forwards;
+        }
+        @keyframes ksCharPop {
+            0%   { opacity: 0.95; transform: translateY(6px) scale(1.48); filter: blur(1px); }
+            55%  { opacity: 0.85; transform: translateY(-2px) scale(1.06); filter: blur(0); }
+            100% { opacity: 0; transform: translateY(0) scale(0.95); }
+        }
+        .ks-char-del {
+            color: var(--ks-sub);
+            font-weight: 500;
+            animation: ksCharDel 0.28s var(--ks-ease) forwards;
+        }
+        @keyframes ksCharDel {
+            0%   { opacity: 0.92; transform: translateY(0) scale(1.05); filter: blur(0); }
+            100% { opacity: 0; transform: translateY(-16px) scale(0.55); filter: blur(2.5px); }
+        }
+        .ks-caret-pulse {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(10,132,255,0.55) 0%, rgba(10,132,255,0) 75%);
+            animation: ksPulseDot 0.26s ease-out forwards;
+        }
+        @keyframes ksPulseDot {
+            0%   { opacity: 0.9; transform: translate(-50%, -50%) scale(0.5); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(2.8); }
+        }
+        .ks-textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
         .ks-counter { text-align: right; font-size: 0.72rem; color: var(--ks-sub); margin-top: 6px; }
 
         /* ---------- Grille des 4 raisons de contact ---------- */
@@ -208,10 +294,10 @@
         .ks-gold  .ks-reason-icon { background: rgba(245,200,66,0.16); color: var(--ks-gold); }
         .ks-red   .ks-reason-icon { background: rgba(255,92,92,0.16); color: var(--ks-red); }
         .ks-purple .ks-reason-icon { background: rgba(139,92,246,0.16); color: #8b5cf6; }
-        .ks-blue:hover  { border-color: var(--ks-accent); box-shadow: 0 0 16px rgba(41,193,255,0.22); }
-        .ks-green:hover { border-color: var(--ks-green); box-shadow: 0 0 16px rgba(52,211,153,0.22); }
-        .ks-gold:hover  { border-color: var(--ks-gold); box-shadow: 0 0 16px rgba(245,200,66,0.22); }
-        .ks-red:hover   { border-color: var(--ks-red); box-shadow: 0 0 16px rgba(255,92,92,0.22); }
+        .ks-blue:hover  { border-color: var(--ks-accent); box-shadow: 0 0 16px rgba(10,132,255,0.18); }
+        .ks-green:hover { border-color: var(--ks-green); box-shadow: 0 0 16px rgba(10,157,88,0.18); }
+        .ks-gold:hover  { border-color: var(--ks-gold); box-shadow: 0 0 16px rgba(196,144,0,0.18); }
+        .ks-red:hover   { border-color: var(--ks-red); box-shadow: 0 0 16px rgba(224,49,49,0.18); }
         .ks-purple:hover { border-color: #8b5cf6; box-shadow: 0 0 16px rgba(139,92,246,0.22); }
 
         /* ---------- Grille de "covers" (jeux / consoles) ---------- */
@@ -220,70 +306,106 @@
         .ks-cover:active { transform: scale(0.94); }
         .ks-cover.selected .ks-cover-art { outline: 3px solid var(--ks-accent); outline-offset: 2px; }
         .ks-cover-art {
-            position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden;
+            position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden;
             display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+            box-shadow: 0 8px 20px rgba(14,42,74,0.14);
+            transition: transform 0.34s var(--ks-spring), box-shadow 0.3s var(--ks-ease);
+        }
+        .ks-cover:hover .ks-cover-art { transform: translateY(-3px) scale(1.02); box-shadow: 0 14px 28px rgba(10,132,255,0.18); }
+        .ks-cover-art::before {
+            content: ''; position: absolute; inset: 0; border-radius: 16px; z-index: 2; pointer-events: none;
+            background: linear-gradient(132deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.06) 28%, transparent 48%, rgba(255,255,255,0.10) 100%);
+            box-shadow: inset 0 2px 6px rgba(255,255,255,0.45), inset 0 -2px 6px rgba(10,132,255,0.14);
+        }
+        .ks-cover-art::after {
+            content: ''; position: absolute; inset: 0; border-radius: 16px; z-index: 3; pointer-events: none;
+            border: 2.5px solid #ffffff;
         }
         .ks-cover-art i { font-size: 1.7rem; color: rgba(255,255,255,0.4); }
-        .ks-cover-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .ks-cover-art img {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            border-radius: 16px; object-fit: cover; z-index: 1;
+            transition: transform 0.5s var(--ks-ease);
+        }
+        .ks-cover:hover .ks-cover-art img { transform: scale(1.03); }
         .ks-cover-label { margin-top: 7px; font-size: 0.7rem; font-weight: 700; text-align: center; line-height: 1.3; color: var(--ks-text); }
         .ks-cover-check {
-            position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%;
+            position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; z-index: 4;
             background: var(--ks-accent); color: #06111c; display: flex; align-items: center; justify-content: center;
             font-size: 0.68rem; box-shadow: 0 2px 8px rgba(0,0,0,0.4);
         }
 
         /* ---------- Page détail d'un jeu (cover 16:9 + achat) ---------- */
         .ks-detail-banner {
-            position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px;
+            position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px;
             overflow: hidden; display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            box-shadow: 0 12px 28px rgba(14,42,74,0.14);
         }
-        .ks-detail-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .ks-detail-banner::before {
+            content: ''; position: absolute; inset: 0; border-radius: 20px; z-index: 2; pointer-events: none;
+            background: linear-gradient(132deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.06) 28%, transparent 48%, rgba(255,255,255,0.10) 100%);
+            box-shadow: inset 0 2px 6px rgba(255,255,255,0.45), inset 0 -2px 6px rgba(10,132,255,0.14);
+        }
+        .ks-detail-banner::after {
+            content: ''; position: absolute; inset: 0; border-radius: 20px; z-index: 3; pointer-events: none;
+            border: 3px solid #ffffff;
+        }
+        .ks-detail-banner img {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            border-radius: 20px; object-fit: cover; z-index: 1;
+        }
         .ks-detail-banner-fallback { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
         .ks-detail-banner-fallback i { font-size: 2.4rem; color: rgba(255,255,255,0.45); }
         .ks-detail-desc { font-size: 0.86rem; color: var(--ks-sub); line-height: 1.65; margin: 12px 0 18px; }
         .ks-price-row { display: flex; justify-content: center; margin-bottom: 6px; }
         .ks-price-tag {
             padding: 10px 20px; border-radius: 30px; font-weight: 700; font-size: 0.92rem;
-            background: rgba(41,193,255,0.14); color: var(--ks-accent); border: 1px solid rgba(41,193,255,0.3);
+            background: rgba(10,132,255,0.10); color: var(--ks-accent); border: 1px solid rgba(10,132,255,0.30);
         }
 
-        .ks-chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 6px; }
+        .ks-chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
         .ks-chip {
-            padding: 12px 10px; border-radius: 12px; border: 1px solid var(--ks-border);
-            background: var(--ks-bg2); color: var(--ks-text); font-size: 0.79rem; font-weight: 600;
-            text-align: center; cursor: pointer; transition: all 0.2s ease;
+            padding: 13px 12px; border-radius: 15px; border: 1px solid rgba(191,220,249,0.85);
+            background: rgba(244,249,255,0.82); color: var(--ks-text); font-size: 0.82rem; font-weight: 600;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 4px 12px rgba(14,42,74,0.04);
+            text-align: center; cursor: pointer;
+            transition: transform 0.3s var(--ks-spring), border-color 0.24s ease, background 0.24s ease, color 0.24s ease, box-shadow 0.28s ease;
         }
-        .ks-chip:active { transform: scale(0.96); }
-        .ks-warn { font-size: 0.74rem; color: var(--ks-gold); margin: 4px 0 16px; display: flex; align-items: flex-start; gap: 6px; line-height: 1.5; }
+        .ks-chip:hover { border-color: rgba(10,132,255,0.45); background: rgba(227,240,255,0.92); color: var(--ks-accent2); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(10,132,255,0.12); }
+        .ks-chip:active { transform: scale(0.95); }
+        .ks-warn { font-size: 0.76rem; color: #9a6e00; background: #fff9e6; border: 1px solid #f5dfa0; border-radius: 12px; padding: 10px 12px; margin: 12px 0 0; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
 
-        .ks-toggle-row { display: flex; gap: 10px; margin-bottom: 4px; }
+        .ks-toggle-row { display: flex; gap: 12px; margin-bottom: 4px; }
         .ks-toggle-btn {
-            flex: 1; padding: 13px 8px; border-radius: 13px; border: 1px solid var(--ks-border);
-            background: var(--ks-bg2); color: var(--ks-text); font-size: 0.82rem; font-weight: 600;
-            text-align: center; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;
+            flex: 1; padding: 15px 12px; border-radius: 16px; border: 1px solid rgba(191,220,249,0.85);
+            background: rgba(244,249,255,0.82); color: var(--ks-text); font-size: 0.85rem; font-weight: 600;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 4px 12px rgba(14,42,74,0.04);
+            text-align: center; cursor: pointer; transition: transform 0.3s var(--ks-spring), border-color 0.24s ease, background 0.24s ease, color 0.24s ease, box-shadow 0.28s ease;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
         }
-        .ks-toggle-btn:active { transform: scale(0.97); }
+        .ks-toggle-btn:hover { border-color: rgba(10,132,255,0.45); background: rgba(227,240,255,0.92); color: var(--ks-accent2); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(10,132,255,0.12); }
+        .ks-toggle-btn:active { transform: scale(0.95); }
 
         .ks-btn-row { display: flex; gap: 10px; }
         .ks-btn-primary, .ks-btn-secondary {
-            flex: 1; padding: 15px; border-radius: 14px; border: none; cursor: pointer;
+            flex: 1; padding: 14px 16px; border-radius: 14px; border: none; cursor: pointer;
             font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.88rem; transition: all 0.2s ease;
             display: flex; align-items: center; justify-content: center; gap: 8px;
         }
-        .ks-btn-primary { background: linear-gradient(135deg, var(--ks-accent), var(--ks-accent2)); color: #fff; }
-        .ks-btn-primary:disabled { opacity: 0.35; pointer-events: none; }
+        .ks-btn-primary { background: linear-gradient(135deg, var(--ks-accent), var(--ks-accent2)); color: #fff; box-shadow: 0 6px 18px rgba(10,132,255,0.22); }
+        .ks-btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .ks-btn-primary:disabled { opacity: 0.4; pointer-events: none; box-shadow: none; }
         .ks-btn-primary:active { transform: scale(0.97); }
-        .ks-btn-secondary { background: rgba(255,255,255,0.05); border: 1px solid var(--ks-border); color: var(--ks-sub); }
+        .ks-btn-secondary { background: #f4f9ff; border: 1px solid var(--ks-border); color: var(--ks-text); }
+        .ks-btn-secondary:hover { border-color: var(--ks-accent); background: #eaf3ff; }
         .ks-btn-secondary:active { transform: scale(0.97); }
 
-        .ks-recap-card { background: var(--ks-bg2); border: 1px solid var(--ks-border); border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; }
-        .ks-recap-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; }
+        .ks-recap-card { background: #f4f9ff; border: 1px solid var(--ks-border); border-radius: 16px; padding: 14px 18px; margin-bottom: 4px; }
+        .ks-recap-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--ks-border); font-size: 0.8rem; }
         .ks-recap-row:last-child { border-bottom: none; }
         .ks-recap-row b { color: var(--ks-sub); font-weight: 600; flex-shrink: 0; }
         .ks-recap-row span { text-align: right; color: var(--ks-text); }
-        .ks-recap-desc { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--ks-text); line-height: 1.6; white-space: pre-wrap; text-align: left; }
+        .ks-recap-desc { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ks-border); font-size: 0.8rem; color: var(--ks-text); line-height: 1.6; white-space: pre-wrap; text-align: left; }
 
         .ks-done-wrap { text-align: center; padding: 20px 0; }
         .ks-done-icon {
@@ -292,6 +414,38 @@
             margin: 0 auto 18px; animation: ksBounceIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
         }
         @keyframes ksBounceIn { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+
+        /* ---------- Particules blanches — défilement très lent ---------- */
+        #ks-particles {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+        .ks-inner { z-index: 1; }
+
+        @keyframes ksRise { from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
+
+        /* ---------- Adaptation PC / tablette ---------- */
+        @media (min-width: 768px) {
+            .ks-inner { max-width: 680px; }
+            #ks-page-view { padding: 36px 24px 48px; }
+            .ks-page-inner { max-width: 580px; gap: 18px; }
+            .ks-form-card { padding: 30px 28px; }
+            .ks-top-actions { padding-top: 28px; }
+            .ks-hero-logo { width: 92px; height: 92px; }
+            .ks-hero-brand { font-size: 1.45rem; }
+            .ks-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+            .ks-preview-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+            .ks-hero-desc { max-width: 480px; }
+        }
+        @media (min-width: 1024px) {
+            .ks-inner { max-width: 760px; }
+            .ks-page-inner { max-width: 760px; }
+            .ks-cover-grid { grid-template-columns: repeat(4, 1fr); }
+        }
 
         @media (max-width: 400px) {
             .ks-fab-label { display: none; }
@@ -305,37 +459,27 @@
 </head>
 <body>
 
-<div id="ks-intro" aria-hidden="true">
-    <div class="ks-intro-ring ks-ring-1"></div>
-    <div class="ks-intro-ring ks-ring-2"></div>
-    <div class="ks-intro-logo"></div>
-    <div class="ks-intro-title">KIDDO <span>SERVICES</span></div>
-    <div class="ks-intro-sub">Ouverture en cours<span class="ks-dots"><i></i><i></i><i></i></span></div>
-</div>
-
 <!-- ============================================================
      ✨ KIDDO SERVICES — Interface application cachée
 ============================================================ -->
 
 
 <div id="ks-app" role="dialog" aria-modal="true" aria-label="Kiddo Services">
+    <canvas id="ks-particles" aria-hidden="true"></canvas>
     <div class="ks-inner">
         <div class="ks-bubble" style="width:220px;height:220px;top:-60px;right:-80px;"></div>
         <div class="ks-bubble" style="width:160px;height:160px;bottom:8%;left:-60px;"></div>
 
-        <header class="ks-header">
-            <div class="ks-header-left">
-                <div class="ks-header-logo"></div>
-                <div class="ks-header-title">KIDDO <span>SERVICES</span></div>
-            </div>
-            <button class="ks-close-btn" aria-label="Fermer Kiddo Services" onclick="closeKiddoServices()">
+        <div class="ks-top-actions">
+            <button class="ks-close-btn" aria-label="Retour à l'accueil" onclick="closeKiddoServices()">
                 <i class="fas fa-xmark"></i>
             </button>
-        </header>
+        </div>
 
         <div class="ks-home">
             <div class="ks-hero">
-                <div class="ks-hero-emoji">🎮</div>
+                <img class="ks-hero-logo" src="Kiddo_Services-logo.webp" alt="Logo Kiddo Services" width="200" height="200" fetchpriority="high">
+                <div class="ks-hero-brand">KIDDO <span>SERVICES</span></div>
                 <div class="ks-hero-title">Assistance & Contact</div>
                 <p class="ks-hero-desc">
                     Installation de jeux sur Android, PC & consoles Android, collaborations
@@ -372,13 +516,15 @@
     <!-- ---------- Assistant "Contacter Kiddo" — pages plein écran ---------- -->
     <div id="ks-page-view">
         <div class="ks-page-inner">
-            <div class="ks-page-header">
+            <div class="ks-page-top">
                 <button class="ks-back-btn" id="ks-page-back" aria-label="Retour" onclick="wizardBack()"><i class="fas fa-arrow-left"></i></button>
                 <span class="ks-progress-text" id="ks-page-progress"></span>
                 <button class="ks-x-btn" aria-label="Fermer" onclick="closeWizardAll()"><i class="fas fa-xmark"></i></button>
             </div>
-            <div class="ks-page-body" id="ks-page-body"></div>
-            <div class="ks-page-footer" id="ks-page-footer"></div>
+            <div class="ks-form-card">
+                <div class="ks-page-body" id="ks-page-body"></div>
+                <div class="ks-page-footer" id="ks-page-footer"></div>
+            </div>
         </div>
     </div>
 </div>
@@ -386,19 +532,7 @@
 
 <div id="app-toast"></div>
 
-<!-- EFFETS SONORES -->
-<!-- Son G : animation d'ouverture de Kiddo Services -->
-<audio id="snd-ks-intro" preload="auto">
-    <source src="https://files.catbox.moe/m31ma5.mp3" type="audio/mpeg">
-</audio>
 
-<!-- ================================================
-     🔊 Son H : sélection d'un jeu dans Kiddo Services
-        Remplacez l'URL dans src=""
-================================================ -->
-<audio id="snd-game-click" preload="none">
-    <source src="URL_SON_CLIC_JEU_ICI" type="audio/mpeg">
-</audio>
 
 
 
@@ -437,30 +571,13 @@
     }
 
 
-    /* ---------- Ouverture automatique + animation d'intro (4s) ---------- */
-    const sndKsIntro   = document.getElementById('snd-ks-intro');
-    const sndGameClick = document.getElementById('snd-game-click');
-    [sndKsIntro, sndGameClick].forEach(a => { if (a) a.volume = 0.55; });
-
-    function playSound(audio) { if (!audio) return; audio.currentTime = 0; audio.play().catch(() => {}); }
-
-    function playIntro() {
-        const intro = document.getElementById('ks-intro');
-        intro.classList.add('ks-intro-playing');
-        playSound(sndKsIntro);
-        setTimeout(() => {
-            intro.classList.add('ks-intro-fadeout');
-            setTimeout(() => { intro.style.display = 'none'; }, 500);
-        }, 4000);
-    }
-    if (document.readyState === 'complete' || document.readyState === 'interactive') {
-        playIntro();
-    } else {
-        document.addEventListener('DOMContentLoaded', playIntro);
+    function playSfx(kind) {
+        if (window.kiddoSfx && window.kiddoSfx[kind]) window.kiddoSfx[kind]();
     }
 
     function closeKiddoServices() {
-        window.location.href = 'index.html';
+        playSfx('back');
+        setTimeout(() => { window.location.href = 'index.html'; }, 110);
     }
 
     /* ---------- Configuration globale ---------- */
@@ -484,15 +601,18 @@
     let wz = { data: {}, stack: [] };
 
     function openWizard(preset) {
+        playSfx('click');
         wz.data = { reason: preset };
         wz.stack = [firstStepFor(preset)];
         renderStep(wz.stack[wz.stack.length - 1]);
     }
     function closeWizardAll() {
+        playSfx('back');
         document.getElementById('ks-page-view').classList.remove('open');
     }
     function wizardBack() {
         if (wz.stack.length > 1) {
+            playSfx('back');
             wz.stack.pop();
             renderStep(wz.stack[wz.stack.length - 1]);
         } else {
@@ -500,6 +620,7 @@
         }
     }
     function goStep(step) {
+        playSfx(step === 'done' ? 'ready' : 'click');
         wz.stack.push(step);
         renderStep(step);
     }
@@ -536,7 +657,7 @@
         body.innerHTML = TEMPLATES[step] ? TEMPLATES[step]() : '';
         footer.innerHTML = FOOTERS[step] ? FOOTERS[step]() : '';
         checkContinue(step);
-        body.scrollTop = 0;
+        pv.scrollTop = 0;
         body.classList.remove('ks-anim');
         void body.offsetWidth;
         body.classList.add('ks-anim');
@@ -1058,7 +1179,7 @@
         </div>`;
     }
     function pickPubGame(value) {
-        playSound(sndGameClick);
+        playSfx('click');
         if (value === 'Autre') { goStep('pub-tournoi-game-other'); }
         else { wz.data.pubGame = value; goStep('pub-name'); }
     }
@@ -1277,16 +1398,221 @@
         done: tplDone
     };
 
+    /* ---------- Animation cinétique du texte (saisie & suppression) dans les champs ---------- */
+    (function() {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+
+        const stateMap = new WeakMap();
+        const mirror = document.createElement('div');
+        mirror.style.cssText = 'position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;overflow:hidden;';
+        document.body.appendChild(mirror);
+
+        const MIRROR_PROPS = [
+            'fontFamily','fontSize','fontWeight','fontStyle','letterSpacing','lineHeight',
+            'textTransform','paddingTop','paddingRight','paddingBottom','paddingLeft',
+            'borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','boxSizing','textAlign'
+        ];
+
+        function getLayer(el) {
+            const parent = el.parentElement;
+            if (!parent) return null;
+            if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+            let layer = parent.querySelector(':scope > .ks-fx-layer[data-for="' + (el.id || 'ks') + '"]');
+            if (!layer) {
+                layer = document.createElement('div');
+                layer.className = 'ks-fx-layer';
+                layer.dataset.for = el.id || 'ks';
+                parent.appendChild(layer);
+            }
+            layer.style.left = el.offsetLeft + 'px';
+            layer.style.top = el.offsetTop + 'px';
+            layer.style.width = el.offsetWidth + 'px';
+            layer.style.height = el.offsetHeight + 'px';
+            return layer;
+        }
+
+        function measureCaret(el, index) {
+            const cs = getComputedStyle(el);
+            for (const p of MIRROR_PROPS) mirror.style[p] = cs[p];
+            mirror.style.width = el.offsetWidth + 'px';
+            const isTA = el.tagName === 'TEXTAREA';
+            mirror.style.whiteSpace = isTA ? 'pre-wrap' : 'pre';
+            mirror.style.wordWrap = isTA ? 'break-word' : 'normal';
+            mirror.style.overflowWrap = isTA ? 'break-word' : 'normal';
+
+            const val = el.value.slice(0, Math.max(0, index));
+            mirror.textContent = val;
+            const marker = document.createElement('span');
+            marker.textContent = '​';
+            mirror.appendChild(marker);
+
+            const fontSize = parseFloat(cs.fontSize) || 14;
+            const x = Math.max(10, Math.min(el.offsetWidth - 18, marker.offsetLeft - el.scrollLeft));
+            const y = isTA
+                ? Math.max(8, Math.min(el.offsetHeight - fontSize - 6, marker.offsetTop - el.scrollTop))
+                : Math.max(6, (el.offsetHeight - fontSize * 1.25) / 2);
+            return { x, y, cs };
+        }
+
+        function spawn(layer, cls, text, x, y, cs) {
+            if (!layer) return;
+            while (layer.childElementCount > 14) layer.firstElementChild.remove();
+            const span = document.createElement('span');
+            span.className = cls;
+            span.textContent = text;
+            span.style.left = x + 'px';
+            span.style.top = y + 'px';
+            if (cs) {
+                span.style.fontFamily = cs.fontFamily;
+                span.style.fontSize = cs.fontSize;
+                span.style.lineHeight = cs.lineHeight;
+            }
+            layer.appendChild(span);
+            const clean = () => { if (span.parentNode) span.remove(); };
+            span.addEventListener('animationend', clean, { once: true });
+            setTimeout(clean, 380);
+        }
+
+        function pulseClass(el, cls, ms) {
+            el.classList.remove('ks-typing', 'ks-deleting', 'ks-paste-sweep');
+            void el.offsetWidth;
+            el.classList.add(cls);
+            clearTimeout(el._ksFxTimer);
+            el._ksFxTimer = setTimeout(() => el.classList.remove(cls), ms);
+        }
+
+        document.addEventListener('focusin', function(e) {
+            const el = e.target;
+            if (!el || !el.matches || !el.matches('.ks-input, .ks-textarea')) return;
+            stateMap.set(el, { val: el.value, pos: el.selectionStart || el.value.length });
+        });
+
+        document.addEventListener('beforeinput', function(e) {
+            const el = e.target;
+            if (!el || !el.matches || !el.matches('.ks-input, .ks-textarea')) return;
+            stateMap.set(el, { val: el.value, pos: el.selectionStart != null ? el.selectionStart : el.value.length });
+        });
+
+        document.addEventListener('input', function(e) {
+            const el = e.target;
+            if (!el || !el.matches || !el.matches('.ks-input, .ks-textarea')) return;
+
+            const prev = stateMap.get(el) || { val: '', pos: 0 };
+            const oldVal = prev.val;
+            const newVal = el.value;
+            const caret = el.selectionStart != null ? el.selectionStart : newVal.length;
+            stateMap.set(el, { val: newVal, pos: caret });
+
+            if (oldVal === newVal) return;
+
+            // Trouver préfixe et suffixe communs pour isoler l'ajout ou la suppression exacte
+            let pre = 0;
+            const minLen = Math.min(oldVal.length, newVal.length);
+            while (pre < minLen && oldVal[pre] === newVal[pre]) pre++;
+            let suf = 0;
+            while (suf < (minLen - pre) && oldVal[oldVal.length - 1 - suf] === newVal[newVal.length - 1 - suf]) suf++;
+
+            const added = newVal.slice(pre, newVal.length - suf);
+            const deleted = oldVal.slice(pre, oldVal.length - suf);
+            const layer = getLayer(el);
+
+            if (added.length > 10 || deleted.length > 14) {
+                pulseClass(el, 'ks-paste-sweep', 420);
+                return;
+            }
+
+            if (added.length > 0 && newVal.length >= oldVal.length) {
+                pulseClass(el, 'ks-typing', 150);
+                const m = measureCaret(el, pre);
+                const visible = added.replace(/\n/g, '').trim() ? added.slice(-2) : ' ';
+                if (visible.trim()) {
+                    spawn(layer, 'ks-char-pop', visible, m.x, m.y, m.cs);
+                } else {
+                    const dotY = m.y + (parseFloat(m.cs.fontSize) || 14) * 0.65;
+                    spawn(layer, 'ks-caret-pulse', '', m.x + 2, dotY, null);
+                }
+            } else if (deleted.length > 0) {
+                pulseClass(el, 'ks-deleting', 160);
+                const m = measureCaret(el, pre);
+                const showDel = deleted.replace(/\n/g, ' ').slice(0, 4);
+                if (showDel.trim()) {
+                    spawn(layer, 'ks-char-del', showDel, m.x, m.y, m.cs);
+                } else {
+                    const dotY = m.y + (parseFloat(m.cs.fontSize) || 14) * 0.65;
+                    spawn(layer, 'ks-caret-pulse', '', m.x + 2, dotY, null);
+                }
+            }
+        });
+    })();
+
     /* ---------- Raccourci clavier (Échap) ---------- */
     document.addEventListener('keydown', function(e) {
+        const pv = document.getElementById('ks-page-view');
         if (e.key === 'Escape') {
-            if (document.getElementById('ks-page-view').classList.contains('open')) {
+            if (pv.classList.contains('open')) {
                 closeWizardAll();
             } else {
                 closeKiddoServices();
             }
+        } else if (e.key === 'Enter' && pv.classList.contains('open') && e.target && e.target.tagName === 'INPUT') {
+            const btn = document.getElementById('btn-continue');
+            if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
         }
     });
+
+    /* ============================================================
+       ✨ PARTICULES BLANCHES — défilement très lent (comme l'accueil)
+    ============================================================ */
+    (function() {
+        const canvas = document.getElementById('ks-particles');
+        if (!canvas) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const ctx = canvas.getContext('2d');
+        let W = 0, H = 0, raf = null;
+        const COUNT = window.innerWidth < 600 ? 30 : 46;
+        const dots = [];
+        function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+        function makeDot(seed) {
+            return { x: Math.random() * W, y: seed ? Math.random() * H : H + 10,
+                r: 1 + Math.random() * 2.2, speed: 0.08 + Math.random() * 0.22,
+                drift: (Math.random() - 0.5) * 0.12, alpha: 0.25 + Math.random() * 0.55,
+                tw: Math.random() * Math.PI * 2 };
+        }
+        function init() { resize(); dots.length = 0; for (let i = 0; i < COUNT; i++) dots.push(makeDot(true)); }
+        const sprite = document.createElement('canvas');
+        sprite.width = sprite.height = 16;
+        const sctx = sprite.getContext('2d');
+        const grad = sctx.createRadialGradient(8, 8, 1, 8, 8, 8);
+        grad.addColorStop(0, 'rgba(255,255,255,0.95)');
+        grad.addColorStop(0.5, 'rgba(255,255,255,0.55)');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        sctx.fillStyle = grad;
+        sctx.fillRect(0, 0, 16, 16);
+
+        function frame() {
+            ctx.clearRect(0, 0, W, H);
+            for (const d of dots) {
+                d.y -= d.speed; d.x += d.drift + Math.sin(d.tw += 0.004) * 0.08;
+                if (d.y < -12) Object.assign(d, makeDot(false));
+                if (d.x < -12) d.x = W + 12; if (d.x > W + 12) d.x = -12;
+                const sz = d.r * 4.2;
+                ctx.globalAlpha = d.alpha;
+                ctx.drawImage(sprite, d.x - sz * 0.5, d.y - sz * 0.5, sz, sz);
+            }
+            ctx.globalAlpha = 1;
+            raf = requestAnimationFrame(frame);
+        }
+        function start() { if (!raf && !reduced) raf = requestAnimationFrame(frame); }
+        function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+        init();
+        if (reduced) { frame(); stop(); }
+        else {
+            start();
+            window.addEventListener('resize', init);
+            document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
+        }
+    })();
 
 </script>
 </body>

@@ -1,0 +1,34 @@
+-- Schéma Neon PostgreSQL — Base de données des jeux PC (Kiddo)
+-- Exécuté automatiquement par /api/games au premier appel, ou manuellement dans Neon SQL Editor.
+
+CREATE TABLE IF NOT EXISTS games (
+    id             SERIAL PRIMARY KEY,
+    slug           TEXT UNIQUE NOT NULL,
+    title          TEXT NOT NULL,
+    description    TEXT NOT NULL,
+    image_url      TEXT NOT NULL,
+    icon_class     TEXT NOT NULL DEFAULT 'fas fa-gamepad',
+    page_url       TEXT NOT NULL,
+    download_count INTEGER NOT NULL DEFAULT 0,
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    active         BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS game_votes (
+    id             SERIAL PRIMARY KEY,
+    game_name      TEXT NOT NULL,
+    game_name_norm TEXT UNIQUE NOT NULL,
+    votes          INTEGER NOT NULL DEFAULT 1,
+    last_voted_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+INSERT INTO games (slug, title, description, image_url, icon_class, page_url, sort_order) VALUES
+('blur',        'BLUR',                                          'Jeu de course arcade nerveux, avec power-ups et courses en équipe. Pied au plancher !',                                                     'https://i.ibb.co/jPXyMJdZ/images-2.webp',                          'fas fa-flag-checkered', 'blur.html',        1),
+('codmw4',      'Call of Duty: Modern Warfare 4',                'Le nouvel opus de la saga Call of Duty : de l''action militaire intense et un gameplay nerveux, à installer étape par étape.',             'https://i.ibb.co/SDYWkGn5/images.webp',                            'fas fa-gamepad',        'codmw4.html',      2),
+('fifa23',      'EA SPORTS FIFA 23 (Nintendo Switch)',           'Le FIFA culte enfin jouable sur Switch (émulé). Constitue ton équipe et affronte les meilleurs joueurs du monde.',                        'https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg', 'fas fa-futbol',      'fifa23.html',      3),
+('gta4',        'Grand Theft Auto IV',                           'Niko Bellic débarque à Liberty City pour tout recommencer, avant d''être rattrapé par son passé. Une histoire sombre et intense.',          'https://cdn.cloudflare.steamstatic.com/steam/apps/12210/header.jpg',   'fas fa-gamepad',     'gta4.html',        4),
+('gta5',        'Grand Theft Auto V',                            'Los Santos vous appartient. Suivez Michael, Franklin et Trevor dans une intrigue de braquages et de trahisons, en monde ouvert.',        'https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg',  'fas fa-gamepad',     'gta5.html',        5),
+('narutostorm', 'NARUTO X BORUTO: Ultimate Ninja STORM CONNECTIONS', 'Affrontez les plus grands ninjas de l''univers Naruto et Boruto dans des combats spectaculaires.',                                     'https://cdn.cloudflare.steamstatic.com/steam/apps/1020790/header.jpg', 'fas fa-gamepad',     'narutostorm.html', 6),
+('ppsspp',      'PPSSPP — PC (Windows / macOS / Linux)',         'L''émulateur PSP le plus populaire sur PC, plus tes ROMs PSP préférées, réunis au même endroit.',                                         'https://i.ibb.co/q39SGNtk/images-4.webp',                          'fas fa-compact-disc',   'ppsspp.html',      7)
+ON CONFLICT (slug) DO NOTHING;
