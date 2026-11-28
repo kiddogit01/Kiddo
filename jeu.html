@@ -285,6 +285,22 @@
         }
         .tuto-tip i { color: var(--accent); margin-top: 3px; flex-shrink: 0; }
 
+        /* Bannière info Windows (aucun émulateur requis) */
+        .win-info-banner {
+            display: flex; align-items: flex-start; gap: 12px;
+            background: linear-gradient(135deg, rgba(10, 157, 88, 0.10), rgba(10, 132, 255, 0.08));
+            border: 1px solid rgba(10, 157, 88, 0.28);
+            border-radius: 18px; padding: 14px 16px; margin-bottom: 16px;
+            font-size: 0.85rem; color: var(--ink); line-height: 1.55;
+            box-shadow: 0 6px 18px rgba(10, 157, 88, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            animation: rise 0.44s var(--ease) both;
+        }
+        .win-info-icon {
+            width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+            background: rgba(10, 157, 88, 0.14); color: var(--green);
+            display: flex; align-items: center; justify-content: center; font-size: 1rem;
+        }
+
         /* Note finale */
         .final-note {
             display: flex; align-items: flex-start; gap: 11px;
@@ -671,18 +687,21 @@
             const exe = game.exe || 'Jeu.exe';
             const folder = game.folder || 'C:\\Jeux\\' + game.title.replace(/[^a-zA-Z0-9]+/g, '_');
             const archiveLabel = game.archiveLabel || 'Archive jeu';
-            const winNoteLine = game.noEmuNote
-                ? `<li>Sur <strong>Windows</strong>, aucun émulateur n'est nécessaire : téléchargez directement l'archive de <strong>${esc(game.title)}</strong> à l'étape 2.</li>`
-                : `<li>Téléchargez l'archive complète de <strong>${esc(game.title)}</strong> à l'étape 2 et attendez la fin du téléchargement.</li>`;
-            const finalText = game.noEmuNote
-                ? `Sur Windows, aucun émulateur n'est nécessaire : extrayez simplement l'archive et lancez <code>${esc(exe)}</code>. Sur macOS, installez GameHub (étape 1) puis ouvrez le menu déroulant ci-dessus.`
-                : `Ouvrez le menu déroulant ci-dessus correspondant à votre système pour suivre les étapes détaillées.`;
+            const winNoteLine = `<li>Sur <strong>Windows</strong>, <strong>aucun émulateur n'est nécessaire</strong> : télécharge uniquement le fichier du jeu (<strong>${esc(game.title)}</strong>) à l'étape 2 puis suis les étapes ci-dessous.</li>`;
+            const finalText = `Sur <strong>Windows</strong>, tu n'as besoin d'aucun émulateur : télécharge uniquement le fichier du jeu (étape 2), extrais l'archive et lance <code>${esc(exe)}</code>. Sur <strong>macOS</strong>, installe GameHub (étape 1) puis suis le tutoriel macOS.`;
 
             html += `<div class="section-title"><i class="fas fa-list-check"></i> Tutoriel d'installation</div>
+            <div class="win-info-banner">
+                <div class="win-info-icon"><i class="fab fa-windows"></i></div>
+                <div>
+                    <strong>Tu es sur Windows ? Aucun émulateur à télécharger !</strong><br>
+                    Tu as uniquement besoin du <strong>fichier du jeu</strong> (étape 2) et de suivre le <strong>tutoriel Windows</strong> (étape 3).
+                </div>
+            </div>
             <div class="step-card">
-                <div class="step-head"><div class="step-num">1</div><div class="step-title">GameHub (macOS uniquement)</div></div>
+                <div class="step-head"><div class="step-num">1</div><div class="step-title">GameHub (macOS uniquement — inutile sur Windows)</div></div>
                 <div class="step-btn-group">
-                    <a class="step-btn" id="btn-emulator-mac" href="https://www.gamemac.com/en/"><i class="fab fa-apple"></i> GameHub — macOS</a>
+                    <a class="step-btn" id="btn-emulator-mac" href="https://www.gamemac.com/en/"><i class="fab fa-apple"></i> GameHub — macOS uniquement</a>
                 </div>
             </div>
             <div class="step-card">
@@ -692,7 +711,7 @@
             <div class="step-card">
                 <div class="step-head"><div class="step-num">3</div><div class="step-title">Tutoriel détaillé d'installation</div></div>
                 <div class="tuto-acc">
-                    ${buildAccItem('fab fa-windows', 'Tutoriel Windows — Installer ' + esc(game.title) + ' (.rar → .exe, sans émulateur)',
+                    ${buildAccItem('fab fa-windows', 'Tutoriel Windows — Installer ' + esc(game.title) + ' (sans émulateur)',
                         buildDiagramSvg(archiveLabel, 'Télécharger jeu', 'Extraire', 'WinRAR / 7-Zip', 'Jouer', exe) +
                         `<ol class="tuto-list">
                             ${winNoteLine}
@@ -891,22 +910,47 @@
         setTimeout(() => { window.location.href = href; }, 60);
     });
 
-    /* ---------- Initialisation du jeu ---------- */
+    /* ---------- Initialisation du jeu + synchro live Neon (/api/games) ---------- */
+    function applyDbUpdates(found) {
+        if (!found) return;
+        const btnGame = document.getElementById('btn-game') || document.getElementById('btn-emulator-official');
+        if (btnGame && found.download_url && btnGame.getAttribute('href') !== found.download_url) {
+            btnGame.href = found.download_url;
+        }
+        if (found.title) {
+            const titleEl = document.getElementById('game-title');
+            if (titleEl && titleEl.textContent !== found.title) {
+                titleEl.textContent = found.title;
+                document.title = found.title + ' — Téléchargement & Tuto PC | キ𝗞𝗶𝗱𝗱𝗼シ';
+            }
+        }
+        if (found.image_url) {
+            const imgEl = document.querySelector('#media-frame img');
+            if (imgEl && imgEl.getAttribute('src') !== found.image_url) {
+                imgEl.src = found.image_url;
+            }
+        }
+        if (found.description) {
+            const descMeta = document.querySelector('meta[name="description"]');
+            if (descMeta) descMeta.setAttribute('content', found.description);
+        }
+    }
+
     (function initPage() {
         const slug = resolveSlug();
         const catalog = window.KIDDO_GAMES || {};
-        if (catalog[slug]) {
-            renderGame(catalog[slug]);
-            return;
-        }
-        // Secours si un futur jeu est présent uniquement dans Neon (/api/games)
+        const hasLocal = !!catalog[slug];
+        if (hasLocal) renderGame(catalog[slug]);
+
         fetch('/api/games')
             .then(r => r.ok ? r.json() : null)
             .then(data => {
                 const found = data && Array.isArray(data.games)
                     ? data.games.find(g => g.slug === slug)
                     : null;
-                if (found) {
+                if (hasLocal) {
+                    applyDbUpdates(found);
+                } else if (found) {
                     renderGame({
                         slug: found.slug,
                         title: found.title,
@@ -923,7 +967,7 @@
                 }
             })
             .catch(() => {
-                document.getElementById('game-title').textContent = 'Jeu introuvable';
+                if (!hasLocal) document.getElementById('game-title').textContent = 'Jeu introuvable';
             });
     })();
 

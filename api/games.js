@@ -6,6 +6,7 @@ const INITIAL_GAMES = [
         title: 'BLUR',
         description: "Jeu de course arcade nerveux, avec power-ups et courses en équipe. Pied au plancher !",
         image_url: 'https://i.ibb.co/jPXyMJdZ/images-2.webp',
+        download_url: 'https://datanodes.to/12z6zgh95bsg/Blur-PC.rar',
         icon_class: 'fas fa-flag-checkered',
         page_url: 'jeu.html?g=blur',
         sort_order: 1
@@ -15,6 +16,7 @@ const INITIAL_GAMES = [
         title: 'Call of Duty: Modern Warfare 4',
         description: "Le nouvel opus de la saga Call of Duty : de l'action militaire intense et un gameplay nerveux, à installer étape par étape.",
         image_url: 'https://i.ibb.co/SDYWkGn5/images.webp',
+        download_url: 'https://gofile.io/d/Tjk8ZR',
         icon_class: 'fas fa-gamepad',
         page_url: 'jeu.html?g=codmw4',
         sort_order: 2
@@ -24,6 +26,7 @@ const INITIAL_GAMES = [
         title: 'EA SPORTS FIFA 23',
         description: "Le FIFA culte sur PC (direct en .exe sur Windows, ou via GameHub sur macOS). Constitue ton équipe et joue dès maintenant.",
         image_url: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg',
+        download_url: 'https://bzzhr.to/zmasjuexf733',
         icon_class: 'fas fa-futbol',
         page_url: 'jeu.html?g=fifa23',
         sort_order: 3
@@ -33,6 +36,7 @@ const INITIAL_GAMES = [
         title: 'Grand Theft Auto IV',
         description: "Niko Bellic débarque à Liberty City pour tout recommencer, avant d'être rattrapé par son passé. Une histoire sombre et intense.",
         image_url: 'https://cdn.cloudflare.steamstatic.com/steam/apps/12210/header.jpg',
+        download_url: 'https://gofile.io/d/OAyo80',
         icon_class: 'fas fa-gamepad',
         page_url: 'jeu.html?g=gta4',
         sort_order: 4
@@ -42,6 +46,7 @@ const INITIAL_GAMES = [
         title: 'Grand Theft Auto V',
         description: "Los Santos vous appartient. Suivez Michael, Franklin et Trevor dans une intrigue de braquages et de trahisons, en monde ouvert.",
         image_url: 'https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg',
+        download_url: 'https://gofile.io/d/QVTf2B',
         icon_class: 'fas fa-gamepad',
         page_url: 'jeu.html?g=gta5',
         sort_order: 5
@@ -51,6 +56,7 @@ const INITIAL_GAMES = [
         title: 'NARUTO X BORUTO: Ultimate Ninja STORM CONNECTIONS',
         description: "Affrontez les plus grands ninjas de l'univers Naruto et Boruto dans des combats spectaculaires.",
         image_url: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1020790/header.jpg',
+        download_url: 'https://datanodes.to/vu16i4ad9eo8/NARUTO-X-BORUTO-Ultimate-Ninja-STORM-CONNECTIONS-Switch-NSP-Base-Game.rar',
         icon_class: 'fas fa-gamepad',
         page_url: 'jeu.html?g=narutostorm',
         sort_order: 6
@@ -60,6 +66,7 @@ const INITIAL_GAMES = [
         title: 'PPSSPP — PC (Windows / macOS / Linux)',
         description: "L'émulateur PSP le plus populaire sur PC, plus tes ROMs PSP préférées, réunis au même endroit.",
         image_url: 'https://i.ibb.co/q39SGNtk/images-4.webp',
+        download_url: 'https://www.ppsspp.org/download/',
         icon_class: 'fas fa-compact-disc',
         page_url: 'jeu.html?g=ppsspp',
         sort_order: 7
@@ -69,6 +76,7 @@ const INITIAL_GAMES = [
         title: 'Tomb Raider: Definitive Edition',
         description: "Incarnez Lara Croft dans une aventure d'action et de survie intense sur PC (direct en .exe sur Windows, ou via GameHub sur macOS).",
         image_url: 'https://steamrip.com/wp-content/uploads/2024/09/tomb-raider-definitive-edition-preinstalled-steamrip.jpg',
+        download_url: 'https://gofile.io/d/WVU0jB',
         icon_class: 'fas fa-gamepad',
         page_url: 'jeu.html?g=tombraider',
         sort_order: 8
@@ -86,6 +94,7 @@ async function ensureSchema(sql) {
             title          TEXT NOT NULL,
             description    TEXT NOT NULL,
             image_url      TEXT NOT NULL,
+            download_url   TEXT NOT NULL DEFAULT '',
             icon_class     TEXT NOT NULL DEFAULT 'fas fa-gamepad',
             page_url       TEXT NOT NULL,
             download_count INTEGER NOT NULL DEFAULT 0,
@@ -93,6 +102,10 @@ async function ensureSchema(sql) {
             active         BOOLEAN NOT NULL DEFAULT TRUE,
             created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
+    `;
+    await sql`
+        ALTER TABLE games
+        ADD COLUMN IF NOT EXISTS download_url TEXT NOT NULL DEFAULT ''
     `;
     await sql`
         CREATE TABLE IF NOT EXISTS game_votes (
@@ -105,9 +118,13 @@ async function ensureSchema(sql) {
     `;
     for (const g of INITIAL_GAMES) {
         await sql`
-            INSERT INTO games (slug, title, description, image_url, icon_class, page_url, sort_order)
-            VALUES (${g.slug}, ${g.title}, ${g.description}, ${g.image_url}, ${g.icon_class}, ${g.page_url}, ${g.sort_order})
-            ON CONFLICT (slug) DO NOTHING
+            INSERT INTO games (slug, title, description, image_url, download_url, icon_class, page_url, sort_order)
+            VALUES (${g.slug}, ${g.title}, ${g.description}, ${g.image_url}, ${g.download_url}, ${g.icon_class}, ${g.page_url}, ${g.sort_order})
+            ON CONFLICT (slug) DO UPDATE
+            SET download_url = CASE
+                WHEN games.download_url IS NULL OR games.download_url = '' THEN EXCLUDED.download_url
+                ELSE games.download_url
+            END
         `;
     }
     await sql`
@@ -135,9 +152,9 @@ module.exports = async function handler(req, res) {
         await ensureSchema(sql);
 
         if (req.method === 'GET') {
-            res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=120');
+            res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=5, stale-while-revalidate=15');
             const games = await sql`
-                SELECT slug, title, description, image_url, icon_class, page_url, download_count, sort_order
+                SELECT slug, title, description, image_url, download_url, icon_class, page_url, download_count, sort_order
                 FROM games
                 WHERE active = TRUE
                 ORDER BY sort_order ASC, id ASC
