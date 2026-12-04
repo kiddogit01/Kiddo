@@ -79,8 +79,6 @@ window.KIDDO_GAMES = {
         mode: 'pc-direct',
         description: 'Téléchargez Grand Theft Auto V (GTA 5) pour PC avec tutoriel détaillé étape par étape sur キ𝗞𝗶𝗱𝗱𝗼シ.',
         image: 'https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg',
-        videoId: 'uOBFZBcfksY',
-        videoTitle: 'GTA V Gameplay',
         downloadUrl: 'https://gofile.io/d/QVTf2B',
         btnLabel: 'Télécharger GTA V',
         archiveLabel: 'Archive GTA V',
