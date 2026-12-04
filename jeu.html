@@ -10,11 +10,11 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://quge5.com">
     <link rel="dns-prefetch" href="https://n6wxm.com">
-    <script src="ads-guard.js?v=3"></script>
+    <script src="ads-guard.js?v=4"></script>
     <script src="https://quge5.com/88/tag.min.js" data-zone="266466" async data-cfasync="false"></script>
     <script defer src="anti-adblock.js?v=2"></script>
     <script defer src="kiddo-sfx.js?v=4"></script>
-    <script src="games-data.js?v=1"></script>
+    <script src="games-data.js?v=2"></script>
     <title>Jeu PC — Téléchargement &amp; Tuto | キ𝗞𝗶𝗱𝗱𝗼シ</title>
     <meta name="description" content="Téléchargez vos jeux PC et émulateurs avec tutoriels détaillés étape par étape sur キ𝗞𝗶𝗱𝗱𝗼シ.">
     <meta property="og:type" content="website">
@@ -116,15 +116,12 @@
             margin-bottom: 28px;
             animation: rise 0.68s var(--ease) 0.06s both;
         }
-        .video-frame img, .video-frame iframe {
+        .video-frame img {
             position: absolute; inset: 0; width: 100%; height: 100%;
             border-radius: 22px; border: 0; display: block; z-index: 1;
-        }
-        .video-frame img {
             object-fit: cover;
             transition: transform 0.7s var(--ease);
         }
-        .video-frame.has-video iframe { z-index: 4; }
         .video-frame::before {
             content: ''; position: absolute; inset: 0; border-radius: 22px; z-index: 2; pointer-events: none;
             background: linear-gradient(132deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 28%, transparent 48%, rgba(255, 255, 255, 0.10) 100%);
@@ -570,15 +567,9 @@
 
         titleEl.textContent = game.title;
 
-        // Condition vidéo vs image de couverture
-        if (game.videoId) {
-            mediaEl.classList.add('has-video');
-            mediaEl.innerHTML = `<iframe src="https://www.youtube.com/embed/${esc(game.videoId)}?autoplay=1&mute=1&rel=0&modestbranding=1" title="${esc(game.videoTitle || game.title)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-        } else {
-            mediaEl.classList.remove('has-video');
-            const refAttr = game.referrerPolicy ? ` referrerpolicy="${esc(game.referrerPolicy)}"` : '';
-            mediaEl.innerHTML = `<img decoding="async"${refAttr} src="${esc(game.image)}" alt="${esc(game.title)}">`;
-        }
+        // Image de couverture du jeu
+        const refAttr = game.referrerPolicy ? ` referrerpolicy="${esc(game.referrerPolicy)}"` : '';
+        mediaEl.innerHTML = `<img decoding="async"${refAttr} src="${esc(game.image)}" alt="${esc(game.title)}">`;
 
         let html = '';
 
