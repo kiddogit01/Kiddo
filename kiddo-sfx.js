@@ -1,5 +1,5 @@
 /* ============================================================
-   キ𝗞𝗶𝗱𝗱𝗼シ — kiddo-sfx.js (v3)
+   キKiddoシ — kiddo-sfx.js (v3)
    1) Effets sonores tactiles modernes (audio/sfx-*.mp3), préchargés
       en mémoire Web Audio API (0 ms) + repli HTMLAudio instantané
    2) Préchargement intelligent des pages internes au survol / toucher
