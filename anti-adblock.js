@@ -1,5 +1,5 @@
 /**
- * Anti-AdBlock — キ𝗞𝗶𝗱𝗱𝗼シ
+ * Anti-AdBlock — キKiddoシ
  * Détecte les bloqueurs de pub (extensions ET DNS type AdGuard/NextDNS)
  * et affiche une popup bloquante tant qu'ils sont actifs.
  *
