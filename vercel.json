@@ -39,7 +39,7 @@
       ]
     },
     {
-      "source": "/(ads-guard|anti-adblock|games-data)\\.js",
+      "source": "/(ads-guard|anti-adblock|games-data|ad-sidebars)\\.js",
       "headers": [
         {
           "key": "Cache-Control",
